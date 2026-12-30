@@ -1,6 +1,31 @@
 {
   "redirects": [
     {
+      "source": "/about/",
+      "destination": "/site/about/",
+      "permanent": true
+    },
+    {
+      "source": "/totango/",
+      "destination": "/site/totango/",
+      "permanent": true
+    },
+    {
+      "source": "/wizecare/",
+      "destination": "/site/wizecare/",
+      "permanent": true
+    },
+    {
+      "source": "/economix/",
+      "destination": "/site/economix/",
+      "permanent": true
+    },
+    {
+      "source": "/new/",
+      "destination": "/",
+      "permanent": true
+    },
+    {
       "source": "/about",
       "destination": "/site/about/",
       "permanent": true
