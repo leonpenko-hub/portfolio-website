@@ -1,0 +1,1211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About — Leon Penkovich</title>
+  <link rel="stylesheet" href="/site/base/style.css">
+<link rel="stylesheet" href="../neuro-theme.css">
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+  <style>
+    /* ── About header + tabs ── */
+    .about-header {
+      padding: 100px 0 0;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: flex-end;
+      gap: 48px;
+    }
+
+    .about-header .hero-photo {
+      padding-top: 0;
+    }
+
+    .about-header .hero-photo img {
+      height: min(420px, 55vh);
+    }
+
+    @media (min-width: 901px) {
+      .about-header { padding-top: 115px; }
+      .about-header .hero-photo {
+        position: relative;
+        left: -50px;
+      }
+      .about-header .hero-photo img { height: min(483px, 60vh); }
+    }
+
+    .about-header-text {
+      flex: 1;
+      padding-bottom: 88px;
+      min-width: 0;
+    }
+
+    .personal-intro {
+      font-size: clamp(20px, 2.5vw, 28px);
+      font-weight: 300;
+      line-height: 1.5;
+      max-width: 680px;
+      color: var(--fg);
+      margin-bottom: 40px;
+    }
+
+    .personal-intro em {
+      color: var(--muted);
+      font-style: normal;
+    }
+
+    .about-tabs {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .about-tab {
+      padding: 12px 28px;
+      font-size: 13px;
+      font-weight: 500;
+      letter-spacing: 0.5px;
+      border-radius: 999px;
+      cursor: pointer;
+      border: 1px solid var(--dim);
+      background: transparent;
+      color: var(--muted);
+      transition: color 0.2s, border-color 0.2s, background 0.2s;
+      font-family: inherit;
+    }
+
+    .about-tab.active {
+      background: var(--fg);
+      color: var(--bg);
+      border-color: var(--fg);
+    }
+
+    .about-tab:hover:not(.active) {
+      color: var(--fg);
+      border-color: var(--fg);
+    }
+
+    .about-panel { display: none; }
+    .about-panel.visible { display: block; }
+
+    /* ── Personal cards ── */
+    .personal-section {
+      padding: 64px 0;
+    }
+
+    /* ── Beyond split layout ── */
+    .beyond-split {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 64px;
+      padding: 48px 0;
+      align-items: start;
+    }
+
+    .beyond-topics {
+      display: flex;
+      flex-direction: column;
+      gap: 48px;
+    }
+
+    .beyond-topic {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .beyond-images {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .beyond-images img {
+      width: 100%;
+      aspect-ratio: 4/3;
+      object-fit: cover;
+      border-radius: 10px;
+      display: block;
+      filter: grayscale(15%);
+      transition: filter 0.3s;
+    }
+
+    .beyond-images img:hover { filter: grayscale(0%); }
+
+    .life-alternating {
+      display: flex;
+      flex-direction: column;
+      gap: 64px;
+    }
+
+    .life-item {
+      display: flex;
+      gap: 48px;
+      align-items: center;
+    }
+
+    .life-item-img {
+      width: 340px;
+      height: 340px;
+      object-fit: cover;
+      border-radius: 8px;
+      flex-shrink: 0;
+      display: block;
+    }
+
+    .life-img-wrap {
+      width: 55%;
+      flex-shrink: 0;
+      border-radius: 10px;
+      overflow: hidden;
+      line-height: 0;
+    }
+
+    .life-img-wrap img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .life-item-text {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .life-icon {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 2px;
+    }
+
+    .life-icon .material-icons {
+      font-size: 20px;
+      color: var(--muted);
+    }
+
+    .life-title {
+      font-size: 20px;
+      font-weight: 400;
+      font-family: 'Montserrat', 'Inter', sans-serif;
+      color: var(--fg);
+    }
+
+    .life-desc {
+      font-size: 15px;
+      color: var(--muted);
+      line-height: 1.65;
+    }
+
+    /* ── CV section ── */
+    .cv-section {
+      padding: 64px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .cv-header-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 48px;
+    }
+
+    .cv-download {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: var(--bg);
+      background: var(--fg);
+      padding: 12px 24px;
+      border-radius: 999px;
+      text-decoration: none;
+      transition: opacity 0.2s;
+    }
+
+    .cv-download:hover { opacity: 0.8; }
+
+    /* ── Timeline cards ── */
+    .cv-timeline {
+      position: relative;
+    }
+
+    .cv-timeline::before {
+      content: '';
+      position: absolute;
+      left: 50%;
+      transform: translateX(-0.5px);
+      top: 28px;
+      bottom: 28px;
+      width: 1px;
+      background: linear-gradient(to bottom,
+        transparent,
+        var(--border) 6%,
+        var(--border) 94%,
+        transparent);
+    }
+
+    /* Zigzag: 3-column grid — left wrap | node | right wrap */
+    .cv-role {
+      display: grid;
+      grid-template-columns: 1fr 40px 1fr;
+      gap: 0 6px;
+      padding: 8px 0;
+      align-items: flex-start;
+    }
+
+    /* Node always in center */
+    .cv-node { grid-column: 2; }
+
+    /* Odd rows: wrap LEFT */
+    .cv-role:nth-child(odd) .cv-card-wrap { grid-column: 1; grid-row: 1; text-align: right; }
+    .cv-role:nth-child(odd) .cv-node      { grid-column: 2; grid-row: 1; }
+
+    /* Even rows: wrap RIGHT */
+    .cv-role:nth-child(even) .cv-card-wrap { grid-column: 3; grid-row: 1; text-align: left; }
+    .cv-role:nth-child(even) .cv-node      { grid-column: 2; grid-row: 1; }
+
+    .cv-card-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    /* Keep card text always LTR */
+    .cv-card-wrap .cv-card { text-align: left; }
+
+    .cv-node {
+      display: flex;
+      justify-content: center;
+      padding-top: 5px;
+      position: relative;
+    }
+
+    .cv-node::before {
+      content: '';
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--dim);
+      border: none;
+      position: relative;
+      z-index: 1;
+      flex-shrink: 0;
+    }
+
+    /* ── Card flip ── */
+    .cv-card {
+      position: relative;
+      perspective: 1000px;
+      cursor: pointer;
+    }
+
+    /* Front stays in flow → card height = its content */
+    .cv-card-front {
+      border-radius: 12px;
+      padding: 20px 24px;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      transition: transform 0.55s ease;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      transform: rotateY(0deg);
+    }
+
+    /* Back overlays at same height */
+    .cv-card-back {
+      position: absolute;
+      inset: 0;
+      border-radius: 12px;
+      padding: 20px 24px;
+      overflow: hidden;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      transition: transform 0.55s ease;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .cv-card-back  { transform: rotateY(-180deg); }
+
+    /* Odd (left cards): flip right */
+    .cv-role:nth-child(odd) .cv-card:hover .cv-card-front  { transform: rotateY(180deg); }
+    .cv-role:nth-child(odd) .cv-card:hover .cv-card-back   { transform: rotateY(0deg); }
+
+    /* Even (right cards): flip left */
+    .cv-role:nth-child(even) .cv-card-back                  { transform: rotateY(180deg); }
+    .cv-role:nth-child(even) .cv-card:hover .cv-card-front  { transform: rotateY(-180deg); }
+    .cv-role:nth-child(even) .cv-card:hover .cv-card-back   { transform: rotateY(0deg); }
+
+    .cv-back-label {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--muted);
+      margin-top: 4px;
+      margin-bottom: 12px;
+      letter-spacing: 0.3px;
+      text-transform: uppercase;
+    }
+
+    .cv-back-skills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .cv-period {
+      font-size: 13px;
+      color: var(--dim);
+      letter-spacing: 0.3px;
+    }
+
+    .cv-company {
+      font-family: 'Montserrat', 'Inter', sans-serif;
+      font-size: 20px;
+      font-weight: 400;
+      color: var(--fg);
+      margin: 0;
+    }
+
+    .cv-title {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--muted);
+      margin-top: 4px;
+      margin-bottom: 12px;
+      letter-spacing: 0.3px;
+      text-transform: uppercase;
+    }
+
+.cv-bullets {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .cv-bullets li {
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.65;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .cv-bullets li::before {
+      content: '';
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      background: var(--dim);
+      flex-shrink: 0;
+      margin-top: 6px;
+    }
+
+    /* ── Skills ── */
+    .skills-section {
+      padding: 48px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .skills-clusters {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 32px;
+      margin-top: 32px;
+    }
+
+    .skills-cluster-title {
+      font-size: 11px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--dim);
+      margin-bottom: 16px;
+    }
+
+    .skills-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    /* Education */
+    .edu-row {
+      display: grid;
+      grid-template-columns: 200px 1fr;
+      gap: 32px;
+      padding: 32px 0;
+    }
+
+    @media (max-width: 900px) {
+      /* all items stack: text first, image below */
+      .life-item { flex-direction: column !important; gap: 24px; overflow: hidden; }
+      .life-item--img-left { flex-direction: column-reverse !important; }
+      .life-item-img { width: 100%; height: 260px; }
+      .life-img-wrap {
+        width: 100%;
+        border-radius: 8px;
+      }
+      .skills-clusters { grid-template-columns: 1fr 1fr; }
+      .beyond-split { grid-template-columns: 1fr; gap: 32px; }
+      .beyond-images { order: -1; }
+
+      /* Show photo on mobile — override global display:none */
+      .hero-photo {
+        display: flex !important;
+        justify-content: center;
+        width: 100%;
+      }
+      .about-header {
+        flex-direction: column-reverse;
+        align-items: stretch;
+        padding-top: 48px;
+        gap: 24px;
+      }
+      .about-header-text {
+        padding-bottom: 32px;
+        text-align: center;
+      }
+      .about-tabs { justify-content: center; }
+      .about-header .hero-photo img {
+        height: auto;
+        width: 60%;
+        max-width: 320px;
+      }
+    }
+
+    @media (max-width: 600px) {
+      /* Timeline on left, cards full width, stacked */
+      .cv-timeline::before { left: 15px; transform: none; }
+
+      .cv-role { grid-template-columns: 32px 1fr; }
+
+      .cv-role:nth-child(odd) .cv-card-wrap,
+      .cv-role:nth-child(even) .cv-card-wrap {
+        grid-column: 2; grid-row: 1; text-align: left;
+      }
+
+      .cv-role:nth-child(odd) .cv-node,
+      .cv-role:nth-child(even) .cv-node {
+        grid-column: 1; grid-row: 1;
+      }
+
+      .edu-row { grid-template-columns: 1fr; gap: 8px; }
+      .skills-clusters { grid-template-columns: 1fr; }
+      .cv-header-row { flex-direction: column; gap: 20px; align-items: flex-start; }
+    }
+  </style>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=League+Gothic&family=Barlow+Condensed:wght@100;200;300&display=swap');
+  /* About header in the home page's language: headline left, text from the page centre, photo behind on the right */
+  .about-header.nab { position:relative; display:block; max-width:none; margin:0 -32px; padding:96px 32px 64px; border:0; overflow:hidden }
+  .nab-ph { position:absolute; top:0; right:0; bottom:0; width:60%; z-index:0; pointer-events:none }
+  .nab-ph img { position:absolute; top:0; left:calc(52% + 20vw); transform:translateX(-50%); height:min(108%, 1100px); width:auto; max-width:none; border-radius:0; filter:grayscale(1); opacity:.7;
+    -webkit-mask-image:linear-gradient(to top, transparent 0, #000 30%), linear-gradient(to right, transparent 0, #000 30%); -webkit-mask-composite:source-in; mask-image:linear-gradient(to top, transparent 0, #000 30%), linear-gradient(to right, transparent 0, #000 30%); mask-composite:intersect }
+  .nab-l { position:relative; z-index:1; display:grid; grid-template-columns:5fr 7fr; column-gap:64px; align-items:start }
+  .nab-lbl { display:flex; align-items:center; gap:8px; margin:0; font-size:10px !important; letter-spacing:1px; color:#3cffaa !important }
+  .nab-lbl::before { content:''; width:6px; height:6px; border-radius:50%; background:#3cffaa; box-shadow:0 0 8px #3cffaa }
+  .nab-lbl::after { content:''; width:32px; height:1px; background:rgba(60,255,170,.5) }
+  h1.nab-dh { margin:16px 0 0; font-family:'League Gothic',Impact,sans-serif !important; font-size:134px; line-height:.9; letter-spacing:-.5px; text-transform:uppercase !important; color:#f4f1ea }
+  h1.nab-dh em { display:inline; font-family:'League Gothic',Impact,sans-serif !important; text-transform:uppercase !important; font-style:normal; color:#3cffaa }
+  .nab-ov { max-width:560px; padding-top:32px }
+  .nab-name { font-family:'Barlow Condensed',sans-serif !important; font-weight:200 !important; font-size:64px; line-height:1; text-transform:uppercase !important; color:#f4f1ea }
+  .nab-tags { margin:16px 0 32px; font-size:10px; letter-spacing:1px; color:#3cffaa; text-transform:uppercase !important }
+  .nab-ov p { margin:0 0 16px; font-size:13px; line-height:1.7; color:rgba(216,245,232,.72) }
+  .nab-ov p:first-of-type { color:#f4f1ea }
+  .nab-act { display:flex; gap:16px; flex-wrap:wrap; margin-top:32px }
+  .nab-act .about-tab { display:inline-flex; align-items:center; height:40px; padding:0 16px; border-radius:0 !important; border:1px solid rgba(60,255,170,.5) !important; background:none !important; color:#3cffaa !important; font-size:12px; letter-spacing:1px; cursor:pointer }
+  .nab-act .about-tab.active { background:#3cffaa !important; color:#06090b !important; border-color:#3cffaa !important }
+  @media (max-width:820px) {
+    .about-header.nab { margin:0 -16px; padding:64px 16px 32px }
+    .nab-l { display:block }
+    .nab-ph { width:auto; left:0; height:88svh; bottom:auto }
+    .nab-ph img { left:62%; height:100%; opacity:.4; -webkit-mask-image:linear-gradient(to top, transparent 0, #000 45%); mask-image:linear-gradient(to top, transparent 0, #000 45%) }
+    h1.nab-dh { font-size:78px }
+    .nab-name { font-size:48px }
+  }
+</style>
+<style>
+  /* both sides on one page, no tabs */
+  .about-panel { display:block !important }
+  .nab-l { grid-template-rows:auto auto }
+  .nab-hd { grid-column:1 / -1 }
+  .nab-ov { grid-column:2; padding-top:48px }
+  .nab-act a { display:inline-flex; align-items:center; height:40px; padding:0 16px; border:1px solid rgba(60,255,170,.5); color:#3cffaa; font-size:12px; letter-spacing:1px; text-decoration:none; transition:background .2s }
+  .nab-act a.pri { background:#3cffaa; color:#06090b; border-color:#3cffaa }
+  .nab-act a:hover { background:rgba(60,255,170,.12) } .nab-act a.pri:hover { background:#6dffc2 }
+  /* the personal side */
+  #beyond { margin:0; padding:64px 0 64px }
+  #beyond .lbl { display:flex; align-items:center; gap:8px; font-size:10px; letter-spacing:1px; color:#3cffaa }
+  #beyond .lbl::before { content:''; width:6px; height:6px; border-radius:50%; background:#3cffaa; box-shadow:0 0 8px #3cffaa }
+  #beyond .lbl::after { content:''; width:32px; height:1px; background:rgba(60,255,170,.5) }
+  #beyond .dh { margin:16px 0 0; font-family:'League Gothic',Impact,sans-serif !important; font-size:134px; line-height:.9; letter-spacing:-.5px; text-transform:uppercase !important; color:#f4f1ea; font-weight:400 }
+  #beyond .dh em { display:block; font-style:normal; color:#3cffaa; font-family:inherit !important; text-transform:uppercase !important }
+  #beyond .oc { flex:1; display:grid; grid-template-columns:5fr 7fr; column-gap:64px; grid-template-rows:auto }
+  #beyond .hd { grid-column:1; grid-row:2; align-self:start }
+  #beyond .oc-r { grid-column:2; grid-row:2; min-width:0; container-type:inline-size }
+  #beyond .oc-r img { border-radius:0 }
+  #beyond h3 { margin:0 0 8px; font-family:'Barlow Condensed',sans-serif; font-weight:300; font-size:32px; line-height:1; color:#f4f1ea }
+  #beyond .ttl { display:grid; grid-template-columns:repeat(3,1fr); gap:32px; margin-top:16px }
+  #beyond .ttl button { position:relative; padding:16px 0 0; text-align:left; background:none; border:0; border-top:1px solid rgba(216,245,232,.15); color:inherit; font:inherit; cursor:pointer }
+  #beyond .ttl h3 { color:rgba(216,245,232,.45); transition:color .3s } #beyond .ttl p { margin:0; font-size:12px; line-height:1.6; opacity:.45; transition:opacity .3s }
+  #beyond .ttl button.on h3, #beyond .ttl button:hover h3 { color:#f4f1ea } #beyond .ttl button.on p { opacity:.8 }
+  #beyond .ttl i { position:absolute; left:0; top:-1px; height:2px; width:100%; background:#3cffaa; transform:scaleX(0); transform-origin:left; transition:transform .4s }
+  #beyond .ttl button.on i { transform:scaleX(1) }
+  @keyframes kb { from { scale:1.14 } to { scale:1 } }
+  @media (max-width:820px) { #beyond .oc { display:block } #beyond .oc-r { margin-top:32px } #beyond .ttl { grid-template-columns:1fr; gap:16px } }
+
+  #beyond .acc { display:flex; gap:8px; height:clamp(320px, calc(76svh / var(--s,1) - 160px), 620px) }
+  #beyond .sl { position:relative; flex:1; min-width:0; padding:0; border:0; overflow:hidden; background:#020403; cursor:pointer; color:inherit; font:inherit; text-align:left;
+    transition:flex .8s cubic-bezier(.65,0,.35,1), clip-path 1s cubic-bezier(.65,0,.35,1) calc(var(--j) * .12s + .2s) }
+  #beyond .sl.on { flex:4 }
+  #beyond .sl .phs img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; opacity:0; filter:grayscale(1) brightness(.45); transition:opacity 1.2s ease, filter .8s }
+  #beyond .sl .phs img.on { opacity:1 }
+  #beyond .sl.on .phs img { filter:none } #beyond .sl.on .phs img.on { animation:kb 7s ease-out both }
+  #beyond .sl::after { content:''; position:absolute; inset:0; background:linear-gradient(to top, rgba(6,9,11,.92), rgba(6,9,11,0) 55%); pointer-events:none }
+  #beyond .sl .v { position:absolute; left:50%; bottom:16px; z-index:2; writing-mode:vertical-rl; rotate:180deg; translate:-50% 0; white-space:nowrap; font-family:'League Gothic',Impact,sans-serif; font-size:40px; line-height:1; text-transform:uppercase; color:rgba(216,245,232,.75); transition:opacity .4s }
+  #beyond .sl.on .v { opacity:0 }
+  #beyond .sl .ov { position:absolute; left:32px; right:32px; bottom:32px; z-index:2; display:flex; flex-direction:column; gap:8px; max-width:520px; opacity:0; transform:translateY(16px); transition:opacity .3s, transform .3s }
+  #beyond .sl.on .ov { opacity:1; transform:none; transition:opacity .5s .45s, transform .6s cubic-bezier(.16,1,.3,1) .45s }
+  #beyond .sl .ov > b { font-family:'Barlow Condensed',sans-serif; font-weight:200; font-size:48px; line-height:1; color:#f4f1ea }
+  #beyond .sl .ov em { font-style:normal; font-size:13px; line-height:1.6; opacity:.8 }
+  #beyond .dots { display:flex; gap:4px } #beyond .dots i { width:16px; height:2px; background:rgba(216,245,232,.3); transition:background .3s, width .3s } #beyond .dots i.on { width:32px; background:#3cffaa }
+  #beyond .sl:not(.on):hover .phs img { filter:grayscale(1) brightness(.7) }
+  html.scenes #beyond.is-future .sl { clip-path:inset(100% 0 0 0) } #beyond .sl { clip-path:inset(0 0 0 0) }
+  @media (max-width:820px) { #beyond .acc { flex-direction:column; height:auto } #beyond .sl { flex:none; height:64px } #beyond .sl.on { height:420px } #beyond .sl .v { writing-mode:horizontal-tb; rotate:none; left:16px; translate:none; font-size:28px } }
+
+  #beyond .sl .v { font-family:'League Gothic',Impact,sans-serif !important; text-transform:uppercase !important }
+  #beyond .sl .ov > b { font-family:'Barlow Condensed',sans-serif !important; font-weight:200 !important }
+  #beyond .hd { grid-column:1; grid-row:1 } #beyond .oc-r { grid-column:2; grid-row:1; margin-top:0 }
+  @media (max-width:820px) { #beyond .oc-r { margin-top:32px } }
+  @media (max-width:820px) { #beyond { padding:64px 0 32px } #beyond .dh { font-size:78px } }
+  /* phone: Off the clock = three cards, one under the other, each with its own slideshow */
+  @media (max-width:820px) {
+    #beyond .acc { flex-direction:column; height:auto; gap:16px }
+    #beyond .sl, #beyond .sl.on { flex:none; height:auto; aspect-ratio:4/5; clip-path:none }
+    #beyond .sl .v { display:none }
+    #beyond .sl .ov, #beyond .sl.on .ov { left:16px; right:16px; bottom:16px; opacity:1; transform:none }
+    #beyond .sl .ov > b { font-size:36px }
+    #beyond .sl .phs img, #beyond .sl.on .phs img { opacity:0; filter:none; animation:none }
+    #beyond .sl .phs img.mk { opacity:1 }
+    #beyond .sl .dots i { width:16px; background:rgba(216,245,232,.3) } #beyond .sl .dots i.mk { width:32px; background:#3cffaa }
+  }
+
+</style>
+<style>
+  /* one headline, the text beside it, tops aligned */
+  .nab-hd { grid-column:1; grid-row:1 } .nab-ov { grid-column:2; grid-row:1; padding-top:32px }
+  h1.nab-dh { font-size:160px }
+  /* photo: whole, inside the page, not cut */
+  .nab-ph { width:55% } .nab-ph img { left:auto; right:0; transform:none; height:min(100%, 960px) }
+  /* experience and skills open on demand */
+  .xacc { border-top:1px solid rgba(216,245,232,.12) } .xacc:last-of-type { border-bottom:1px solid rgba(216,245,232,.12) }
+  .xacc summary { display:flex; align-items:center; gap:32px; padding:32px 0; cursor:pointer; list-style:none }
+  .xacc summary::-webkit-details-marker { display:none }
+  .xacc .xt { font-family:'Barlow Condensed',sans-serif !important; font-weight:200 !important; font-size:48px; line-height:1; text-transform:uppercase !important; color:#f4f1ea; transition:color .2s }
+  .xacc .xs { font-size:11px; letter-spacing:1px; color:rgba(216,245,232,.5) }
+  .xacc i { position:relative; margin-left:auto; width:40px; height:40px; flex:none; border:1px solid rgba(60,255,170,.5) }
+  .xacc i::before, .xacc i::after { content:''; position:absolute; left:12px; right:12px; top:19px; height:1px; background:#3cffaa; transition:transform .3s }
+  .xacc i::after { transform:rotate(90deg) } .xacc[open] i::after { transform:rotate(0) }
+  .xacc summary:hover .xt { color:#3cffaa }
+  .xacc > section { margin:0; padding:0 0 64px; border:0 }
+  /* personal side */
+  #beyond { padding:96px 0 64px }
+  #beyond .ph2 { margin:16px 0 16px; font-family:'Barlow Condensed',sans-serif !important; font-weight:200 !important; font-size:64px; line-height:1; color:#f4f1ea; text-transform:none !important }
+  #beyond .ph2 em { display:block; font-style:normal; color:#3cffaa; font-family:inherit !important }
+  #beyond .pnote { margin:0; max-width:360px; font-size:13px; line-height:1.7; color:rgba(216,245,232,.62) }
+  @media (max-width:820px) {
+    .nab-ov { padding-top:32px } h1.nab-dh { font-size:96px }
+    .nab-ph { width:auto } .nab-ph img { right:-20%; height:100% }
+    .xacc summary { flex-wrap:wrap; gap:8px 16px; padding:24px 0 } .xacc .xt { font-size:36px } .xacc .xs { order:3; width:100% }
+    #beyond .ph2 { font-size:44px } #beyond .oc-r { margin-top:32px }
+  }
+</style>
+</head>
+<body class="light"><script>try{localStorage.setItem('theme','dark')}catch(e){}document.body.classList.remove('light')</script>
+
+  <header class="site-nav" id="site-nav">
+    <div class="nav-inner">
+      <a class="nav-logo" href="../../index.html"><img class="nav-logo-img" src="/images/lp_logo.svg" alt="Leon Penkovich"></a>
+      <div class="nav-right">
+        <button class="nav-toggle" id="theme-toggle" title="Toggle dark/light mode" aria-label="Toggle dark/light mode">
+          <span class="nav-toggle-icon sun"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg></span>
+          <span class="nav-toggle-track"><span class="nav-toggle-thumb"></span></span>
+          <span class="nav-toggle-icon moon"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></span>
+        </button>
+        <ul class="nav-links">
+          <li><a href="../../index.html#work">Work</a></li>
+          <li><a href="../about/index.html" style="color: var(--fg);">About</a></li>
+          <li><a href="../../index.html#contact">Contact</a></li>
+        </ul>
+      </div>
+      <button class="nav-hamburger" id="nav-hamburger" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+    <div class="nav-mobile-menu" id="nav-mobile-menu">
+      <ul class="nav-mobile-links">
+        <li><a href="../../index.html#work">Work</a></li>
+        <li><a href="../about/index.html">About</a></li>
+        <li><a href="../../index.html#contact">Contact</a></li>
+      </ul>
+      <div class="nav-mobile-toggle-row">
+        <span class="nav-mobile-toggle-label">Appearance</span>
+        <button class="nav-toggle" id="theme-toggle-mobile" aria-label="Toggle dark/light mode">
+          <span class="nav-toggle-icon sun"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg></span>
+          <span class="nav-toggle-track"><span class="nav-toggle-thumb"></span></span>
+          <span class="nav-toggle-icon moon"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="wrap">
+
+    <!-- About Header -->
+    <section class="about-header nab">
+      <div class="nab-ph" aria-hidden="true"><img id="about-photo" src="/images/leon-hero.png" alt=""></div>
+      <div class="nab-l">
+        <div class="nab-hd"><p class="nab-lbl">The professional side</p><h1 class="nab-dh">About<em>.</em></h1></div>
+        <div class="nab-ov">
+          <div class="nab-name">Leon Penkovich</div>
+          <div class="nab-tags">Product thinker · Problem solver · AI builder</div>
+          <p>I'm Leon Penkovich. I graduated from Bezalel Academy and have spent the past 15 years working across product, technology and business.</p>
+          <p>My journey started in product design, but over the years my work expanded into product management, project management, research and customer success. I've worked across very different industries, including fintech, cybersecurity, digital health and enterprise SaaS.</p>
+          <p>One thing I've learned is how to step into unfamiliar domains, understand how they work, identify their challenges and translate complexity into something people can actually use.</p>
+          <p>My approach starts with understanding the problem, not jumping to a solution. I look at the risks, the users, the business constraints and the opportunities before deciding what should be built.</p>
+          <p>I'm always looking for the most effective path forward: solving the right problem, delivering value as early as possible and avoiding unnecessary complexity, cost and risk.</p>
+          <p>I care about the entire product journey. From understanding what users need and why they would adopt a product, to creating experiences that feel so natural and useful that people wonder how they ever worked without them.</p>
+          <p>Over the past two years, AI has become a major part of how I work. It allows me to research, explore, prototype and build at a speed and level of experimentation that wasn't previously possible. I've used it to take ideas from zero to working products and put them into the hands of real users.</p>
+          <p>Today, I bring together product thinking, design, business understanding, research and AI-powered building to solve problems and turn opportunities into reality.</p>
+          <div class="nab-act"><div class="cvd pri"><button class="cvt" type="button" aria-haspopup="true" aria-expanded="false"><span>Download CV</span><i class="cvc" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"><path d="M6 9.5l6 6 6-6"/></svg></i></button><div class="cvm" role="menu"><a role="menuitem" href="../../cv/LeonPenkovich_ProductDesign_CV_2026.pdf" download><span>Product design CV</span><i>PDF ↓</i></a><a role="menuitem" href="../../cv/LeonPenkovich_ProductManagement_CV_2026.pdf" download><span>Product management CV</span><i>PDF ↓</i></a></div></div><a href="https://www.linkedin.com/in/leonpenko/" target="_blank" rel="noopener">LinkedIn <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></a></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Panel: Career & Resume -->
+    <div id="panel-career" class="about-panel visible">
+
+    <!-- CV -->
+    <details class="xacc"><summary><span class="xt">Experience</span><span class="xs">7 roles · 15+ years</span><i></i></summary>
+    <section class="cv-section">
+      <div class="cv-timeline">
+
+      <div class="cv-role">
+        <div class="cv-card-wrap">
+          <span class="cv-period">Jun 2024 – Present</span>
+          <div class="cv-card">
+            <div class="cv-card-front">
+              <p class="cv-company">Independent Projects</p>
+              <p class="cv-title">Product Design &amp; UX Consultant</p>
+              <ul class="cv-bullets">
+              <li>Owned end-to-end design for complex B2B products across new technical domains — from user research and ideation through high-fidelity delivery, using AI to accelerate iteration and validate decisions in real time.</li>
+              <li>Improved UX of a resource management game by refining core flows and HUD clarity, leveraging AI-driven prototyping to iterate faster without manual pixel work.</li>
+              <li>Built and refined AI-assisted design workflows, including controlling Figma directly through Claude to automate end-to-end design updates across files.</li>
+              </ul>
+            </div>
+            <div class="cv-card-back">
+                            <p class="cv-back-label">Key Skills</p>
+              <div class="cv-back-skills">
+              <span class="tag">UX Research</span>
+              <span class="tag">Product Design</span>
+              <span class="tag">UX Architecture</span>
+              <span class="tag">Vibe Coding</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <span class="cv-node"></span>
+      </div>
+
+      <div class="cv-role">
+        <div class="cv-card-wrap">
+          <span class="cv-period">Jan 2021 – Apr 2024</span>
+          <div class="cv-card">
+            <div class="cv-card-front">
+              <p class="cv-company">Totango</p>
+              <p class="cv-title">Lead Product Designer</p>
+              <ul class="cv-bullets">
+              <li>Reduced onboarding time by 30% through role-based, self-guided UX flows.</li>
+              <li>Improved platform adoption by overhauling the design system and simplifying UI patterns.</li>
+              <li>Drove ongoing design system redesign and maintenance, ensuring component consistency, accessibility, and scalable implementation across teams.</li>
+              <li>Increased workflow efficiency by up to 70% via AI-driven UX solutions.</li>
+              <li>Led UX research initiatives including user interviews, usability testing, and A/B testing — using data-driven decisions to identify pain points, validate concepts, and measure usability impact.</li>
+              </ul>
+            </div>
+            <div class="cv-card-back">
+                            <p class="cv-back-label">Key Skills</p>
+              <div class="cv-back-skills">
+              <span class="tag">UX Architecture</span>
+              <span class="tag">Design Systems</span>
+              <span class="tag">AI-driven UX</span>
+              <span class="tag">Team Leadership</span>
+              <span class="tag">Competitive Research</span>
+              <span class="tag">User Research</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <span class="cv-node"></span>
+      </div>
+
+      <div class="cv-role">
+        <div class="cv-card-wrap">
+          <span class="cv-period">Jan 2019 – Sep 2020</span>
+          <div class="cv-card">
+            <div class="cv-card-front">
+              <p class="cv-company">Source Defence</p>
+              <p class="cv-title">Sr. Product Designer</p>
+              <ul class="cv-bullets">
+              <li>Led UX redesign of the core platform through research, data insights, and iterative design, improving engagement and efficiency.</li>
+              <li>Functioned as design lead, aligning engineering, marketing, and sales around customer-centric goals.</li>
+              <li>Built scalable UX processes and documentation to ensure design consistency and team alignment.</li>
+              </ul>
+            </div>
+            <div class="cv-card-back">
+                            <p class="cv-back-label">Key Skills</p>
+              <div class="cv-back-skills">
+              <span class="tag">UX Research</span>
+              <span class="tag">Platform Design</span>
+              <span class="tag">Product Strategy</span>
+              <span class="tag">Product Marketing</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <span class="cv-node"></span>
+      </div>
+
+      <div class="cv-role">
+        <div class="cv-card-wrap">
+          <span class="cv-period">Nov 2017 – Nov 2018</span>
+          <div class="cv-card">
+            <div class="cv-card-front">
+              <p class="cv-company">Ideo Digital</p>
+              <p class="cv-title">Head of Design</p>
+              <ul class="cv-bullets">
+              <li>Managed and mentored a hybrid team of 3 designers, leading UX strategy and creative direction across projects.</li>
+              <li>Partnered with R&amp;D teams to design responsive web products and digital assets for government and tech clients.</li>
+              <li>Collaborated with executives on budget, effort analysis, and project planning to align design strategy with business goals.</li>
+              </ul>
+            </div>
+            <div class="cv-card-back">
+                            <p class="cv-back-label">Key Skills</p>
+              <div class="cv-back-skills">
+              <span class="tag">Team Management</span>
+              <span class="tag">Product Design</span>
+              <span class="tag">Responsive Web</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <span class="cv-node"></span>
+      </div>
+
+      <div class="cv-role">
+        <div class="cv-card-wrap">
+          <span class="cv-period">Jan 2016 – Aug 2017</span>
+          <div class="cv-card">
+            <div class="cv-card-front">
+              <p class="cv-company">Wizecare</p>
+              <p class="cv-title">Lead Product Designer &amp; Product Manager</p>
+              <ul class="cv-bullets">
+              <li>Directed product design across WizeCare's multi-platform ecosystem.</li>
+              <li>Collaborated with the CEO and stakeholders (clinics, therapists, patients) to define features and deliver an MVP successfully launched to market.</li>
+              <li>Designed modular, reusable UI components to accelerate development, improve consistency, and simplify onboarding in a resource-limited startup environment.</li>
+              </ul>
+            </div>
+            <div class="cv-card-back">
+                            <p class="cv-back-label">Key Skills</p>
+              <div class="cv-back-skills">
+              <span class="tag">Product Management</span>
+              <span class="tag">UX Architecture</span>
+              <span class="tag">Multi-platform Design</span>
+              <span class="tag">Usability Testing</span>
+              <span class="tag">User Research</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <span class="cv-node"></span>
+      </div>
+
+      <div class="cv-role">
+        <div class="cv-card-wrap">
+          <span class="cv-period">Jan 2014 – Nov 2015</span>
+          <div class="cv-card">
+            <div class="cv-card-front">
+              <p class="cv-company">Netcraft</p>
+              <p class="cv-title">Project Lead, UX/UI Designer</p>
+              <ul class="cv-bullets">
+              <li>Led most complex UX/UI design projects, driving strategic vision through client meetings from concept inception to onboarding, and contributing to winning tenders.</li>
+              <li>Empowered a team of new designers by providing UX/UI mentorship, ensuring seamless client interactions across diverse projects.</li>
+              </ul>
+            </div>
+            <div class="cv-card-back">
+                            <p class="cv-back-label">Key Skills</p>
+              <div class="cv-back-skills">
+              <span class="tag">UX/UI Design</span>
+              <span class="tag">Project Lead</span>
+              <span class="tag">Mentoring</span>
+              <span class="tag">User Research</span>
+              <span class="tag">Usability Testing</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <span class="cv-node"></span>
+      </div>
+
+      <div class="cv-role">
+        <div class="cv-card-wrap">
+          <span class="cv-period">Nov 2009 – Dec 2013</span>
+          <div class="cv-card">
+            <div class="cv-card-front">
+              <p class="cv-company">Studio Pop</p>
+              <p class="cv-title">Founder, Product Design &amp; UX Consultant</p>
+              <ul class="cv-bullets">
+              <li>Founded Studio Pop, a product design consultancy for web and digital platforms.</li>
+              <li>Delivered UX strategy, ideation workshops, and end-to-end product design.</li>
+              <li>Collaborated with clients and external partners to deliver high-impact, user-centered solutions.</li>
+              </ul>
+            </div>
+            <div class="cv-card-back">
+                            <p class="cv-back-label">Key Skills</p>
+              <div class="cv-back-skills">
+              <span class="tag">UX Strategy</span>
+              <span class="tag">Product Design</span>
+              <span class="tag">Consulting</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <span class="cv-node"></span>
+      </div>
+
+      </div><!-- /.cv-timeline -->
+
+    </section>
+    </details>
+    <details class="xacc"><summary><span class="xt">Education</span><span class="xs">B.Des · Bezalel Academy of Arts &amp; Design</span><i></i></summary>
+      <!-- Education -->
+      <div class="edu-in">
+        <div class="edu-row">
+          <div class="cv-period">2004 — 2009</div>
+          <div>
+            <p class="cv-company">Bezalel Academy of Arts &amp; Design</p>
+            <p class="cv-title">B.Des, Visual Communication · Jerusalem</p>
+          </div>
+        </div>
+      </div>
+    </details>
+
+    <!-- Skills -->
+    <details class="xacc"><summary><span class="xt">Skills</span><span class="xs">Design &amp; UX · Strategy &amp; Product · AI &amp; Tools</span><i></i></summary>
+    <section class="skills-section">
+      
+      <div class="skills-clusters">
+        <div>
+          <p class="skills-cluster-title">Design &amp; UX</p>
+          <div class="skills-tags">
+            <span class="tag">Product Design</span>
+            <span class="tag">UX Architecture</span>
+            <span class="tag">UX Research</span>
+            <span class="tag">Prototyping</span>
+            <span class="tag">Usability Testing</span>
+            <span class="tag">Design Systems</span>
+            <span class="tag">Information Architecture</span>
+          </div>
+        </div>
+        <div>
+          <p class="skills-cluster-title">Strategy &amp; Product</p>
+          <div class="skills-tags">
+            <span class="tag">Product Strategy</span>
+            <span class="tag">PLG &amp; JTBD</span>
+            <span class="tag">Roadmap Planning</span>
+            <span class="tag">Stakeholder Management</span>
+            <span class="tag">Cross-functional Leadership</span>
+          </div>
+        </div>
+        <div>
+          <p class="skills-cluster-title">AI &amp; Tools</p>
+          <div class="skills-tags">
+            <span class="tag">AI-Enhanced Design</span>
+            <span class="tag">Figma</span>
+            <span class="tag">Claude</span>
+            <span class="tag">Gemini</span>
+            <span class="tag">AI Workflow Automation</span>
+          </div>
+        </div>
+      </div>
+    </section>
+    </details>
+
+    </div><!-- /panel-career -->
+
+    <!-- Personal side, same block as Off the clock on the home page -->
+    <section class="sec" id="beyond">
+    <div class="oc"><div class="hd"><div class="lbl">The personal side</div><h2 class="ph2">What I love doing <em>off the clock.</em></h2><p class="pnote">Sport, games and a full house. The things that keep me sharp when the laptop is closed.</p></div><div class="oc-r ocD"><div class="acc"><button class="sl" data-i="0" style="--j:0"><span class="phs"><img src="/images/about/beyond_3.jpeg" alt="" style="object-position:center 40%"><img src="/images/about/beyond_7.jpeg" alt="" style="object-position:center 30%"><img src="/images/about/still_01.jpg" alt="" style="object-position:center 25%"><img src="/images/about/sports-beach.jpg" alt="" style="object-position:center 30%"></span><span class="v">Still in the Game</span><span class="ov"><span class="dots"><i></i><i></i><i></i><i></i></span><b>Still in the Game</b><em>From league basketball to beach volleyball - sport is my reset button. Still competing, still learning what performance under pressure really means.</em></span></button><button class="sl" data-i="1" style="--j:1"><span class="phs"><img src="/images/about/bonus_01.jpg" alt="" style="object-position:center 40%"><img src="/images/about/bonus_time.jpg" alt="" style="object-position:right center"></span><span class="v">Bonus Time</span><span class="ov"><span class="dots"><i></i><i></i></span><b>Bonus Time</b><em>Commodore 64 to PlayStation to PC. Gaming runs deep - from late-night solo sessions to couch co-op with my kids. Where play meets design most directly.</em></span></button><button class="sl" data-i="2" style="--j:2"><span class="phs"><img src="/images/about/sports-basketball.jpg" alt="" style="object-position:center 30%"><img src="/images/about/family_of_dice.jpg" alt="" style="object-position:right center"></span><span class="v">Family of Dice</span><span class="ov"><span class="dots"><i></i><i></i></span><b>Family of Dice</b><em>Board games are a family religion at our house. Phones down, dice out - just enough trash talk to keep it interesting.</em></span></button></div></div></div>
+  </section>
+
+    <footer>
+      <span style="display:flex;align-items:center;gap:10px;">
+        <img src="/images/lp_logo.svg" alt="Leon Penkovich" class="footer-logo" style="height:20px;width:auto;opacity:0.4;">
+        © 2026 Leon Penkovich · All rights reserved
+      </span>
+      <a href="../../index.html" style="color: var(--dim); text-decoration: none;"><span class="nx b" aria-hidden="true">‹</span>Back to work</a>
+    </footer>
+
+  </div>
+
+  <script src="/site/base/js/theme.js"></script>
+  <link rel="stylesheet" href="../neuro-chat.css">
+  <script src="../neuro-chat.js"></script>
+  <script src="../chat.js"></script>
+  <script>
+    const tabPhotos = { career: '/images/leon-hero.png', beyond: '/images/leon_pic_1.png' };
+    const aboutPhoto = document.getElementById('about-photo');
+
+    document.querySelectorAll('.about-tab').forEach(tab => {
+      tab.addEventListener('click', () => {
+        document.querySelectorAll('.about-tab').forEach(t => t.classList.remove('active'));
+        document.querySelectorAll('.about-panel').forEach(p => p.classList.remove('visible'));
+        tab.classList.add('active');
+        document.getElementById('panel-' + tab.dataset.panel).classList.add('visible');
+        if (tabPhotos[tab.dataset.panel]) aboutPhoto.src = tabPhotos[tab.dataset.panel];
+      });
+    });
+  </script>
+
+<script>
+function cyc(R,n,on,dwell){var S=document.getElementById('beyond'),cur=0,tm=0,RM=matchMedia('(prefers-reduced-motion: reduce)').matches,hold=false;
+ function go(i){cur=i;on(i);arm()}
+ function arm(){clearTimeout(tm);if(RM||hold)return;tm=setTimeout(function(){if(S.classList.contains('is-on')||!document.documentElement.classList.contains('scenes'))go((cur+1)%n);else arm()},dwell(cur))}
+ R.addEventListener('mouseenter',function(){hold=true;clearTimeout(tm)});R.addEventListener('mouseleave',function(){hold=false;arm()});
+ on(0);arm();return go}
+
+(function(){var R=document.querySelector('#beyond .ocD'),SL=[].slice.call(R.querySelectorAll('.sl')),pt=0,PER=2800;
+ function show(s,k){var ims=s.querySelectorAll('.phs img'),ds=s.querySelectorAll('.dots i');[].forEach.call(ims,function(m,j){m.classList.toggle('on',j===k)});[].forEach.call(ds,function(d,j){d.classList.toggle('on',j===k)})}
+ SL.forEach(function(s){show(s,0)});
+ function run(s){clearInterval(pt);var k=0,n=s.querySelectorAll('.phs img').length;show(s,0);if(n>1)pt=setInterval(function(){k=(k+1)%n;show(s,k)},PER)}
+ var go=cyc(R,SL.length,function(i){SL.forEach(function(s,j){s.classList.toggle('on',j===i)});run(SL[i])},function(i){return SL[i].querySelectorAll('.phs img').length*PER});
+ SL.forEach(function(s,j){s.addEventListener('mouseenter',function(){if(!s.classList.contains('on'))go(j)});s.addEventListener('click',function(){go(j)})})})();
+</script>
+<script>
+  /* phone: every card runs its own slideshow */
+  (function(){var MQ=matchMedia('(max-width:820px)'),T=[];
+   function start(){T.forEach(clearInterval);T=[];if(!MQ.matches)return;
+    document.querySelectorAll('#beyond .sl').forEach(function(s,j){var ims=s.querySelectorAll('.phs img'),ds=s.querySelectorAll('.dots i'),k=0;
+     function show(){[].forEach.call(ims,function(m,i){m.classList.toggle('mk',i===k)});[].forEach.call(ds,function(d,i){d.classList.toggle('mk',i===k)})}
+     show();if(ims.length>1)setTimeout(function(){T.push(setInterval(function(){k=(k+1)%ims.length;show()},3200))},j*900)})}
+   start();MQ.addEventListener('change',start)})();
+</script>
+<script src="../neuro-bar.js"></script>
+<style>
+  /* photo alone on the left, the headline and all the text under it on the right */
+  .nab-ph { display:none } .about-header.nab { overflow:visible }
+  .nab-l { grid-template-columns:5fr 7fr; grid-template-rows:auto auto }
+  .nab-pa.d { grid-column:1; grid-row:1 / 3; position:sticky; top:96px; align-self:start; aspect-ratio:4/5; overflow:hidden; border:1px solid rgba(216,245,232,.1) }
+  .nab-hd { grid-column:2; grid-row:1 }
+  .nab-ov { grid-column:2; grid-row:2; padding-top:32px }
+  .nab-pa img { display:block; width:100%; height:100%; object-fit:cover; object-position:center top; filter:grayscale(1); opacity:.9; -webkit-mask-image:linear-gradient(to top, transparent 0, #000 25%); mask-image:linear-gradient(to top, transparent 0, #000 25%) }
+  .nab-pa.m { display:none }
+  @media (max-width:820px) { .nab-pa.d { display:none } .nab-pa.m { display:block; margin:32px 0; aspect-ratio:4/5; overflow:hidden } }
+</style>
+<script>(function(){var im=document.querySelector('.nab-ph img');if(!im)return;
+ var a=document.createElement('div');a.className='nab-pa d';var c=im.cloneNode();c.removeAttribute('id');a.appendChild(c);var L=document.querySelector('.nab-l');L.insertBefore(a,L.firstChild);
+ var b=a.cloneNode(true);b.className='nab-pa m';var act=document.querySelector('.nab-ov .nab-act');act.parentNode.insertBefore(b,act)})();</script>
+<style>
+  .edu-in { padding:0 0 64px }
+  /* the photo, much bigger: it fills the left column down to the end of the text and runs to the page edge */
+  @media (min-width:821px) {
+    .nab-pa.d { align-self:stretch; aspect-ratio:auto; min-height:640px; border:0 }
+    .nab-pa img { object-position:center 15% }
+  }
+  /* the buttons sit right under the name */
+  .nab-ov .nab-act { margin:0 0 32px }
+</style>
+<script>(function(){
+  var ov=document.querySelector('.nab-ov'),act=ov.querySelector('.nab-act'),tags=ov.querySelector('.nab-tags'),m=ov.querySelector('.nab-pa.m');
+  tags.insertAdjacentElement('afterend',act); if(m)ov.appendChild(m);     /* phone: text first, photo after it */
+  var ph=document.querySelector('.nab-pa.d');
+  function bleed(){if(!ph)return;ph.style.marginLeft='0';if(innerWidth<=820)return;var l=ph.getBoundingClientRect().left;ph.style.marginLeft=(-l)+'px'}
+  bleed();addEventListener('resize',bleed);
+})();</script>
+</body>
+</html>
+<style>
+  /* ABOUT and the photo share the left grid column; the text runs in the right one */
+  .nab-hd { grid-column:1; grid-row:1 }
+  .nab-pa.d { grid-column:1; grid-row:2; position:static; margin-top:32px; max-width:100% }
+  .nab-ov { grid-column:2; grid-row:1 / 3; padding-top:0 }
+  .nab-name { font-size:48px }
+  @media (max-width:820px) { .nab-ov { padding-top:32px } .nab-name { font-size:36px } }
+</style>
+<style>
+  /* accordion icon: plus when closed, X when open */
+  .xacc i::before, .xacc i::after { transition:transform .3s cubic-bezier(.2,.8,.2,1) }
+  .xacc i::before { transform:rotate(0) } .xacc i::after { transform:rotate(90deg) }
+  .xacc[open] i::before { transform:rotate(45deg) } .xacc[open] i::after { transform:rotate(-45deg) }
+</style>
+<style>
+  /* the whole photo, uncut and large: it fits its height, sits on the bottom, and borrows the gutter */
+  @media (min-width:821px) {
+    .nab-pa.d { min-height:760px; margin-right:-64px; overflow:visible }
+    .nab-pa.d img { object-fit:contain; object-position:center bottom; opacity:1;
+      -webkit-mask-image:linear-gradient(to top, transparent 0, #000 12%); mask-image:linear-gradient(to top, transparent 0, #000 12%) }
+  }
+  .nab-pa.m { aspect-ratio:auto } .nab-pa.m img { height:auto; object-fit:contain }
+</style>
+<style>
+  @media (min-width:821px) {
+    .nab-pa.d { min-height:0; height:auto; align-self:start }
+    .nab-pa.d img { width:100%; height:auto; max-width:none }
+  }
+</style>
+<style>@media (min-width:821px) { .nab-pa.d { max-width:none } }</style>
+<style>
+  /* experience cards in the site's language: company in the thin display face, role as a small green label */
+  .cv-company { margin:0 0 8px; font-family:'Barlow Condensed',sans-serif !important; font-weight:200 !important; font-size:40px !important; line-height:1; color:#f4f1ea !important }
+  .cv-title { margin:0 0 16px; font-family:ui-monospace,Menlo,monospace !important; font-size:11px !important; line-height:1.5; letter-spacing:1px; text-transform:uppercase !important; color:#3cffaa !important }
+  .skills-cluster-title { font-family:'Barlow Condensed',sans-serif !important; font-weight:200 !important; font-size:32px !important; text-transform:none !important; color:#f4f1ea !important }
+  .cv-card, .cv-card-front, .cv-card-back, .tag, .skills-section .tag { border-radius:0 !important }
+  @media (max-width:820px) { .cv-company { font-size:32px !important } }
+</style>
+<style>
+  /* personal side headline in the big display face, two lines across the page */
+  #beyond .oc { grid-template-rows:auto auto }
+  #beyond .hd { grid-column:1 / -1; grid-row:1 }
+  #beyond .ph2 { margin:16px 0 32px; font-family:'League Gothic',Impact,sans-serif !important; font-weight:400 !important; font-size:120px; line-height:.9; letter-spacing:-.5px; text-transform:uppercase !important; color:#f4f1ea }
+  #beyond .ph2 em { font-family:inherit !important; text-transform:uppercase !important }
+  #beyond .pnote { grid-column:1; grid-row:2 }
+  #beyond .oc-r { grid-column:2; grid-row:2 }
+  @media (max-width:820px) { #beyond .ph2 { font-size:64px } }
+</style>
+<script>(function(){var n=document.querySelector('#beyond .pnote'),oc=document.querySelector('#beyond .oc');if(n&&oc)oc.insertBefore(n,oc.querySelector('.oc-r'))})();</script>
+<style>
+  /* the name and the buttons on one line */
+  .nab-nr { display:flex; align-items:center; justify-content:space-between; gap:16px; flex-wrap:wrap }
+  .nab-nr .nab-act { margin:0 !important }
+  .nab-tags { margin-bottom:32px }
+  /* the photo rises behind ABOUT, so the headline overlaps it a little and the gap closes */
+  @media (min-width:821px) {
+    .nab-hd { position:relative; z-index:2 }
+    .nab-pa.d { grid-row:1 / 3; margin-top:120px; z-index:1 }
+  }
+</style>
+<script>(function(){var ov=document.querySelector('.nab-ov'),nm=ov.querySelector('.nab-name'),act=ov.querySelector('.nab-act');
+  var row=document.createElement('div');row.className='nab-nr';nm.parentNode.insertBefore(row,nm);row.appendChild(nm);row.appendChild(act)})();</script>
+<style>@media (min-width:821px) { .nab-pa.d { margin-top:0; align-self:end } .nab-pa.d img { width:auto; height:auto } }</style>
+<script>(function(){
+  /* photo: its bottom lines up with the end of the text; as tall as fits the column, rising behind ABOUT */
+  var ph=document.querySelector('.nab-pa.d'),im=ph&&ph.querySelector('img'),ov=document.querySelector('.nab-ov'),hd=document.querySelector('.nab-hd h1');
+  function fit(){if(im){im.style.height=im.style.width=im.style.marginLeft=im.style.marginRight=''}if(!ph||innerWidth<=820)return;
+    var w=ph.getBoundingClientRect().width,room=ov.getBoundingClientRect().bottom-hd.getBoundingClientRect().top-hd.offsetHeight*0.45;
+    var h=Math.min(room,w*803/735);im.style.height=h+'px';im.style.width=(h*735/803)+'px';im.style.marginLeft='auto';im.style.marginRight='auto'}
+  if(im.complete)fit();else im.addEventListener('load',fit);addEventListener('resize',function(){fit();requestAnimationFrame(fit)});addEventListener('load',fit);if(document.fonts)document.fonts.ready.then(fit);setTimeout(fit,300);setTimeout(fit,1200)})();</script>
+<style>
+  /* same split as every other page: 5fr / 7fr with a 64px gutter; the photo stays out of the gutter, the text column is wider */
+  .nab-l { grid-template-columns:5fr 7fr !important; column-gap:64px !important }
+  @media (min-width:821px) { .nab-pa.d { margin-right:0 } }
+  .nab-ov { max-width:760px }
+</style>
+<style>.nab-nr { justify-content:flex-start; gap:16px 32px }</style>
+<style>.nab-nr { justify-content:space-between }</style>
+<style>.nab-l, #beyond .oc { grid-template-columns:minmax(0,5fr) minmax(0,7fr) !important; column-gap:64px !important }</style>
+<style>.xacc i { order:-1; margin-left:0 } @media (max-width:820px) { .xacc .xs { padding-left:56px } }</style>
+<style>
+  /* personal side: the headline and its note line up with the photos, on the right column */
+  @media (min-width:821px) {
+    #beyond .hd { grid-column:2 !important; grid-row:1 }
+    #beyond .pnote { grid-column:2 !important; grid-row:2; margin:0 0 32px; max-width:560px }
+    #beyond .oc-r { grid-column:2 !important; grid-row:3 }
+    #beyond .oc { grid-template-rows:auto auto auto }
+  }
+</style>
+<style>
+  /* right column: tags on the top line (level with the left label), then the name + buttons level with ABOUT, then a rule */
+  .nab-ov > .nab-tags { margin:0 }
+  .nab-nr { margin-top:var(--nameTop,16px); padding-bottom:32px; margin-bottom:32px; border-bottom:1px solid rgba(216,245,232,.15) }
+  .nab-name { line-height:1 }
+</style>
+<script>(function(){var ov=document.querySelector('.nab-ov'),t=ov.querySelector('.nab-tags');ov.insertBefore(t,ov.firstChild)})();</script>
+<style>.nab-ov { --nameTop:23px }</style>
+<style>
+  /* personal side, mirroring the top of the page: the photos on the left, the text on the right, tops level */
+  @media (min-width:821px) {
+    #beyond .oc { grid-template-rows:auto !important }
+    #beyond .oc-r { grid-column:1 !important; grid-row:1 !important; margin-top:0 !important }
+    #beyond .hd { grid-column:2 !important; grid-row:1 !important; align-self:start }
+    #beyond .pnote { grid-column:2 !important; grid-row:1 !important; align-self:start; margin:0 !important }
+    #beyond .acc { height:clamp(420px, 70svh, 620px) }
+  }
+</style>
+<script>(function(){var hd=document.querySelector('#beyond .hd'),n=document.querySelector('#beyond .pnote');if(hd&&n)hd.appendChild(n)})();</script>
+<style>
+  /* right column order: buttons (right) · rule · name · tags · text */
+  .nab-top { display:flex; justify-content:flex-end; padding-bottom:16px; margin-bottom:24px; border-bottom:1px solid rgba(216,245,232,.15) }
+  .nab-top .nab-act { margin:0 !important }
+  .nab-ov .nab-name { margin:0 0 16px }
+  .nab-ov > .nab-tags { margin:0 0 32px !important }
+  .nab-nr { display:block; margin:0 !important; padding:0 !important; border:0 !important }
+  .nab-hd { padding-top:var(--hdTop,0px) }
+</style>
+<script>(function(){
+  var ov=document.querySelector('.nab-ov'),act=ov.querySelector('.nab-act'),nm=ov.querySelector('.nab-name'),tags=ov.querySelector('.nab-tags'),nr=ov.querySelector('.nab-nr');
+  var top=document.createElement('div');top.className='nab-top';top.appendChild(act);ov.insertBefore(top,ov.firstChild);
+  top.insertAdjacentElement('afterend',nm);nm.insertAdjacentElement('afterend',tags);if(nr&&!nr.children.length)nr.remove();
+})();</script>
+<style>@media (min-width:821px) { h1.nab-dh { margin-top:57px } }</style>
+<style>
+  /* personal side: text on the left, photos on the right, tops level */
+  @media (min-width:821px) {
+    #beyond .hd { grid-column:1 !important; grid-row:1 !important }
+    #beyond .oc-r { grid-column:2 !important; grid-row:1 !important }
+  }
+</style>
+<script>(function(){
+  /* the headline fills the left column in two lines (size measured from the real font) */
+  var h=document.querySelector('#beyond .ph2'),hd=document.querySelector('#beyond .hd'),cx=document.createElement('canvas').getContext('2d');
+  function fit(){if(innerWidth<=820){h.style.fontSize='';return}
+    cx.font='120px "League Gothic"';var lines=['WHAT I LOVE DOING','OFF THE CLOCK.'],m=Math.max.apply(0,lines.map(function(l){return cx.measureText(l).width}));
+    h.style.fontSize=Math.min(120,Math.floor(120*hd.clientWidth/m*0.98))+'px'}
+  (document.fonts?document.fonts.load('120px "League Gothic"'):Promise.resolve()).then(fit);addEventListener('resize',fit);fit()})();</script>
+<style>@media (min-width:821px) { .nab-pa.d img { transform:scale(1.15); transform-origin:center bottom } }</style>
+<style>@media (min-width:821px) { .nab-pa.d img { transform:scale(1.265) } }</style>
+<style>@media (min-width:821px) { h1.nab-dh { margin-top:16px } .nab-hd { padding-top:41px } }</style>
+<style>@media (min-width:821px) { .nab-pa.d img { transform:translateX(10%) scale(1.265) } }</style>
+<style>
+  /* phone: the photo large behind ABOUT, on the right; the text starts at the middle of the screen */
+  @media (max-width:820px) {
+    .nab-l { position:relative }
+    .nab-hd { position:relative; z-index:2 }
+    .nab-ov { position:relative; z-index:2; padding-top:calc(50svh - 200px) !important }
+    .nab-pa.m { position:absolute !important; top:-48px; right:-16px; width:88%; margin:0 !important; z-index:1; pointer-events:none; aspect-ratio:auto !important; overflow:visible !important }
+    .nab-pa.m img { width:100% !important; height:auto !important; transform:none !important; display:block;
+      -webkit-mask-image:linear-gradient(to top, transparent 0, #000 45%); mask-image:linear-gradient(to top, transparent 0, #000 45%) }
+  }
+</style>
+<script>(function(){ /* phone: move the photo up beside ABOUT (it sits behind it) */
+  var m=document.querySelector('.nab-pa.m'),l=document.querySelector('.nab-l');if(m&&l)l.insertBefore(m,l.firstChild)})(); /* always: it is hidden on desktop, so it can live here at every size */</script>
+<style>
+  /* phone: a bigger photo, bleeding off the right edge; the buttons start below it */
+  @media (max-width:820px) {
+    html, body, .about-header { overflow-x:clip !important }
+    .nab-pa.m { width:112% !important; right:-4% !important; top:-56px !important }
+  }
+</style>
+<script>(function(){ /* phone: the text block starts just under the photo, so nothing sits on it */
+  var m=document.querySelector('.nab-pa.m'),ov=document.querySelector('.nab-ov'),im=m&&m.querySelector('img');
+  function put(){if(!m)return;if(innerWidth>820){ov.style.removeProperty('padding-top');return}ov.style.setProperty('padding-top','0px','important');
+    var gap=m.getBoundingClientRect().bottom-ov.getBoundingClientRect().top-24;ov.style.setProperty('padding-top',Math.max(0,gap)+'px','important')}
+  if(im&&!im.complete)im.addEventListener('load',put);put();addEventListener('resize',put);setTimeout(put,400)})();</script>

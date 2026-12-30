@@ -1,0 +1,172 @@
+/* Neuro theme: dresses the existing case and about pages in the hero's language.
+   Content and structure stay as they are; only colour and type change.
+   Display font (League Gothic, uppercase) for headings only; monospace, normal case, one weight for everything else. */
+@import url('https://fonts.googleapis.com/css2?family=League+Gothic&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@100;200&display=swap');
+
+:root, body, body.light {
+  --bg:      #06090b;
+  --surface: #0d1316;
+  --border:  rgba(216,245,232,.12);
+  --fg:      #e9f3ee;
+  --muted:   rgba(216,245,232,.62);
+  --dim:     rgba(216,245,232,.35);
+  --accent:  #3cffaa;
+  --leaf-front: #0d1316;
+  --leaf-mid:   #10181b;
+  --leaf-back:  #141d21;
+}
+
+body, body.light {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: ui-monospace, Menlo, monospace;
+  font-size: 14px;
+  letter-spacing: .3px;
+  text-wrap: pretty;
+}
+body * { font-weight: 400 !important }
+/* one text font everywhere except headings and icon fonts */
+body *:not(.material-symbols-outlined):not(.material-icons) { font-family: ui-monospace, Menlo, monospace }
+.cv-company { color: #f4f1ea; font-size: 15px }
+body b, body strong { color: var(--fg) }
+
+/* no shouting: small labels drop their uppercase */
+body *:not(.material-symbols-outlined):not(.material-icons) { text-transform: none }
+
+/* display font for headings, uppercase */
+h1, h2, h3, h4,
+.cs-title, .cs-h2, .step-title, .problem-title, .metric-value, .cs-nav-name, .ux-card-title,
+.cv-title, .life-title, .skills-cluster-title, .hero-name {
+  font-family: 'League Gothic', Impact, sans-serif !important;
+  text-transform: uppercase !important;
+  letter-spacing: -.3px !important;
+  line-height: .95 !important;
+  color: #f4f1ea;
+}
+.cs-title    { font-size: clamp(77px, 9.6vw, 134px) !important }
+.cs-h2       { font-size: clamp(48px, 6vw, 77px) !important; margin-bottom: 16px }
+.step-title  { font-size: 48px !important }
+.problem-title, .ux-card-title, .cs-nav-name, .cv-title, .life-title { font-size: 38px !important }
+.skills-cluster-title { font-size: 29px !important }
+.metric-value { font-size: clamp(67px, 7.2vw, 96px) !important; color: var(--accent) !important; letter-spacing: 0 !important }
+.cs-subtitle, .cs-p, p { color: var(--muted) }
+
+/* section numbers and small labels read like instrument labels */
+.cs-section-num, .cs-section-title, .section-label, .step-label, .problem-num, .ux-card-num,
+.cs-meta-label, .metric-label, .cs-nav-direction, .cv-period, .research-phase-label {
+  font-family: ui-monospace, Menlo, monospace !important;
+  font-size: 11px !important;
+  letter-spacing: 1px !important;
+  color: var(--accent) !important;
+}
+
+/* images: rounded, always */
+img:not(.nav-logo-img):not([src$=".svg"]) { border-radius: 12px }
+
+/* tags as thin pills */
+.tag, .cs-tag { border: 1px solid rgba(216,245,232,.25) !important; background: none !important; color: var(--fg) !important; border-radius: 999px !important }
+
+/* the site is dark only in this direction */
+#theme-toggle, #theme-toggle-mobile { display: none !important }
+nav, .nav { background: rgba(6,9,11,.82) !important; backdrop-filter: blur(8px) }
+.nav-logo-img, img[src$="lp_logo.svg"] { filter: invert(1) }
+
+a { transition: color .2s }
+a:hover { color: var(--accent) }
+
+/* fixes found when comparing with the original pages */
+/* monospace runs wider than Inter: no extra tracking on running text, so layouts keep their original fit */
+body, body.light { letter-spacing: 0 }
+.csm-table { font-size: 12px !important }
+.csm-table td, .csm-table th { padding: 12px !important }
+/* the matrix keeps a label on its transparent edge: give it the light ground it was drawn on */
+img[src*="wizecare_matrix"] { background: #f5f3ef }
+
+/* ---------- the site header, same as the home page ---------- */
+.site-nav, .nav-mobile-menu { display:none !important }
+body { padding-top:48px }
+.nbar { position:fixed; left:0; right:0; top:0; z-index:1000; height:48px; box-sizing:border-box; display:flex; align-items:center; gap:32px; padding:0 32px; font-family:ui-monospace,Menlo,monospace; font-size:12px; letter-spacing:1px; color:rgba(216,245,232,.6); background:rgba(6,9,11,.82); -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px); border-bottom:1px solid rgba(60,255,170,.15) }
+.nbar b { color:#3cffaa }
+.nbar .lg { display:flex } .nbar svg { height:20px; width:auto; fill:#3cffaa }
+.nbar .hl { margin-left:auto; display:flex; gap:32px }
+.nbar .hl a { color:rgba(216,245,232,.7); text-decoration:none; transition:color .2s }
+.nbar .hl a:hover, .nbar .hl a.on { color:#3cffaa }
+.nbar .rec { color:#3cffaa } .nbar .rec::before { content:'●'; margin-right:8px; font-size:8px; vertical-align:2px }
+.nbar .hb { display:none }
+@media (max-width:820px) {
+  .nbar { gap:16px; padding:0 16px; font-size:11px }
+  .nbar .rl, .nbar .rec { display:none }
+  .nbar .hl { position:fixed; left:0; right:0; top:48px; flex-direction:column; gap:0; margin:0; padding:8px 16px 16px; background:#06090b; border-bottom:1px solid rgba(60,255,170,.2); display:none }
+  .nbar.open { background:#06090b; -webkit-backdrop-filter:none; backdrop-filter:none }
+  .nbar.open .hl { display:flex }
+  .nbar .hl a { padding:16px 0; font-size:16px; border-bottom:1px solid rgba(216,245,232,.08) }
+  .nbar .hb { display:flex; flex-direction:column; justify-content:center; gap:8px; margin-left:auto; width:32px; height:32px; padding:0 4px; background:none; border:0; cursor:pointer }
+  .nbar .hb i { display:block; height:1px; background:#3cffaa; transition:transform .25s }
+  .nbar.open .hb i:first-child { transform:translateY(4.5px) rotate(45deg) } .nbar.open .hb i:last-child { transform:translateY(-4.5px) rotate(-45deg) }
+}
+
+/* ---------- same page layout as the home page: full width, 32px sides ---------- */
+.wrap { max-width:none !important; padding:0 32px !important }
+@media (max-width:820px) { .wrap { padding:0 16px !important } }
+@media (min-width:721px) { .cs-intro-layout { margin-right:-32px } .browser-frame--discovery { width:100% !important } }
+
+/* ===== Case studies: snap to the site grid (5fr / 7fr, gap 64) ===== */
+@media(min-width:721px){
+  .cs-split-layout,.cs-intro-layout,.csm-why-layout{
+    grid-template-columns:minmax(0,5fr) minmax(0,7fr)!important;
+    column-gap:64px!important;direction:ltr!important;margin-right:0!important}
+  .cs-split-layout>*,.cs-intro-layout>*,.csm-why-layout>*{grid-row:1;min-width:0}
+  .cs-split-layout>:not(.cs-split-img-wrap):not(.pan-wrap),
+  .cs-intro-layout>:not(.cs-intro-img-wrap){grid-column:1}
+  .cs-split-layout>.cs-split-img-wrap,.cs-split-layout>.pan-wrap,
+  .cs-intro-layout>.cs-intro-img-wrap{grid-column:2}
+  .cs-split-img-wrap{justify-content:stretch}
+  .cs-split-img{width:100%}
+  .cs-intro-img{max-width:100%!important}
+  .problem-pairs-grid{column-gap:64px!important}
+  .ux-cards-row{gap:16px!important}
+}
+@media(min-width:721px){
+  .cs-intro-layout{align-items:center!important}
+  .cs-intro-img-wrap{align-self:center!important;justify-content:flex-end!important}
+  .cs-intro-img,.cs-intro-img--economix{transform:none!important;width:100%!important;height:auto!important;max-height:480px;object-fit:contain;object-position:right center}
+}
+@media(min-width:721px){.cs-intro-layout{margin-bottom:64px!important}}
+
+/* ===== Site style on inner pages: square corners, green hairlines ===== */
+:root, body, body.light { --border: rgba(60,255,170,.15) }
+body *, body *::before, body *::after { border-radius: 0 !important }
+.research-dot { background: var(--accent) !important; width: 4px !important; height: 4px !important }
+.problem-pair, .ux-card, .metric, .metric-card, .quote-block, .csm-table-wrap, .problem-grid > *, .cs-nav-footer a {
+  background: #0b1114 !important; border-color: rgba(60,255,170,.15) !important }
+.quote-block { border-left: 1px solid var(--accent) !important }
+.problem-num, .ux-card-num, .step-label, .research-phase-label, .cs-section-num, .cs-section-title, .problem-fact-label { color: var(--accent) !important }
+.cs-divider, .cs-section-header { border-color: rgba(60,255,170,.15) !important }
+
+
+/* ===== Case pages: type system from the home page =====
+   display  League Gothic, uppercase  -> page title + section headlines only
+   subhead  Barlow Condensed 200, sentence case -> step / card / problem titles
+   figures  Barlow Condensed 200, accent
+   body     mono 13px; labels mono 11px accent */
+body:has(.cs-hero) h3, body:has(.cs-hero) h4,
+body:has(.cs-hero) .step-title, body:has(.cs-hero) .problem-title, body:has(.cs-hero) .ux-card-title, body:has(.cs-hero) .cs-nav-name {
+  font-family:'Barlow Condensed',sans-serif!important; font-weight:200!important; text-transform:none!important; letter-spacing:0!important; color:#f4f1ea }
+body:has(.cs-hero) .step-title { font-size:48px!important; line-height:1.05!important }
+body:has(.cs-hero) .problem-title { font-size:36px!important; line-height:1.05!important }
+body:has(.cs-hero) .ux-card-title { font-size:32px!important; line-height:1.05!important }
+body:has(.cs-hero) .cs-nav-name { font-size:44px!important; line-height:1!important }
+body:has(.cs-hero) .metric-value { font-family:'Barlow Condensed',sans-serif!important; font-weight:200!important; color:var(--accent)!important; font-size:72px!important; line-height:1!important }
+body:has(.cs-hero) .cs-p, body:has(.cs-hero) .step-body, body:has(.cs-hero) .research-text, body:has(.cs-hero) .problem-body,
+body:has(.cs-hero) .ux-card-desc, body:has(.cs-hero) .lc-note p, body:has(.cs-hero) .problem-fact-value, body:has(.cs-hero) .cs-meta-value,
+body:has(.cs-hero) .csm-why-item p, body:has(.cs-hero) td, body:has(.cs-hero) .quote-text, body:has(.cs-hero) .cs-subtitle { font-size:14px!important; line-height:1.75!important }
+body:has(.cs-hero) .step-label, body:has(.cs-hero) .research-phase-label, body:has(.cs-hero) .cs-section-num, body:has(.cs-hero) .cs-section-title,
+body:has(.cs-hero) .problem-num, body:has(.cs-hero) .ux-card-num, body:has(.cs-hero) .problem-fact-label, body:has(.cs-hero) .metric-label,
+body:has(.cs-hero) .cs-meta-label, body:has(.cs-hero) .lc-cap, body:has(.cs-hero) .cf-cap, body:has(.cs-hero) .cs-nav-label, body:has(.cs-hero) .quote-attr { font-size:12px!important; letter-spacing:1px!important }
+
+/* no 'Step 01' labels: the execution section is just its stages */
+body:has(.cs-hero) .step-label{display:none!important}
+
+/* stage headers show the name only, no number */
+body:has(.cs-hero) .cs-section-num{display:none!important}

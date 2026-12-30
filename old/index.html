@@ -1,0 +1,822 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <script>if(/\/old$/.test(location.pathname))location.replace(location.pathname+'/'+location.search+location.hash)</script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Leon Penkovich - Sr. Product Designer & UX Architect</title>
+  <meta name="description" content="Senior Product Designer & UX Architect specializing in AI-driven product design and complex B2B/B2C SaaS systems.">
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="Leon Penkovich - Sr. Product Designer & UX Architect">
+  <meta property="og:description" content="Senior Product Designer & UX Architect specializing in AI-driven product design and complex B2B/B2C SaaS systems.">
+  <meta property="og:image" content="https://leonpenko.com/images/OC_leon.png?v=3">
+  <meta property="og:url" content="https://leonpenko.com">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://leonpenko.com/images/OC_leon.png?v=3">
+
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    /* Side-by-side work grid */
+    .case-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+    }
+
+    .case-card {
+      background: var(--bg);
+      display: flex;
+      flex-direction: column;
+      text-decoration: none;
+      color: inherit;
+      transition: opacity 0.2s;
+      overflow: hidden;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+    }
+
+    .case-card:hover { opacity: 0.75; }
+    .case-card--soon { cursor: default; }
+    .case-card--soon:hover { opacity: 1; }
+    .case-card-thumb-wrap { overflow: hidden; }
+    .case-card--soon .case-card-thumb { filter: grayscale(10%) brightness(0.9) blur(3px); transform: scale(1.08); }
+    .case-card--soon:hover .case-card-thumb { filter: grayscale(0%) brightness(1); transform: scale(1.08); }
+    body.light .case-card--soon .case-card-thumb { filter: grayscale(5%) brightness(1) blur(3px); transform: scale(1.08); }
+    body.light .case-card--soon:hover .case-card-thumb { filter: grayscale(5%) brightness(1); transform: scale(1.08); }
+
+    .case-card-thumb-tint {
+      position: absolute;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.5);
+      pointer-events: none;
+    }
+    body.light .case-card-thumb-tint { background: rgba(255, 255, 255, 0.5); }
+
+    .case-card-thumb {
+      width: 100%;
+      aspect-ratio: 4/3;
+      object-fit: cover;
+      object-position: top;
+      display: block;
+      filter: grayscale(10%) brightness(0.9);
+      transition: filter 0.3s;
+    }
+
+    body.light .case-card-thumb { filter: grayscale(5%) brightness(1); }
+    .case-card:hover .case-card-thumb { filter: grayscale(0%) brightness(1); }
+
+    .case-card-thumb-wrap { position: relative; }
+    .coming-soon-badge {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      background: var(--bg);
+      color: var(--fg);
+      font-family: 'Montserrat', 'Inter', sans-serif;
+      font-weight: 700;
+      font-size: 18px;
+      letter-spacing: 0.3px;
+      padding: 10px 26px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .case-card-body {
+      padding: 24px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .case-card-num {
+      font-size: 11px;
+      color: var(--dim);
+      letter-spacing: 1px;
+      margin-bottom: 4px;
+    }
+
+    .case-card-company {
+      font-size: 20px;
+      font-weight: 400;
+      color: var(--fg);
+    }
+
+    .case-card-desc {
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    .case-card-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: auto;
+      padding-top: 16px;
+    }
+
+    .case-card-tags {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .case-card-arrow {
+      font-size: 18px;
+      color: var(--dim);
+      transition: transform 0.2s;
+    }
+
+    .case-card:hover .case-card-arrow {
+      transform: translate(3px, -3px);
+      color: var(--fg);
+    }
+
+    @media (max-width: 580px) {
+      .case-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body class="light">
+
+  <!-- Sticky Nav -->
+  <header class="site-nav" id="site-nav">
+    <div class="nav-inner">
+      <a class="nav-logo" href="/old/"><img class="nav-logo-img" src="/images/lp_logo.svg" alt="Leon Penkovich"></a>
+      <div class="nav-right">
+        <button class="nav-toggle" id="theme-toggle" title="Toggle dark/light mode" aria-label="Toggle dark/light mode">
+          <span class="nav-toggle-icon sun"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg></span>
+          <span class="nav-toggle-track"><span class="nav-toggle-thumb"></span></span>
+          <span class="nav-toggle-icon moon"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></span>
+        </button>
+        <ul class="nav-links">
+          <li><a href="#work">Work</a></li>
+          <li><a href="about/">About</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </div>
+      <button class="nav-hamburger" id="nav-hamburger" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+    <div class="nav-mobile-menu" id="nav-mobile-menu">
+      <ul class="nav-mobile-links">
+        <li><a href="#work">Work</a></li>
+        <li><a href="about/">About</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+      <div class="nav-mobile-toggle-row">
+        <span class="nav-mobile-toggle-label">Appearance</span>
+        <button class="nav-toggle" id="theme-toggle-mobile" aria-label="Toggle dark/light mode">
+          <span class="nav-toggle-icon sun"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg></span>
+          <span class="nav-toggle-track"><span class="nav-toggle-thumb"></span></span>
+          <span class="nav-toggle-icon moon"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="wrap">
+
+    <!-- Hero -->
+    <section class="hero">
+      <div class="hero-text">
+        <h1 class="hero-name">Hi, I'm Leon ;)</h1>
+        <p class="hero-tagline">
+          Sr. Product Designer &amp; UX Architect<br>
+          <em>Turning complexity into usability, frustration into delight, and friction into automation since 2009</em>
+        </p>
+        <div class="hero-cta">
+          <a class="cta-primary" href="#contact">Get in touch</a>
+          <a class="cta-secondary" href="https://calendly.com/leon-penko" target="_blank" rel="noopener">Schedule a meeting</a>
+        </div>
+      </div>
+      <div class="hero-photo" aria-hidden="true">
+        <canvas id="sky-canvas"></canvas>
+        <div class="hero-sun" id="hero-sun"></div>
+        <div class="click-hint" id="click-hint">
+          <p class="hint-psst">Psst…</p>
+          <p class="hint-sub" id="hint-subject"></p>
+          <svg class="hint-arrow" viewBox="0 0 55 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path class="hint-arrow-path" d="M53,30 C42,18 18,0 0,2" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div class="hero-leaves-wrap">
+          <canvas id="wind-canvas"></canvas>
+          <img class="leaves-themed leaves-black" src="/images/leafs_white.svg" alt="">
+          <img class="leaves-themed leaves-white" src="/images/leafs_black.svg" alt="">
+        </div><!-- /.hero-leaves-wrap -->
+        <canvas id="cloud-canvas"></canvas>
+      </div>
+    </section>
+
+    <!-- Work -->
+    <section class="work-section" id="work">
+      <p class="section-label">Selected Work</p>
+      <div class="case-grid">
+
+        <a class="case-card" href="wizecare/">
+          <img class="case-card-thumb" src="/images/wizecare_thumb.png" alt="Wizecare dashboard UI">
+          <div class="case-card-body">
+            <p class="case-card-company">Wizecare</p>
+            <p class="case-card-desc">Digital Health Platform - Remote Physical Therapy</p>
+            <div class="case-card-footer">
+              <div class="case-card-tags">
+                <span class="tag">Product Design</span>
+                <span class="tag">UX Research</span>
+                <span class="tag">Product Management</span>
+              </div>
+              <span class="case-card-arrow">↗</span>
+            </div>
+          </div>
+        </a>
+
+        <a class="case-card" href="totango/">
+          <img class="case-card-thumb" src="/images/totango_thumb.png" alt="Totango UI">
+          <div class="case-card-body">
+            <p class="case-card-company">Totango</p>
+            <p class="case-card-desc">Customer Success SaaS - Modular Widget System</p>
+            <div class="case-card-footer">
+              <div class="case-card-tags">
+                <span class="tag">Lead Design</span>
+                <span class="tag">Design System</span>
+                <span class="tag">UX Research</span>
+              </div>
+              <span class="case-card-arrow">↗</span>
+            </div>
+          </div>
+        </a>
+
+        <a class="case-card" href="economix/">
+          <img class="case-card-thumb" src="/images/economix_thumb.png" alt="Economix crowdsourced crypto rating and forecasting platform UI">
+          <div class="case-card-body">
+            <p class="case-card-company">Economix</p>
+            <p class="case-card-desc">Fintech / Crypto Platform - Crowdsourced Rating &amp; Forecasting Ecosystem</p>
+            <div class="case-card-footer">
+              <div class="case-card-tags">
+                <span class="tag">UX Architecture</span>
+                <span class="tag">Design Management</span>
+                <span class="tag">0-to-1</span>
+              </div>
+              <span class="case-card-arrow">↗</span>
+            </div>
+          </div>
+        </a>
+
+        <div class="case-card case-card--soon">
+          <div class="case-card-thumb-wrap">
+            <img class="case-card-thumb" src="/images/moe_thumb.png" alt="MOE - Israeli Ministry of Education student app UI, coming soon">
+            <div class="case-card-thumb-tint"></div>
+            <span class="coming-soon-badge">Coming Soon</span>
+          </div>
+          <div class="case-card-body">
+            <p class="case-card-company">External Student Mobile App (Israel MOE)</p>
+            <p class="case-card-desc">Ministry of Education - Student Exam &amp; Progress App</p>
+            <div class="case-card-footer">
+              <div class="case-card-tags">
+                <span class="tag">UX Architecture</span>
+                <span class="tag">Design Management</span>
+                <span class="tag">UX Research</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section class="contact-section" id="contact">
+      <p class="section-label">Get in Touch</p>
+      <p class="contact-intro">
+        Open to new roles, collaborations, and conversations. The fastest way to reach me is email - I usually respond the same day.
+      </p>
+
+      <div class="contact-layout">
+
+        <div class="contact-links-col">
+          <a class="contact-row" href="mailto:leon.penko@gmail.com">
+            <span class="contact-row-label">Email</span>
+            <span class="contact-row-value">leon.penko@gmail.com</span>
+          </a>
+          <a class="contact-row" href="https://linkedin.com/in/leonpenko/" target="_blank" rel="noopener">
+            <span class="contact-row-label">LinkedIn</span>
+            <span class="contact-row-value">leonpenko ↗</span>
+          </a>
+          <a class="contact-row" href="tel:+972544208357">
+            <span class="contact-row-label">Phone</span>
+            <span class="contact-row-value">+972 54 420 8357</span>
+          </a>
+          <a class="contact-row" href="/LeonPenkovich_SRPD_UXA_CV_2026.pdf" target="_blank" rel="noopener">
+            <span class="contact-row-label">PDF Portfolio</span>
+            <span class="contact-row-value">Download ↗</span>
+          </a>
+          <a class="contact-row" href="https://calendly.com/leon-penko" target="_blank" rel="noopener">
+            <span class="contact-row-label">Schedule a Meeting</span>
+            <span class="contact-row-value">Book a call ↗</span>
+          </a>
+        </div>
+
+        <form class="contact-form" id="contact-form">
+          <div class="form-field">
+            <label class="form-label" for="name">Name</label>
+            <input class="form-input" id="name" name="name" type="text" placeholder="Your name" required>
+          </div>
+          <div class="form-field">
+            <label class="form-label" for="email">Email</label>
+            <input class="form-input" id="email" name="email" type="email" placeholder="your@email.com" required>
+          </div>
+          <div class="form-field">
+            <label class="form-label" for="message">Message</label>
+            <textarea class="form-textarea" id="message" name="message" placeholder="What's on your mind?" required></textarea>
+          </div>
+          <button class="form-submit" type="submit">Send message</button>
+        </form>
+
+        <div id="contact-success" style="display:none; padding: 40px 0;">
+          <p style="font-size: 20px; color: var(--fg); margin-bottom: 12px;">Message received.</p>
+          <p style="font-size: 14px; color: var(--muted); line-height: 1.6;">I'll read it carefully and get back to you - usually within the same day.</p>
+        </div>
+
+      </div>
+    </section>
+
+    <footer>
+      <span style="display:flex;align-items:center;gap:10px;">
+        <img src="/images/lp_logo.svg" alt="Leon Penkovich" class="footer-logo" style="height:20px;width:auto;opacity:0.4;">
+        © 2026 Leon Penkovich · All rights reserved
+      </span>
+      <span>Sr. Product Designer &amp; UX Architect</span>
+    </footer>
+
+  </div>
+
+  <script src="js/theme.js"></script>
+  <script src="js/chat.js"></script>
+  <script>
+    // Sun: sinks between plants on scroll (light mode only)
+    (function () {
+      const sun = document.getElementById('hero-sun');
+      if (!sun) return;
+      window.addEventListener('scroll', function () {
+        const hero = document.querySelector('.hero');
+        const heroH = hero ? hero.offsetHeight : 600;
+        const p = Math.min(1, window.scrollY / heroH);
+        sun.style.transform = 'translateY(' + (p * 320) + 'px)';
+        if (document.body.classList.contains('light')) {
+          sun.style.opacity = Math.max(0, 1 - p * 2);
+        } else {
+          sun.style.removeProperty('opacity');
+        }
+      }, { passive: true });
+    })();
+
+    // Preload sky SVGs once
+    var _sky = {};
+    (function () {
+      function loadSVG(path, color) {
+        return fetch(path).then(r => r.text()).then(txt => {
+          const blob = new Blob([txt.replace(/currentColor/g, color)], {type:'image/svg+xml'});
+          const url = URL.createObjectURL(blob);
+          return new Promise(res => {
+            const img = new Image();
+            img.onload = () => { URL.revokeObjectURL(url); res(img); };
+            img.src = url;
+          });
+        });
+      }
+      Promise.all([
+        loadSVG('/images/moon.svg',    '#2E3642'),
+        loadSVG('/images/clouds.svg',  '#dddad4'),
+        loadSVG('/images/clouds.svg',  '#2E3642'),
+        loadSVG('/images/stars.svg',   '#2E3642')
+      ]).then(([m,cd,cn,s]) => { _sky.moon = m; _sky.cloudDay = cd; _sky.cloudNight = cn; _sky.star = s; });
+    })();
+
+    // Sky canvas — moon + stars BEHIND plants (z-index: 0)
+    (function () {
+      const cc = document.getElementById('sky-canvas');
+      if (!cc) return;
+      const ctx = cc.getContext('2d');
+
+      const STARS = Array.from({length: 14}, () => ({
+        rx: 0.04 + Math.random()*0.90, ry: 0.02 + Math.random()*0.33,
+        scale: 0.55 + Math.random()*0.9, ph: Math.random()*Math.PI*2
+      }));
+
+      let themeMoonAlpha = 0, scrollDrop = 0, scrollMoonAlpha = 1;
+
+      function resize() { cc.width = cc.offsetWidth||480; cc.height = cc.offsetHeight||480; }
+      function light()  { return document.body.classList.contains('light'); }
+
+      window.addEventListener('scroll', function () {
+        const p = Math.min(1, window.scrollY / (document.querySelector('.hero')?.offsetHeight||600));
+        scrollDrop = p * 320;
+        scrollMoonAlpha = Math.max(0, 1 - p * 2);
+      }, { passive: true });
+
+      function drawSky() {
+        ctx.clearRect(0, 0, cc.width, cc.height);
+        if (light() && !window._moonForceDraw) { requestAnimationFrame(drawSky); return; }
+
+        const tgt = 1;
+        if (themeMoonAlpha < tgt) themeMoonAlpha = Math.min(tgt, themeMoonAlpha + 0.025);
+
+        const alpha = window._moonForceDraw
+          ? (window._moonFadeOverride !== undefined ? window._moonFadeOverride : 1)
+          : themeMoonAlpha * scrollMoonAlpha;
+        if (alpha < 0.01) { requestAnimationFrame(drawSky); return; }
+        if (!_sky.moon || !_sky.star) { requestAnimationFrame(drawSky); return; }
+
+        const t = Date.now() * 0.001;
+        const sx = cc.width - 41;
+        const sy = 35 + scrollDrop + (window._moonExtraY || 0);
+
+        ctx.save(); ctx.globalAlpha = alpha;
+        ctx.drawImage(_sky.moon, sx - 23, sy - 23, 46, 46);
+        ctx.restore();
+
+        if (!window._moonForceDraw) {
+          STARS.forEach(st => {
+            const op = alpha * (0.22 + 0.32 * Math.sin(st.ph + t * 0.22));
+            const sz = st.scale * 7;
+            ctx.save(); ctx.globalAlpha = Math.max(0, op);
+            ctx.drawImage(_sky.star,
+              st.rx * cc.width - sz/2,
+              st.ry * cc.height + scrollDrop - sz/2,
+              sz, sz);
+            ctx.restore();
+          });
+        }
+
+        requestAnimationFrame(drawSky);
+      }
+
+      window.addEventListener('resize', resize);
+      resize();
+      drawSky();
+
+      // Reset on theme change
+      var lastLight = light();
+      setInterval(function () {
+        const l = light();
+        if (l !== lastLight) {
+          themeMoonAlpha = l ? 0 : themeMoonAlpha;
+          lastLight = l;
+        }
+      }, 100);
+    })();
+
+    // Cloud canvas — clouds ABOVE plants (z-index: 3), with edge fade
+    (function () {
+      const cc = document.getElementById('cloud-canvas');
+      if (!cc) return;
+      const ctx = cc.getContext('2d');
+      const clouds = [];
+      let windX = 0, rayAngle = 0, scrollDrop = 0;
+
+      const CLOUD_SIZES = [[38,13],[54,18],[70,23]];
+      const EDGE_FADE = 40; // px from edge to start fading
+
+      function resize() { cc.width = cc.offsetWidth||480; cc.height = cc.offsetHeight||480; }
+      function sp()    { return { x: cc.width - 41, y: 35 + scrollDrop + (window._sunAnimY || 0) }; }
+      function light() { return document.body.classList.contains('light'); }
+      function v(n)    { return getComputedStyle(document.body).getPropertyValue(n).trim(); }
+      function hexA(hex, a) {
+        hex = (hex||'#aaa').replace('#','');
+        if (hex.length===3) hex=hex.split('').map(c=>c+c).join('');
+        return 'rgba('+parseInt(hex.slice(0,2),16)+','+parseInt(hex.slice(2,4),16)+','+parseInt(hex.slice(4,6),16)+','+a+')';
+      }
+
+      window.addEventListener('scroll', function () {
+        const p = Math.min(1, window.scrollY / (document.querySelector('.hero')?.offsetHeight||600));
+        scrollDrop = p * 320;
+      }, { passive: true });
+
+      function drawRays(s) {
+        const R = 23, N = 14, step = (Math.PI*2)/N;
+        const col = v('--leaf-front') || '#c8c5c0';
+        const t = Date.now() * 0.0006;
+        for (let i = 0; i < N; i++) {
+          const ang = rayAngle + i*step, long = i%2===0;
+          const wave = Math.sin(t*1.1 + i*1.3)*3.5 + Math.sin(t*0.7 + i*2.1)*2;
+          const len = Math.max(4, (long?15:7) + wave);
+          const x1=s.x+Math.cos(ang)*(R+3), y1=s.y+Math.sin(ang)*(R+3);
+          const x2=s.x+Math.cos(ang)*(R+3+len), y2=s.y+Math.sin(ang)*(R+3+len);
+          const g = ctx.createLinearGradient(x1,y1,x2,y2);
+          g.addColorStop(0, hexA(col, long?0.65:0.42));
+          g.addColorStop(1, hexA(col, 0));
+          ctx.save();
+          ctx.strokeStyle=g; ctx.lineWidth=long?1.3:0.75; ctx.lineCap='round';
+          ctx.beginPath(); ctx.moveTo(x1,y1); ctx.lineTo(x2,y2); ctx.stroke();
+          ctx.restore();
+        }
+        rayAngle += 0.00035;
+      }
+
+      function spawnCloud() {
+        if (Math.abs(windX) < 0.15 || clouds.length >= 3) return;
+        const s = sp();
+        for (const c of clouds) { if (Math.hypot(c.x-s.x, c.y-s.y)<24) return; }
+        const a = Math.random()*Math.PI*2, d = 8+Math.random()*22;
+        const [cw,ch] = CLOUD_SIZES[Math.floor(Math.random()*3)];
+        const isDay = light();
+        clouds.push({
+          x: s.x+Math.cos(a)*d, y: s.y+Math.sin(a)*d,
+          vel: -windX*(0.18+Math.random()*0.28),
+          w: cw, h: ch, life: 0, maxLife: 160+Math.random()*120,
+          maxOp: isDay ? 0.22 : 0.7,
+          img: isDay ? _sky.cloudDay : _sky.cloudNight
+        });
+      }
+
+      function drawClouds() {
+        ctx.clearRect(0, 0, cc.width, cc.height);
+        const s = sp(); const isLight = light();
+        if (isLight) drawRays(s);
+        if (Math.random() < Math.abs(windX)*0.04) spawnCloud();
+        for (let i = clouds.length-1; i >= 0; i--) {
+          const c = clouds[i]; c.x += c.vel; c.life++;
+          const h = c.maxLife/2;
+          const lifeOp = c.life < h ? (c.life/h)*c.maxOp : ((c.maxLife-c.life)/h)*c.maxOp;
+          if (c.life >= c.maxLife) { clouds.splice(i,1); continue; }
+          if (!c.img) continue;
+          // Edge fade: soft disappear near left/right canvas edges
+          const edgeFade = Math.min(Math.min(c.x, cc.width-c.x) / EDGE_FADE, 1);
+          const op = lifeOp * Math.max(0, edgeFade);
+          ctx.save();
+          ctx.globalAlpha = Math.max(0, op);
+          ctx.shadowColor = isLight ? 'rgba(100,96,90,0.2)' : 'rgba(8,8,8,0.2)';
+          ctx.shadowBlur  = 3;
+          ctx.drawImage(c.img, c.x-c.w/2, c.y-c.h/2, c.w, c.h);
+          ctx.restore();
+        }
+        requestAnimationFrame(drawClouds);
+      }
+
+      document.addEventListener('mousemove', e => { windX=(e.clientX/window.innerWidth-0.5)*2; });
+      document.addEventListener('mouseleave', () => { windX=0; });
+      window.addEventListener('resize', resize);
+      resize();
+      drawClouds();
+    })();
+
+    // Wind line canvas effect
+    (function () {
+      const canvas = document.getElementById('wind-canvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      let windX = 0;
+      const particles = [];
+
+      function resize() {
+        canvas.width = canvas.offsetWidth;
+        canvas.height = canvas.offsetHeight;
+      }
+
+      function getColor() {
+        return getComputedStyle(document.documentElement).getPropertyValue('--dim').trim() || '#aaaaaa';
+      }
+
+      function spawn() {
+        if (Math.abs(windX) < 0.1) return;
+        const vel = -windX * (5 + Math.random() * 7);
+        particles.push({
+          x: vel > 0 ? -30 : canvas.width + 30,
+          y: 10 + Math.random() * (canvas.height - 20),
+          vel: vel,
+          len: 12 + Math.random() * 32,
+          opacity: 0,
+          maxOp: 0.45 + Math.random() * 0.35 * Math.abs(windX),
+          done: false
+        });
+      }
+
+      function drawWind() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        const color = getColor();
+        if (Math.random() < Math.abs(windX) * 0.5) spawn();
+
+        for (let i = particles.length - 1; i >= 0; i--) {
+          const p = particles[i];
+          p.x += p.vel;
+          if (!p.done) {
+            p.opacity += 0.05;
+            if (p.opacity >= p.maxOp) p.done = true;
+          } else {
+            p.opacity -= 0.03;
+          }
+          if (p.opacity <= 0 || p.x < -80 || p.x > canvas.width + 80) {
+            particles.splice(i, 1); continue;
+          }
+          ctx.save();
+          ctx.globalAlpha = p.opacity;
+          ctx.strokeStyle = color;
+          ctx.lineWidth = 0.8;
+          ctx.lineCap = 'round';
+          ctx.beginPath();
+          ctx.moveTo(p.x, p.y);
+          ctx.lineTo(p.x - p.len * Math.sign(p.vel), p.y);
+          ctx.stroke();
+          ctx.restore();
+        }
+        requestAnimationFrame(drawWind);
+      }
+
+      document.addEventListener('mousemove', e => {
+        windX = (e.clientX / window.innerWidth - 0.5) * 2;
+      });
+      document.addEventListener('mouseleave', () => { windX = 0; });
+      window.addEventListener('resize', resize);
+      resize();
+      drawWind();
+    })();
+
+    // Leaf interactions — wind only (skewX based on mouse X)
+    (function () {
+      const wrap = document.querySelector('.hero-leaves-wrap');
+      if (!wrap) return;
+
+      document.addEventListener('mousemove', function (e) {
+        const skew = (e.clientX / window.innerWidth - 0.5) * 2 * 7;
+        wrap.style.transform = 'skewX(' + skew.toFixed(2) + 'deg)';
+      });
+
+      document.addEventListener('mouseleave', function () {
+        wrap.style.transform = 'skewX(0deg)';
+      });
+    })();
+
+    window.addEventListener('scroll', () => {
+      document.getElementById('site-nav').classList.toggle('scrolled', window.scrollY > 10);
+    });
+
+    // ── Click hint ──
+    function showHint(text) {
+      var hint    = document.getElementById('click-hint');
+      var subject = document.getElementById('hint-subject');
+      if (!hint || !subject) return;
+      subject.textContent = text;
+      hint.classList.add('hint-visible');
+      setTimeout(function () { hint.classList.remove('hint-visible'); }, 5000);
+    }
+
+    // First visit — light mode
+    (function () {
+      if (sessionStorage.getItem('click-hint-shown')) return;
+      sessionStorage.setItem('click-hint-shown', '1');
+      if (!document.body.classList.contains('light')) return;
+      setTimeout(function () { showHint('The sun is clickable'); }, 500);
+    })();
+
+    // ── Sun/Moon click → animated theme transition ──
+    (function () {
+      var busy = false;
+      window._moonExtraY = 0;
+      window._moonForceDraw = false;
+      window._moonFadeOverride = 1;
+
+      function ease(p) { return p < 0.5 ? 2*p*p : -1+(4-2*p)*p; }
+
+      function animVal(from, to, dur, onUpdate, onDone) {
+        var t0 = null;
+        (function frame(t) {
+          if (!t0) t0 = t;
+          var p = Math.min(1, (t - t0) / dur);
+          onUpdate(from + (to - from) * ease(p));
+          if (p < 1) requestAnimationFrame(frame);
+          else if (onDone) onDone();
+        })(performance.now());
+      }
+
+      function applyTheme(dark) {
+        document.body.classList.add('theme-transitioning');
+        if (dark) document.body.classList.remove('light');
+        else      document.body.classList.add('light');
+        try { localStorage.setItem('theme', dark ? 'dark' : 'light'); } catch(e){}
+        setTimeout(function() { document.body.classList.remove('theme-transitioning'); }, 1400);
+        if (dark && !sessionStorage.getItem('click-hint-dark-shown')) {
+          sessionStorage.setItem('click-hint-dark-shown', '1');
+          setTimeout(function () { showHint('The moon is clickable'); }, 800);
+        }
+      }
+
+      // Day → Night: sun sinks, moon rises
+      function sunsetToNight() {
+        if (busy) return; busy = true;
+        var sun = document.getElementById('hero-sun');
+        if (sun) { sun.classList.add('sun-animating'); sun.style.transition = 'none'; }
+
+        animVal(0, 380, 700, function(y) {
+          window._sunAnimY = y;
+          if (sun) {
+            sun.style.transform = 'translateY(' + y + 'px)';
+            sun.style.opacity   = Math.max(0, 1 - y/280).toString();
+          }
+        });
+
+        setTimeout(function() {
+          applyTheme(true);
+          window._moonExtraY = 350;
+          animVal(350, 0, 650, function(y) { window._moonExtraY = y; });
+        }, 350);
+
+        setTimeout(function() {
+          window._sunAnimY = 0;
+          if (sun) {
+            sun.style.cssText = '';
+            sun.classList.remove('sun-animating');
+          }
+          busy = false;
+        }, 1400);
+      }
+
+      // Night → Day: moon sinks, sun rises
+      function moonriseToDay() {
+        if (busy) return; busy = true;
+
+        window._moonForceDraw = true;
+        window._moonFadeOverride = 1;
+        window._moonExtraY = 0;
+        animVal(0, 380, 700, function(y) {
+          window._moonExtraY      = y;
+          window._moonFadeOverride = Math.max(0, 1 - y/280);
+        }, function() {
+          window._moonForceDraw    = false;
+          window._moonExtraY       = 0;
+          window._moonFadeOverride = 1;
+        });
+
+        setTimeout(function() {
+          applyTheme(false);
+          var sun = document.getElementById('hero-sun');
+          if (sun) {
+            sun.classList.add('sun-animating');
+            sun.style.cssText = 'transition:none;transform:translateY(380px);opacity:0';
+            window._sunAnimY = 380;
+            setTimeout(function() {
+              animVal(380, 0, 650, function(y) {
+                window._sunAnimY = y;
+                sun.style.transform = 'translateY(' + y + 'px)';
+                sun.style.opacity   = Math.min(1, (380-y)/280).toString();
+              }, function() {
+                window._sunAnimY = 0;
+                sun.style.cssText = '';
+                sun.classList.remove('sun-animating');
+              });
+            }, 50);
+          }
+        }, 350);
+
+        setTimeout(function() { busy = false; }, 1400);
+      }
+
+      // Sun click
+      var sunEl = document.getElementById('hero-sun');
+      if (sunEl) sunEl.addEventListener('click', function() {
+        if (document.body.classList.contains('light')) sunsetToNight();
+      });
+
+      // Moon click on sky-canvas
+      var skyC = document.getElementById('sky-canvas');
+      if (skyC) {
+        skyC.style.pointerEvents = 'auto';
+        skyC.addEventListener('mousemove', function(e) {
+          if (document.body.classList.contains('light')) { skyC.style.cursor = 'default'; return; }
+          var r = skyC.getBoundingClientRect();
+          var cx = (e.clientX - r.left) * (skyC.width / r.width);
+          var cy = (e.clientY - r.top)  * (skyC.height / r.height);
+          skyC.style.cursor = Math.hypot(cx - (skyC.width-41), cy - (35 + (window._moonExtraY||0))) < 32 ? 'pointer' : 'default';
+        });
+        skyC.addEventListener('click', function(e) {
+          if (document.body.classList.contains('light')) return;
+          var r = skyC.getBoundingClientRect();
+          var cx = (e.clientX - r.left) * (skyC.width / r.width);
+          var cy = (e.clientY - r.top)  * (skyC.height / r.height);
+          if (Math.hypot(cx - (skyC.width-41), cy - (35 + (window._moonExtraY||0))) < 32) moonriseToDay();
+        });
+      }
+    })();
+
+    document.getElementById('contact-form').addEventListener('submit', function(e) {
+      e.preventDefault();
+      fetch('https://formspree.io/f/mbdeyzlp', {
+        method: 'POST',
+        headers: { 'Accept': 'application/json' },
+        body: new FormData(this)
+      }).then(() => {
+        document.getElementById('contact-form').style.display = 'none';
+        document.getElementById('contact-success').style.display = 'block';
+      }).catch(() => {
+        alert('Something went wrong. Please try again.');
+      });
+    });
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,766 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Wizecare - Leon Penkovich</title>
+  <meta name="description" content="Personalized remote physical therapy platform. Product design, UX research, and product management case study by Leon Penkovich.">
+  <link rel="stylesheet" href="/site/base/style.css">
+<link rel="stylesheet" href="../neuro-theme.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,300,0,0" />
+  <style>body { background: var(--bg); }</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@200&display=swap">
+</head>
+<body class="light"><script>try{localStorage.setItem('theme','dark')}catch(e){}document.body.classList.remove('light')</script>
+
+  <header class="site-nav" id="site-nav">
+    <div class="nav-inner">
+      <a class="nav-logo" href="../../index.html"><img class="nav-logo-img" src="/images/lp_logo.svg" alt="Leon Penkovich"></a>
+      <div class="nav-right">
+        <button class="nav-toggle" id="theme-toggle" title="Toggle dark/light mode" aria-label="Toggle dark/light mode">
+          <span class="nav-toggle-icon sun"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg></span>
+          <span class="nav-toggle-track"><span class="nav-toggle-thumb"></span></span>
+          <span class="nav-toggle-icon moon"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></span>
+        </button>
+        <ul class="nav-links">
+          <li><a href="../../index.html#work">Work</a></li>
+          <li><a href="../about/index.html">About</a></li>
+          <li><a href="../../index.html#contact">Contact</a></li>
+        </ul>
+      </div>
+      <button class="nav-hamburger" id="nav-hamburger" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+    <div class="nav-mobile-menu" id="nav-mobile-menu">
+      <ul class="nav-mobile-links">
+        <li><a href="../../index.html#work">Work</a></li>
+        <li><a href="../about/index.html">About</a></li>
+        <li><a href="../../index.html#contact">Contact</a></li>
+      </ul>
+      <div class="nav-mobile-toggle-row">
+        <span class="nav-mobile-toggle-label">Appearance</span>
+        <button class="nav-toggle" id="theme-toggle-mobile" aria-label="Toggle dark/light mode">
+          <span class="nav-toggle-icon sun"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg></span>
+          <span class="nav-toggle-track"><span class="nav-toggle-thumb"></span></span>
+          <span class="nav-toggle-icon moon"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="wrap">
+    <a class="cs-back" href="../../index.html?page=work"><span class="nx b" aria-hidden="true">‹</span>All work</a>
+
+    <header class="cs-hero">
+      <h1 class="cs-title"><span class="cs-brand">Wizecare<span class="cs-dot" aria-hidden="true"></span></span><span class="cs-thin">Personalized Remote<br class="cs-br"> Physical Therapy</span></h1>
+      <p class="cs-subtitle">
+        A digital health platform enabling physical therapists to treat and monitor patients remotely - from a Microsoft Kinect prototype to adoption across major HMOs.
+      </p>
+      <div class="cs-meta">
+        <div class="cs-meta-item">
+          <p class="cs-meta-label">My Role</p>
+          <p class="cs-meta-value">Product Designer · UX Researcher · Product Manager</p>
+        </div>
+        <div class="cs-meta-item">
+          <p class="cs-meta-label">Industry</p>
+          <p class="cs-meta-value">Digital Health</p>
+        </div>
+        <div class="cs-meta-item">
+          <p class="cs-meta-label">Impact</p>
+          <p class="cs-meta-value">~6,000 patients · 5 new market competitors</p>
+        </div>
+      </div>
+    </header>
+
+    <div class="cs-body">
+
+      <!-- Background -->
+      <section class="cs-section">
+        <div class="cs-section-header">
+          <span class="cs-section-num">01</span>
+          <span class="cs-section-title">Background</span>
+        </div>
+        <div class="cs-intro-layout">
+          <div>
+            <h2 class="cs-h2">What is Wizecare?</h2>
+            <p class="cs-p">
+              WizeCare is a digital health platform that enables physical therapists to treat and monitor patients remotely, while patients can access guided therapy anytime and anywhere. The idea originated with the use of the Microsoft Kinect camera and its skeleton tracking technology to analyze patient movement and posture - an innovation that evolved into a comprehensive platform adopted by leading HMOs worldwide.
+            </p>
+          </div>
+          <div class="cs-intro-img-wrap">
+            <img src="/images/wizecare_matt.png" alt="Wizecare" class="cs-intro-img">
+          </div>
+        </div>
+        <hr class="cs-divider">
+        <h2 class="cs-h2">Main Goal</h2>
+        <p class="cs-p">
+          Building a platform that helps PTs manage larger caseloads efficiently, reduce unnecessary rehab costs, and strengthen patient trust through transparent progress tracking and tailored exercise programs.
+        </p>
+        <p class="cs-p" style="margin-top: 16px;">
+          As both Product Designer and PM, I designed the flows, MVP, and GA release while leading strategy and roadmap. I validated with PTs and patients, and drove Product-Led Growth through CSAT feedback loops.
+        </p>
+      </section>
+
+      <!-- Problem -->
+      <section class="cs-section">
+        <div class="cs-section-header">
+          <span class="cs-section-num">02</span>
+          <span class="cs-section-title">Problem Statements</span>
+        </div>
+        <h2 class="cs-h2">Three problems driving the design</h2>
+
+        <div class="problem-pairs-grid problem-pairs-grid--3">
+
+          <div class="problem-pair">
+            <div class="problem-card-top">
+              <p class="problem-num">Problem statement 01</p>
+              <p class="problem-title">Insurance Exposed to Rehab Fraud</p>
+              <p class="problem-body">
+                Insurance companies often pay for PT sessions without being able to verify whether claimed rehab hours were truly necessary. Some therapists may exploit this by submitting inflated or false reports, causing financial losses for insurers.
+              </p>
+            </div>
+            <ul class="problem-facts">
+              <li class="problem-fact">
+                <span class="material-symbols-outlined problem-fact-icon">article</span>
+                <div>
+                  <p class="problem-fact-label">What is the problem?</p>
+                  <p class="problem-fact-value">Unverified rehab plans</p>
+                </div>
+              </li>
+              <li class="problem-fact">
+                <span class="material-symbols-outlined problem-fact-icon">person_pin</span>
+                <div>
+                  <p class="problem-fact-label">Who is affected?</p>
+                  <p class="problem-fact-value">Insurance companies</p>
+                </div>
+              </li>
+              <li class="problem-fact">
+                <span class="material-symbols-outlined problem-fact-icon">hub</span>
+                <div>
+                  <p class="problem-fact-label">Why it's a problem:</p>
+                  <p class="problem-fact-value">Fraud risk & money loss</p>
+                </div>
+              </li>
+            </ul>
+            <div class="problem-pair-img-wrap">
+              <img src="/images/wizecare_problem1.jpg" alt="Insurance fraud evidence" class="problem-pair-img">
+            </div>
+          </div>
+
+          <div class="problem-pair">
+            <div class="problem-card-top">
+              <p class="problem-num">Problem statement 02</p>
+              <p class="problem-title">Adherence Gap in Physical Therapy</p>
+              <p class="problem-body">
+                Most rehab (70–80%) happens outside the clinic, yet up to 65% of patients don't follow their programs properly. This leads to misreporting, longer recovery times, and disputes with insurers.
+              </p>
+            </div>
+            <ul class="problem-facts">
+              <li class="problem-fact">
+                <span class="material-symbols-outlined problem-fact-icon">article</span>
+                <div>
+                  <p class="problem-fact-label">What is the problem?</p>
+                  <p class="problem-fact-value">Adherence gap</p>
+                </div>
+              </li>
+              <li class="problem-fact">
+                <span class="material-symbols-outlined problem-fact-icon">person_pin</span>
+                <div>
+                  <p class="problem-fact-label">Who is affected?</p>
+                  <p class="problem-fact-value">Physical therapist, patients</p>
+                </div>
+              </li>
+              <li class="problem-fact">
+                <span class="material-symbols-outlined problem-fact-icon">hub</span>
+                <div>
+                  <p class="problem-fact-label">Why it's a problem:</p>
+                  <p class="problem-fact-value">Slower recovery, higher costs</p>
+                </div>
+              </li>
+            </ul>
+            <div class="problem-pair-img-wrap">
+              <img src="/images/wizecare_problem2.jpg" alt="Patient on crutches" class="problem-pair-img">
+            </div>
+          </div>
+
+          <div class="problem-pair">
+            <div class="problem-card-top">
+              <p class="problem-num">Problem statement 03</p>
+              <p class="problem-title">Limited Visibility Beyond the Clinic</p>
+              <p class="problem-body">
+                Clinic managers struggle to monitor the full rehab journey. They must assign the right PTs to the right patients, yet most of the process happens unmonitored outside the clinic.
+              </p>
+            </div>
+            <ul class="problem-facts">
+              <li class="problem-fact">
+                <span class="material-symbols-outlined problem-fact-icon">article</span>
+                <div>
+                  <p class="problem-fact-label">What is the problem?</p>
+                  <p class="problem-fact-value">Lack of patient risk management</p>
+                </div>
+              </li>
+              <li class="problem-fact">
+                <span class="material-symbols-outlined problem-fact-icon">person_pin</span>
+                <div>
+                  <p class="problem-fact-label">Who is affected?</p>
+                  <p class="problem-fact-value">Clinic manager, patients</p>
+                </div>
+              </li>
+              <li class="problem-fact">
+                <span class="material-symbols-outlined problem-fact-icon">hub</span>
+                <div>
+                  <p class="problem-fact-label">Why it's a problem:</p>
+                  <p class="problem-fact-value">Patient complaints, revenue loss</p>
+                </div>
+              </li>
+            </ul>
+            <div class="problem-pair-img-wrap">
+              <img src="/images/wizecare_problem3.jpg" alt="Clinic file management" class="problem-pair-img">
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- Research -->
+      <section class="cs-section">
+        <div class="cs-section-header">
+          <span class="cs-section-num">03</span>
+          <span class="cs-section-title">Research</span>
+        </div>
+        <div class="research-phase">
+          <p class="research-phase-label">Contextual Inquiry</p>
+          <div class="cs-split-layout">
+            <div>
+              <h2 class="cs-h2">Watching PT's at Their Work</h2>
+              <ul class="research-list">
+                <li class="research-item"><div class="research-dot"></div><p class="research-text">Observed therapists' daily tasks (assessments, rehab planning, documentation) and measured time spent.</p></li>
+                <li class="research-item"><div class="research-dot"></div><p class="research-text">Mapped their digital workflows to understand which systems they use.</p></li>
+                <li class="research-item"><div class="research-dot"></div><p class="research-text">Identified adoption barriers to design smoother onboarding for the new app.</p></li>
+                <li class="research-item"><div class="research-dot"></div><p class="research-text">Learned that the full patient rehab journey is the common ground across all PTs' work.</p></li>
+              </ul>
+            </div>
+            <div class="cs-split-img-wrap">
+              <img src="/images/wizecare_different_pt_roles.png" alt="Different PT roles observed" class="cs-split-img">
+            </div>
+          </div>
+        </div>
+
+        <hr class="cs-divider">
+
+        <div class="research-phase">
+          <div class="cs-split-layout">
+            <div class="cs-split-img-wrap cs-split-img-wrap--light-bg">
+              <img src="/images/wizecare_interviews.png" alt="Stakeholder interviews" class="cs-split-img cs-split-img--nobg">
+            </div>
+            <div>
+              <p class="research-phase-label">Qualitative Research</p>
+              <h2 class="cs-h2">Stakeholder &amp; User Interviews</h2>
+              <ul class="research-list">
+                <li class="research-item"><div class="research-dot"></div><p class="research-text">Interviewed a wide range of stakeholders: clinic managers and physical therapists in various roles.</p></li>
+                <li class="research-item"><div class="research-dot"></div><p class="research-text">Covered diverse patient groups: elderly, sports injuries, work-related injuries, and children.</p></li>
+                <li class="research-item"><div class="research-dot"></div><p class="research-text">Conducted interviews across two major Israeli health organizations - Maccabi and Meuhedet.</p></li>
+                <li class="research-item"><div class="research-dot"></div><p class="research-text">Conducted additional interviews with private clinics in Israel and held online sessions with physical therapists from U.S. clinics.</p></li>
+              </ul>
+              <div class="quote-block" style="margin-top: 24px;">
+                <p class="quote-text">"I oversee many patients and therapists, but once rehab leaves the clinic, I lose visibility. When issues come up, it always falls back on us."</p>
+                <p class="quote-attr">Natalie G., PT</p>
+              </div>
+              <div class="quote-block">
+                <p class="quote-text">"I spend too much time repeating redundant assessments, and irrelevant questions only slow the process."</p>
+                <p class="quote-attr">Richard P. Smith, PT</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </section>
+
+      <!-- Insights Mapping -->
+      <section class="cs-section">
+        <div class="cs-section-header">
+          <span class="cs-section-num">04</span>
+          <span class="cs-section-title">Insights Mapping</span>
+        </div>
+        <h2 class="cs-h2">UX Challenges</h2>
+        <p class="cs-p">Key findings from research highlighting barriers to adoption, efficiency, and trust.</p>
+        <div class="ux-cards-row">
+
+          <div class="ux-card">
+            <div class="ux-card-img-wrap">
+              <img src="/images/wizecare_ux_low_trust.jpg" alt="Low Trust in Technology" class="ux-card-img">
+            </div>
+            <div class="ux-card-body">
+              <p class="ux-card-num">01</p>
+              <strong class="ux-card-title">Low Trust in Technology</strong>
+              <p class="ux-card-desc">Concern over losing the human touch in digital care experiences.</p>
+            </div>
+          </div>
+
+          <div class="ux-card">
+            <div class="ux-card-img-wrap">
+              <img src="/images/wizecare_ux_time_constrained.jpg" alt="Time-Constrained Interactions" class="ux-card-img">
+            </div>
+            <div class="ux-card-body">
+              <p class="ux-card-num">02</p>
+              <strong class="ux-card-title">Time-Constrained Interactions</strong>
+              <p class="ux-card-desc">Must reassess patients multiple times per rehab journey.</p>
+            </div>
+          </div>
+
+          <div class="ux-card">
+            <div class="ux-card-img-wrap">
+              <img src="/images/wizecare_ux_felt_unnatural.jpg" alt="Felt Unnatural and Time-Consuming" class="ux-card-img">
+            </div>
+            <div class="ux-card-body">
+              <p class="ux-card-num">03</p>
+              <strong class="ux-card-title">Felt Unnatural and Time-Consuming</strong>
+              <p class="ux-card-desc">PTs prefer face-to-face care; app felt unnatural &amp; time-consuming.</p>
+            </div>
+          </div>
+
+          <div class="ux-card">
+            <div class="ux-card-img-wrap">
+              <img src="/images/wizecare_ux_aligning.jpg" alt="Aligning Diverse PT Workflows" class="ux-card-img">
+            </div>
+            <div class="ux-card-body">
+              <p class="ux-card-num">04</p>
+              <strong class="ux-card-title">Aligning Diverse PT Workflows</strong>
+              <p class="ux-card-desc">From planners to manual therapists and device-based practitioners.</p>
+            </div>
+          </div>
+
+          <div class="ux-card">
+            <div class="ux-card-img-wrap">
+              <img src="/images/wizecare_ux_immediate_value.jpg" alt="Immediate Value and Quick Delivery" class="ux-card-img">
+            </div>
+            <div class="ux-card-body">
+              <p class="ux-card-num">05</p>
+              <strong class="ux-card-title">Immediate Value &amp; Quick Delivery</strong>
+              <p class="ux-card-desc">Physical therapist must gain key clinic insights in minimum clicks.</p>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- Execution -->
+      <section class="cs-section">
+        <div class="cs-section-header">
+          <span class="cs-section-num">05</span>
+          <span class="cs-section-title">Execution</span>
+        </div>
+
+        <div class="execution-step">
+          <p class="step-label">Step 01</p>
+          <div class="cs-split-layout">
+            <div>
+              <h3 class="step-title">Prioritization Matrix</h3>
+              <ul class="research-list">
+                <li class="research-item"><div class="research-dot"></div><p class="research-text">Served as both PM and Designer on this project.</p></li>
+                <li class="research-item"><div class="research-dot"></div><p class="research-text">Conducted competitive research to understand market positioning.</p></li>
+                <li class="research-item"><div class="research-dot"></div><p class="research-text">Built a prioritization matrix to define MVP scope and future roadmap - balancing essential features (patient management, assessment flow, data-driven plans) against nice-to-haves.</p></li>
+              </ul>
+            </div>
+            <div class="cs-split-img-wrap">
+              <img src="/images/wizecare_matrix.png" alt="Prioritization Matrix" class="cs-split-img cs-split-img--no-radius">
+            </div>
+          </div>
+        </div>
+
+        <div class="execution-step">
+          <p class="step-label">Step 02</p>
+          <div class="cs-split-layout">
+            <div class="pan-wrap cs-split-img-wrap--light-bg" id="userflow-pan">
+              <img src="/images/wizecare_userflow_full.png" alt="User Flow" class="pan-img" id="userflow-img" draggable="false">
+              <div class="pan-hint" id="userflow-hint">
+                <span class="material-symbols-outlined pan-hint-icon">pan_tool</span>
+                <span class="pan-hint-text">Drag to explore</span>
+              </div>
+              <button class="pan-btn pan-btn--expand" data-src="/images/wizecare_userflow_full.png" title="Expand"><span class="material-symbols-outlined" style="font-size:16px;">open_in_full</span></button>
+              <div class="pan-controls">
+                <button class="pan-btn" id="userflow-zoom-in"  title="Zoom in">+</button>
+                <button class="pan-btn" id="userflow-zoom-out" title="Zoom out">−</button>
+              </div>
+            </div>
+            <div>
+              <h3 class="step-title">User Flow</h3>
+              <ul class="research-list">
+                <li class="research-item"><div class="research-dot"></div><p class="research-text">Translated strategic decisions into a clear experience path.</p></li>
+                <li class="research-item"><div class="research-dot"></div><p class="research-text">Validated task order and exposed friction points early.</p></li>
+                <li class="research-item"><div class="research-dot"></div><p class="research-text">Bridged strategy to data architecture - defining what information supports each step before touching structure.</p></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="execution-step">
+          <p class="step-label">Step 03</p>
+          <div class="cs-split-layout">
+            <div>
+              <h3 class="step-title">Data Architecture</h3>
+              <ul class="research-list">
+                <li class="research-item"><div class="research-dot"></div><p class="research-text">Structured the system's information hierarchy to define how patient data, assessments, and treatment plans connect across modules.</p></li>
+                <li class="research-item"><div class="research-dot"></div><p class="research-text">Ensured consistency, scalability, and smooth data flow between users and features.</p></li>
+              </ul>
+            </div>
+            <div class="pan-wrap cs-split-img-wrap--light-bg" id="da-pan">
+              <img src="/images/wizecare_data_architecture.png" alt="Data Architecture" class="pan-img" id="da-img" draggable="false">
+              <div class="pan-hint" id="da-hint">
+                <span class="material-symbols-outlined pan-hint-icon">pan_tool</span>
+                <span class="pan-hint-text">Drag to explore</span>
+              </div>
+              <button class="pan-btn pan-btn--expand" data-src="/images/wizecare_data_architecture.png" title="Expand"><span class="material-symbols-outlined" style="font-size:16px;">open_in_full</span></button>
+              <div class="pan-controls">
+                <button class="pan-btn" id="da-zoom-in"  title="Zoom in">+</button>
+                <button class="pan-btn" id="da-zoom-out" title="Zoom out">−</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="execution-step">
+          <p class="step-label">Step 04</p>
+          <h3 class="step-title">Patient Management - List &amp; Core Experience</h3>
+          <p class="step-body">This was the first screen I designed for the platform - chosen intentionally, not by convention. While most start with a dashboard, my research showed that patient management is the most frequently used and impactful area in a PT's daily workflow.</p>
+          <img class="cs-img" src="/images/wizecare-patient_mng.png" alt="Patient management screen">
+          <img class="cs-img" src="/images/wizecare_core_experience.png" alt="Patient management core experience">
+        </div>
+
+        <div class="execution-step">
+          <p class="step-label">Step 05</p>
+          <h3 class="step-title">Dashboard as Clinic Overview</h3>
+          <p class="step-body">The dashboard serves both clinic managers and physical therapists as a central command center. For managers, it provides a high-level view of the entire operation - tracking insurance coverage efficiency, flagging budget overruns, and surfacing patient satisfaction scores to protect care quality and keep CSAT high. For therapists, the Agenda keeps their daily schedule in clear focus. Both roles benefit from the Message Center, which enables direct communication with individual patients and supports general broadcasts to the entire patient base - making it easy to stay connected, send updates, and receive feedback without leaving the platform.</p>
+          <img class="cs-img" src="/images/wizecare-dashboard-new.png" alt="Dashboard">
+          <img class="cs-img" src="/images/wizecare-dashboard-clinic-overview.png" alt="Clinic overview">
+        </div>
+
+        <div class="execution-step">
+          <p class="step-label">Step 06</p>
+          <h3 class="step-title">Rehab Studio - Plan Builder</h3>
+          <p class="step-body">This page allows physical therapists to build, adjust, and monitor personalized rehab programs based on each patient's diagnosis and progress.</p>
+          <img class="cs-img" src="/images/wizecare-flow-to-plan.png" alt="Flow-to-plan experience">
+          <h3 class="step-title" style="margin-top: 40px;">Flow-to-Plan Experience</h3>
+          <p class="step-body">A bottom panel appears once the PT selects at least one exercise, automatically forming a full training flow that can be reviewed, adjusted, and saved as a rehabilitation plan.</p>
+          <img class="cs-img" src="/images/wizecare-plan-builder-new.png" alt="Plan builder">
+        </div>
+
+      </section>
+
+      <!-- Results -->
+      <section class="cs-section">
+        <div class="cs-section-header">
+          <span class="cs-section-num">06</span>
+          <span class="cs-section-title">Measured Success</span>
+        </div>
+        <h2 class="cs-h2">Trusted Worldwide</h2>
+        <p class="cs-p">Adopted by leading HMOs and health systems, including Clalit, Maccabi, Meuhedet, Cleveland Clinic, and others across the U.S. and Europe.</p>
+        <div class="trusted-svg-wrap">
+<svg width="1920" height="948" viewBox="0 0 1920 948" fill="none" xmlns="http://www.w3.org/2000/svg">
+<rect x="384" y="405" width="384" height="543" fill="#F8971C"/>
+<rect y="768" width="384" height="180" fill="#096641"/>
+<rect x="768" y="228" width="384" height="720" fill="#0293B4"/>
+<path d="M1152 948H1536L1152 138V948Z" fill="#003399"/>
+<rect x="1536" y="51" width="384" height="897" fill="#00A751"/>
+<path d="M1610.93 26.6523C1607.73 26.6523 1604.62 24.6484 1601.71 24.6484C1599.75 24.6484 1598.27 25.3164 1597.27 26.3535V22.5039C1598.29 21.5371 1599.73 20.7461 1601.8 20.7461C1605 20.7461 1608.11 22.75 1611.01 22.75C1613 22.75 1614.46 22.082 1615.46 21.0449V24.8945C1614.46 25.8613 1613 26.6523 1610.93 26.6523ZM1636.7 34.4395C1631.09 34.4395 1626.45 30.5195 1626.45 21.625V21.5898C1626.45 13.2051 1630.33 8.19531 1636.8 8.19531C1641.49 8.19531 1644.99 10.9023 1645.8 14.7344L1645.84 14.9277H1641.34L1641.27 14.7695C1640.6 13.0293 1639.03 11.9043 1636.77 11.9043C1632.69 11.9043 1630.98 15.8066 1630.81 20.6055C1630.79 20.8691 1630.79 21.1328 1630.79 21.4141H1630.88C1631.88 19.0938 1634.41 17.3359 1637.86 17.3359C1642.74 17.3359 1646.17 20.8516 1646.17 25.6152V25.6504C1646.17 30.7656 1642.16 34.4395 1636.7 34.4395ZM1631.56 25.7207C1631.56 28.5332 1633.79 30.7305 1636.62 30.7305C1639.46 30.7305 1641.71 28.5508 1641.71 25.8086V25.7734C1641.71 22.8906 1639.58 20.834 1636.68 20.834C1633.78 20.834 1631.56 22.873 1631.56 25.7031V25.7207ZM1648.44 39.1855L1649.83 29.8691H1654.06L1651.5 39.1855H1648.44ZM1667.19 34.4395C1660.97 34.4395 1657.23 29.3945 1657.23 21.3262V21.291C1657.23 13.2227 1660.97 8.19531 1667.19 8.19531C1673.4 8.19531 1677.16 13.2227 1677.16 21.291V21.3262C1677.16 29.3945 1673.4 34.4395 1667.19 34.4395ZM1667.19 30.7305C1670.6 30.7305 1672.59 27.1797 1672.59 21.3262V21.291C1672.59 15.4375 1670.6 11.9219 1667.19 11.9219C1663.77 11.9219 1661.8 15.4375 1661.8 21.291V21.3262C1661.8 27.1797 1663.77 30.7305 1667.19 30.7305ZM1690.15 34.4395C1683.93 34.4395 1680.18 29.3945 1680.18 21.3262V21.291C1680.18 13.2227 1683.93 8.19531 1690.15 8.19531C1696.36 8.19531 1700.12 13.2227 1700.12 21.291V21.3262C1700.12 29.3945 1696.36 34.4395 1690.15 34.4395ZM1690.15 30.7305C1693.56 30.7305 1695.55 27.1797 1695.55 21.3262V21.291C1695.55 15.4375 1693.56 11.9219 1690.15 11.9219C1686.72 11.9219 1684.75 15.4375 1684.75 21.291V21.3262C1684.75 27.1797 1686.72 30.7305 1690.15 30.7305ZM1713.11 34.4395C1706.88 34.4395 1703.14 29.3945 1703.14 21.3262V21.291C1703.14 13.2227 1706.88 8.19531 1713.11 8.19531C1719.31 8.19531 1723.07 13.2227 1723.07 21.291V21.3262C1723.07 29.3945 1719.31 34.4395 1713.11 34.4395ZM1713.11 30.7305C1716.52 30.7305 1718.5 27.1797 1718.5 21.3262V21.291C1718.5 15.4375 1716.52 11.9219 1713.11 11.9219C1709.68 11.9219 1707.71 15.4375 1707.71 21.291V21.3262C1707.71 27.1797 1709.68 30.7305 1713.11 30.7305ZM1734.03 34V8.63477H1743.8C1748.93 8.63477 1752.43 12.0273 1752.43 17.1074V17.1426C1752.43 22.2051 1748.93 25.6152 1743.8 25.6152H1738.56V34H1734.03ZM1742.67 12.3438H1738.56V21.959H1742.67C1745.93 21.959 1747.82 20.2012 1747.82 17.1602V17.125C1747.82 14.084 1745.93 12.3438 1742.67 12.3438ZM1759.44 34.3164C1755.72 34.3164 1753.2 32.0137 1753.2 28.6914V28.6562C1753.2 25.3516 1755.77 23.3652 1760.29 23.084L1765.16 22.7852V21.502C1765.16 19.6211 1763.93 18.4785 1761.71 18.4785C1759.64 18.4785 1758.37 19.4453 1758.09 20.8164L1758.05 20.9746H1753.99L1754.01 20.7637C1754.28 17.459 1757.14 14.9805 1761.87 14.9805C1766.53 14.9805 1769.53 17.4414 1769.53 21.1855V34H1765.16V31.1348H1765.05C1763.98 33.0859 1761.9 34.3164 1759.44 34.3164ZM1757.56 28.5156C1757.56 30.0449 1758.83 30.9766 1760.74 30.9766C1763.26 30.9766 1765.16 29.3066 1765.16 27.0918V25.6855L1760.9 25.9492C1758.74 26.0898 1757.56 27.0215 1757.56 28.498V28.5156ZM1779.99 34.3691C1776.09 34.3691 1774.24 32.7871 1774.24 28.9551V18.7422H1771.61V15.3672H1774.24V10.6387H1778.69V15.3672H1782.15V18.7422H1778.69V28.5859C1778.69 30.4141 1779.5 30.9941 1781.1 30.9941C1781.52 30.9941 1781.86 30.9414 1782.15 30.9238V34.2109C1781.64 34.2812 1780.87 34.3691 1779.99 34.3691ZM1787.48 12.6953C1786.11 12.6953 1785.04 11.6055 1785.04 10.3047C1785.04 8.96875 1786.11 7.89648 1787.48 7.89648C1788.85 7.89648 1789.91 8.96875 1789.91 10.3047C1789.91 11.6055 1788.85 12.6953 1787.48 12.6953ZM1785.28 34V15.3672H1789.66V34H1785.28ZM1801.58 34.3691C1795.99 34.3691 1792.61 30.6602 1792.61 24.7363V24.7188C1792.61 18.8477 1796.04 14.9805 1801.37 14.9805C1806.69 14.9805 1810 18.7246 1810 24.3496V25.7559H1796.96C1797.03 29.0254 1798.82 30.959 1801.67 30.959C1803.85 30.959 1805.27 29.7988 1805.69 28.5508L1805.73 28.4277H1809.82L1809.77 28.6211C1809.19 31.4863 1806.45 34.3691 1801.58 34.3691ZM1801.42 18.4082C1799.1 18.4082 1797.36 19.9727 1797.01 22.8379H1805.74C1805.43 19.8848 1803.74 18.4082 1801.42 18.4082ZM1812.83 34V15.3672H1817.21V18.2852H1817.29C1818.26 16.2812 1820.16 14.9805 1822.99 14.9805C1827.08 14.9805 1829.42 17.6172 1829.42 21.9414V34H1825.04V22.8203C1825.04 20.166 1823.81 18.6719 1821.32 18.6719C1818.8 18.6719 1817.21 20.5 1817.21 23.1895V34H1812.83ZM1839.86 34.3691C1835.96 34.3691 1834.12 32.7871 1834.12 28.9551V18.7422H1831.48V15.3672H1834.12V10.6387H1838.56V15.3672H1842.03V18.7422H1838.56V28.5859C1838.56 30.4141 1839.37 30.9941 1840.97 30.9941C1841.39 30.9941 1841.73 30.9414 1842.03 30.9238V34.2109C1841.52 34.2812 1840.74 34.3691 1839.86 34.3691ZM1852.31 34.3691C1847.42 34.3691 1844.63 32.0488 1844.24 28.5859L1844.22 28.4277H1848.53L1848.56 28.5859C1848.9 30.1855 1850.11 31.1348 1852.33 31.1348C1854.45 31.1348 1855.74 30.2734 1855.74 28.9023V28.8848C1855.74 27.7598 1855.09 27.127 1853.15 26.6875L1850.06 26.002C1846.49 25.2109 1844.7 23.4707 1844.7 20.7109V20.6934C1844.7 17.2832 1847.67 14.9805 1852.17 14.9805C1856.81 14.9805 1859.52 17.5293 1859.67 20.7461L1859.69 20.9395H1855.61L1855.6 20.7988C1855.4 19.3047 1854.21 18.2148 1852.17 18.2148C1850.23 18.2148 1849.02 19.1113 1849.02 20.4824V20.5C1849.02 21.5723 1849.74 22.2754 1851.68 22.7148L1854.79 23.4004C1858.64 24.2617 1860.13 25.7734 1860.13 28.4805V28.498C1860.13 32.0137 1856.88 34.3691 1852.31 34.3691Z" fill="#4AB84F"/>
+<path d="M1221.93 113.652C1218.73 113.652 1215.62 111.648 1212.71 111.648C1210.75 111.648 1209.27 112.316 1208.27 113.354V109.504C1209.29 108.537 1210.73 107.746 1212.8 107.746C1216 107.746 1219.11 109.75 1222.01 109.75C1224 109.75 1225.46 109.082 1226.46 108.045V111.895C1225.46 112.861 1224 113.652 1221.93 113.652ZM1248.64 121.439C1243.37 121.439 1239.78 118.293 1239.45 114.092L1239.43 113.863H1243.69L1243.7 113.986C1244.07 116.113 1246.01 117.748 1248.68 117.748C1251.7 117.748 1253.79 115.674 1253.79 112.703V112.668C1253.79 109.768 1251.67 107.693 1248.7 107.693C1247.25 107.693 1246.01 108.133 1245.04 108.941C1244.57 109.328 1244.14 109.82 1243.84 110.383H1239.89L1241.1 95.6348H1256.68V99.3438H1244.72L1244.02 106.99H1244.11C1245.22 105.285 1247.31 104.283 1249.86 104.283C1254.69 104.283 1258.17 107.781 1258.17 112.598V112.633C1258.17 117.854 1254.25 121.439 1248.64 121.439ZM1260.68 126.186L1262.07 116.869H1266.31L1263.74 126.186H1260.68ZM1280.16 121.439C1273.94 121.439 1270.19 116.395 1270.19 108.326V108.291C1270.19 100.223 1273.94 95.1953 1280.16 95.1953C1286.36 95.1953 1290.13 100.223 1290.13 108.291V108.326C1290.13 116.395 1286.36 121.439 1280.16 121.439ZM1280.16 117.73C1283.57 117.73 1285.56 114.18 1285.56 108.326V108.291C1285.56 102.438 1283.57 98.9219 1280.16 98.9219C1276.73 98.9219 1274.76 102.438 1274.76 108.291V108.326C1274.76 114.18 1276.73 117.73 1280.16 117.73ZM1303.84 121.439C1297.61 121.439 1293.87 116.395 1293.87 108.326V108.291C1293.87 100.223 1297.61 95.1953 1303.84 95.1953C1310.04 95.1953 1313.8 100.223 1313.8 108.291V108.326C1313.8 116.395 1310.04 121.439 1303.84 121.439ZM1303.84 117.73C1307.25 117.73 1309.23 114.18 1309.23 108.326V108.291C1309.23 102.438 1307.25 98.9219 1303.84 98.9219C1300.41 98.9219 1298.44 102.438 1298.44 108.291V108.326C1298.44 114.18 1300.41 117.73 1303.84 117.73ZM1327.51 121.439C1321.29 121.439 1317.55 116.395 1317.55 108.326V108.291C1317.55 100.223 1321.29 95.1953 1327.51 95.1953C1333.72 95.1953 1337.48 100.223 1337.48 108.291V108.326C1337.48 116.395 1333.72 121.439 1327.51 121.439ZM1327.51 117.73C1330.92 117.73 1332.91 114.18 1332.91 108.326V108.291C1332.91 102.438 1330.92 98.9219 1327.51 98.9219C1324.09 98.9219 1322.12 102.438 1322.12 108.291V108.326C1322.12 114.18 1324.09 117.73 1327.51 117.73ZM1349.87 121V95.6348H1359.64C1364.78 95.6348 1368.28 99.0273 1368.28 104.107V104.143C1368.28 109.205 1364.78 112.615 1359.64 112.615H1354.41V121H1349.87ZM1358.52 99.3438H1354.41V108.959H1358.52C1361.77 108.959 1363.67 107.201 1363.67 104.16V104.125C1363.67 101.084 1361.77 99.3438 1358.52 99.3438ZM1376.01 121.316C1372.28 121.316 1369.77 119.014 1369.77 115.691V115.656C1369.77 112.352 1372.34 110.365 1376.85 110.084L1381.72 109.785V108.502C1381.72 106.621 1380.49 105.479 1378.28 105.479C1376.2 105.479 1374.94 106.445 1374.66 107.816L1374.62 107.975H1370.56L1370.58 107.764C1370.84 104.459 1373.71 101.98 1378.44 101.98C1383.09 101.98 1386.1 104.441 1386.1 108.186V121H1381.72V118.135H1381.62C1380.54 120.086 1378.47 121.316 1376.01 121.316ZM1374.13 115.516C1374.13 117.045 1375.39 117.977 1377.31 117.977C1379.82 117.977 1381.72 116.307 1381.72 114.092V112.686L1377.47 112.949C1375.31 113.09 1374.13 114.021 1374.13 115.498V115.516ZM1397.28 121.369C1393.38 121.369 1391.53 119.787 1391.53 115.955V105.742H1388.89V102.367H1391.53V97.6387H1395.98V102.367H1399.44V105.742H1395.98V115.586C1395.98 117.414 1396.79 117.994 1398.39 117.994C1398.81 117.994 1399.14 117.941 1399.44 117.924V121.211C1398.93 121.281 1398.16 121.369 1397.28 121.369ZM1405.49 99.6953C1404.12 99.6953 1403.04 98.6055 1403.04 97.3047C1403.04 95.9688 1404.12 94.8965 1405.49 94.8965C1406.86 94.8965 1407.91 95.9688 1407.91 97.3047C1407.91 98.6055 1406.86 99.6953 1405.49 99.6953ZM1403.29 121V102.367H1407.67V121H1403.29ZM1420.3 121.369C1414.71 121.369 1411.34 117.66 1411.34 111.736V111.719C1411.34 105.848 1414.77 101.98 1420.09 101.98C1425.42 101.98 1428.72 105.725 1428.72 111.35V112.756H1415.68C1415.75 116.025 1417.54 117.959 1420.39 117.959C1422.57 117.959 1424 116.799 1424.42 115.551L1424.45 115.428H1428.55L1428.5 115.621C1427.92 118.486 1425.17 121.369 1420.3 121.369ZM1420.15 105.408C1417.83 105.408 1416.09 106.973 1415.73 109.838H1424.47C1424.15 106.885 1422.47 105.408 1420.15 105.408ZM1432.27 121V102.367H1436.65V105.285H1436.74C1437.71 103.281 1439.6 101.98 1442.43 101.98C1446.53 101.98 1448.87 104.617 1448.87 108.941V121H1444.49V109.82C1444.49 107.166 1443.26 105.672 1440.76 105.672C1438.25 105.672 1436.65 107.5 1436.65 110.189V121H1432.27ZM1460.03 121.369C1456.13 121.369 1454.28 119.787 1454.28 115.955V105.742H1451.64V102.367H1454.28V97.6387H1458.73V102.367H1462.19V105.742H1458.73V115.586C1458.73 117.414 1459.54 117.994 1461.14 117.994C1461.56 117.994 1461.89 117.941 1462.19 117.924V121.211C1461.68 121.281 1460.91 121.369 1460.03 121.369ZM1473.19 121.369C1468.31 121.369 1465.51 119.049 1465.13 115.586L1465.11 115.428H1469.42L1469.45 115.586C1469.78 117.186 1471 118.135 1473.21 118.135C1475.34 118.135 1476.62 117.273 1476.62 115.902V115.885C1476.62 114.76 1475.97 114.127 1474.04 113.688L1470.94 113.002C1467.38 112.211 1465.58 110.471 1465.58 107.711V107.693C1465.58 104.283 1468.55 101.98 1473.05 101.98C1477.69 101.98 1480.4 104.529 1480.56 107.746L1480.58 107.939H1476.5L1476.48 107.799C1476.29 106.305 1475.09 105.215 1473.05 105.215C1471.12 105.215 1469.91 106.111 1469.91 107.482V107.5C1469.91 108.572 1470.63 109.275 1472.56 109.715L1475.67 110.4C1479.52 111.262 1481.02 112.773 1481.02 115.48V115.498C1481.02 119.014 1477.76 121.369 1473.19 121.369Z" class="svg-adaptive-text" fill="white"/>
+<path d="M853.926 203.652C850.727 203.652 847.615 201.648 844.715 201.648C842.746 201.648 841.27 202.316 840.268 203.354V199.504C841.287 198.537 842.729 197.746 844.803 197.746C848.002 197.746 851.113 199.75 854.014 199.75C856 199.75 857.459 199.082 858.461 198.045V201.895C857.459 202.861 856 203.652 853.926 203.652ZM879.203 211.439C873.93 211.439 870.344 208.293 870.01 204.092L869.992 203.863H874.246L874.264 203.986C874.633 206.113 876.566 207.748 879.238 207.748C882.262 207.748 884.354 205.674 884.354 202.703V202.668C884.354 199.768 882.227 197.693 879.256 197.693C877.814 197.693 876.566 198.133 875.6 198.941C875.125 199.328 874.703 199.82 874.404 200.383H870.449L871.662 185.635H887.236V189.344H875.283L874.58 196.99H874.668C875.775 195.285 877.867 194.283 880.416 194.283C885.25 194.283 888.73 197.781 888.73 202.598V202.633C888.73 207.854 884.811 211.439 879.203 211.439ZM890.523 216.186L891.912 206.869H896.148L893.582 216.186H890.523ZM909.473 211.439C904.199 211.439 900.613 208.293 900.279 204.092L900.262 203.863H904.516L904.533 203.986C904.902 206.113 906.836 207.748 909.508 207.748C912.531 207.748 914.623 205.674 914.623 202.703V202.668C914.623 199.768 912.496 197.693 909.525 197.693C908.084 197.693 906.836 198.133 905.869 198.941C905.395 199.328 904.973 199.82 904.674 200.383H900.719L901.932 185.635H917.506V189.344H905.553L904.85 196.99H904.938C906.045 195.285 908.137 194.283 910.686 194.283C915.52 194.283 919 197.781 919 202.598V202.633C919 207.854 915.08 211.439 909.473 211.439ZM931.674 211.439C925.451 211.439 921.707 206.395 921.707 198.326V198.291C921.707 190.223 925.451 185.195 931.674 185.195C937.879 185.195 941.641 190.223 941.641 198.291V198.326C941.641 206.395 937.879 211.439 931.674 211.439ZM931.674 207.73C935.084 207.73 937.07 204.18 937.07 198.326V198.291C937.07 192.438 935.084 188.922 931.674 188.922C928.246 188.922 926.277 192.438 926.277 198.291V198.326C926.277 204.18 928.246 207.73 931.674 207.73ZM954.631 211.439C948.408 211.439 944.664 206.395 944.664 198.326V198.291C944.664 190.223 948.408 185.195 954.631 185.195C960.836 185.195 964.598 190.223 964.598 198.291V198.326C964.598 206.395 960.836 211.439 954.631 211.439ZM954.631 207.73C958.041 207.73 960.027 204.18 960.027 198.326V198.291C960.027 192.438 958.041 188.922 954.631 188.922C951.203 188.922 949.234 192.438 949.234 198.291V198.326C949.234 204.18 951.203 207.73 954.631 207.73ZM975.549 211V185.635H985.322C990.455 185.635 993.953 189.027 993.953 194.107V194.143C993.953 199.205 990.455 202.615 985.322 202.615H980.084V211H975.549ZM984.197 189.344H980.084V198.959H984.197C987.449 198.959 989.348 197.201 989.348 194.16V194.125C989.348 191.084 987.449 189.344 984.197 189.344ZM1000.97 211.316C997.24 211.316 994.727 209.014 994.727 205.691V205.656C994.727 202.352 997.293 200.365 1001.81 200.084L1006.68 199.785V198.502C1006.68 196.621 1005.45 195.479 1003.23 195.479C1001.16 195.479 999.895 196.445 999.613 197.816L999.578 197.975H995.518L995.535 197.764C995.799 194.459 998.664 191.98 1003.39 191.98C1008.05 191.98 1011.06 194.441 1011.06 198.186V211H1006.68V208.135H1006.57C1005.5 210.086 1003.43 211.316 1000.97 211.316ZM999.086 205.516C999.086 207.045 1000.35 207.977 1002.27 207.977C1004.78 207.977 1006.68 206.307 1006.68 204.092V202.686L1002.43 202.949C1000.26 203.09 999.086 204.021 999.086 205.498V205.516ZM1021.52 211.369C1017.61 211.369 1015.77 209.787 1015.77 205.955V195.742H1013.13V192.367H1015.77V187.639H1020.21V192.367H1023.68V195.742H1020.21V205.586C1020.21 207.414 1021.02 207.994 1022.62 207.994C1023.04 207.994 1023.38 207.941 1023.68 207.924V211.211C1023.17 211.281 1022.39 211.369 1021.52 211.369ZM1029 189.695C1027.63 189.695 1026.56 188.605 1026.56 187.305C1026.56 185.969 1027.63 184.896 1029 184.896C1030.38 184.896 1031.43 185.969 1031.43 187.305C1031.43 188.605 1030.38 189.695 1029 189.695ZM1026.81 211V192.367H1031.18V211H1026.81ZM1043.1 211.369C1037.51 211.369 1034.14 207.66 1034.14 201.736V201.719C1034.14 195.848 1037.56 191.98 1042.89 191.98C1048.22 191.98 1051.52 195.725 1051.52 201.35V202.756H1038.48C1038.55 206.025 1040.34 207.959 1043.19 207.959C1045.37 207.959 1046.79 206.799 1047.21 205.551L1047.25 205.428H1051.35L1051.29 205.621C1050.71 208.486 1047.97 211.369 1043.1 211.369ZM1042.94 195.408C1040.62 195.408 1038.88 196.973 1038.53 199.838H1047.27C1046.95 196.885 1045.26 195.408 1042.94 195.408ZM1054.35 211V192.367H1058.73V195.285H1058.82C1059.78 193.281 1061.68 191.98 1064.51 191.98C1068.61 191.98 1070.95 194.617 1070.95 198.941V211H1066.57V199.82C1066.57 197.166 1065.34 195.672 1062.84 195.672C1060.33 195.672 1058.73 197.5 1058.73 200.189V211H1054.35ZM1081.39 211.369C1077.48 211.369 1075.64 209.787 1075.64 205.955V195.742H1073V192.367H1075.64V187.639H1080.09V192.367H1083.55V195.742H1080.09V205.586C1080.09 207.414 1080.89 207.994 1082.49 207.994C1082.92 207.994 1083.25 207.941 1083.55 207.924V211.211C1083.04 211.281 1082.27 211.369 1081.39 211.369ZM1093.83 211.369C1088.95 211.369 1086.15 209.049 1085.76 205.586L1085.75 205.428H1090.05L1090.09 205.586C1090.42 207.186 1091.63 208.135 1093.85 208.135C1095.98 208.135 1097.26 207.273 1097.26 205.902V205.885C1097.26 204.76 1096.61 204.127 1094.68 203.688L1091.58 203.002C1088.01 202.211 1086.22 200.471 1086.22 197.711V197.693C1086.22 194.283 1089.19 191.98 1093.69 191.98C1098.33 191.98 1101.04 194.529 1101.2 197.746L1101.21 197.939H1097.14L1097.12 197.799C1096.93 196.305 1095.73 195.215 1093.69 195.215C1091.76 195.215 1090.54 196.111 1090.54 197.482V197.5C1090.54 198.572 1091.27 199.275 1093.2 199.715L1096.31 200.4C1100.16 201.262 1101.65 202.773 1101.65 205.48V205.498C1101.65 209.014 1098.4 211.369 1093.83 211.369Z" fill="#00ADEF"/>
+<path d="M455.926 380.652C452.727 380.652 449.615 378.648 446.715 378.648C444.746 378.648 443.27 379.316 442.268 380.354V376.504C443.287 375.537 444.729 374.746 446.803 374.746C450.002 374.746 453.113 376.75 456.014 376.75C458 376.75 459.459 376.082 460.461 375.045V378.895C459.459 379.861 458 380.652 455.926 380.652ZM480.957 388.439C475.385 388.439 471.764 385.451 471.412 381.197L471.395 380.986H475.736L475.754 381.18C476 383.236 477.969 384.73 480.939 384.73C483.875 384.73 485.826 383.113 485.826 380.811V380.775C485.826 378.104 483.857 376.627 480.623 376.627H477.617V373.252H480.518C483.312 373.252 485.176 371.67 485.176 369.455V369.42C485.176 367.135 483.629 365.799 480.904 365.799C478.232 365.799 476.404 367.188 476.176 369.367L476.158 369.543H471.939L471.957 369.332C472.326 365.043 475.789 362.195 480.904 362.195C486.143 362.195 489.535 364.885 489.535 368.822V368.857C489.535 372.004 487.25 374.096 484.209 374.729V374.816C487.953 375.168 490.432 377.383 490.432 380.898V380.934C490.432 385.346 486.564 388.439 480.957 388.439ZM492.488 393.186L493.877 383.869H498.113L495.547 393.186H492.488ZM511.244 388.439C505.021 388.439 501.277 383.395 501.277 375.326V375.291C501.277 367.223 505.021 362.195 511.244 362.195C517.449 362.195 521.211 367.223 521.211 375.291V375.326C521.211 383.395 517.449 388.439 511.244 388.439ZM511.244 384.73C514.654 384.73 516.641 381.18 516.641 375.326V375.291C516.641 369.438 514.654 365.922 511.244 365.922C507.816 365.922 505.848 369.438 505.848 375.291V375.326C505.848 381.18 507.816 384.73 511.244 384.73ZM534.201 388.439C527.979 388.439 524.234 383.395 524.234 375.326V375.291C524.234 367.223 527.979 362.195 534.201 362.195C540.406 362.195 544.168 367.223 544.168 375.291V375.326C544.168 383.395 540.406 388.439 534.201 388.439ZM534.201 384.73C537.611 384.73 539.598 381.18 539.598 375.326V375.291C539.598 369.438 537.611 365.922 534.201 365.922C530.773 365.922 528.805 369.438 528.805 375.291V375.326C528.805 381.18 530.773 384.73 534.201 384.73ZM557.158 388.439C550.936 388.439 547.191 383.395 547.191 375.326V375.291C547.191 367.223 550.936 362.195 557.158 362.195C563.363 362.195 567.125 367.223 567.125 375.291V375.326C567.125 383.395 563.363 388.439 557.158 388.439ZM557.158 384.73C560.568 384.73 562.555 381.18 562.555 375.326V375.291C562.555 369.438 560.568 365.922 557.158 365.922C553.73 365.922 551.762 369.438 551.762 375.291V375.326C551.762 381.18 553.73 384.73 557.158 384.73ZM578.076 388V362.635H587.85C592.982 362.635 596.48 366.027 596.48 371.107V371.143C596.48 376.205 592.982 379.615 587.85 379.615H582.611V388H578.076ZM586.725 366.344H582.611V375.959H586.725C589.977 375.959 591.875 374.201 591.875 371.16V371.125C591.875 368.084 589.977 366.344 586.725 366.344ZM603.494 388.316C599.768 388.316 597.254 386.014 597.254 382.691V382.656C597.254 379.352 599.82 377.365 604.338 377.084L609.207 376.785V375.502C609.207 373.621 607.977 372.479 605.762 372.479C603.688 372.479 602.422 373.445 602.141 374.816L602.105 374.975H598.045L598.062 374.764C598.326 371.459 601.191 368.98 605.92 368.98C610.578 368.98 613.584 371.441 613.584 375.186V388H609.207V385.135H609.102C608.029 387.086 605.955 388.316 603.494 388.316ZM601.613 382.516C601.613 384.045 602.879 384.977 604.795 384.977C607.309 384.977 609.207 383.307 609.207 381.092V379.686L604.953 379.949C602.791 380.09 601.613 381.021 601.613 382.498V382.516ZM624.043 388.369C620.141 388.369 618.295 386.787 618.295 382.955V372.742H615.658V369.367H618.295V364.639H622.742V369.367H626.205V372.742H622.742V382.586C622.742 384.414 623.551 384.994 625.15 384.994C625.572 384.994 625.906 384.941 626.205 384.924V388.211C625.695 388.281 624.922 388.369 624.043 388.369ZM631.531 366.695C630.16 366.695 629.088 365.605 629.088 364.305C629.088 362.969 630.16 361.896 631.531 361.896C632.902 361.896 633.957 362.969 633.957 364.305C633.957 365.605 632.902 366.695 631.531 366.695ZM629.334 388V369.367H633.711V388H629.334ZM645.629 388.369C640.039 388.369 636.664 384.66 636.664 378.736V378.719C636.664 372.848 640.092 368.98 645.418 368.98C650.744 368.98 654.049 372.725 654.049 378.35V379.756H641.006C641.076 383.025 642.869 384.959 645.717 384.959C647.896 384.959 649.32 383.799 649.742 382.551L649.777 382.428H653.873L653.82 382.621C653.24 385.486 650.498 388.369 645.629 388.369ZM645.471 372.408C643.15 372.408 641.41 373.973 641.059 376.838H649.795C649.479 373.885 647.791 372.408 645.471 372.408ZM656.879 388V369.367H661.256V372.285H661.344C662.311 370.281 664.209 368.98 667.039 368.98C671.135 368.98 673.473 371.617 673.473 375.941V388H669.096V376.82C669.096 374.166 667.865 372.672 665.369 372.672C662.855 372.672 661.256 374.5 661.256 377.189V388H656.879ZM683.914 388.369C680.012 388.369 678.166 386.787 678.166 382.955V372.742H675.529V369.367H678.166V364.639H682.613V369.367H686.076V372.742H682.613V382.586C682.613 384.414 683.422 384.994 685.021 384.994C685.443 384.994 685.777 384.941 686.076 384.924V388.211C685.566 388.281 684.793 388.369 683.914 388.369ZM696.359 388.369C691.473 388.369 688.678 386.049 688.291 382.586L688.273 382.428H692.58L692.615 382.586C692.949 384.186 694.162 385.135 696.377 385.135C698.504 385.135 699.787 384.273 699.787 382.902V382.885C699.787 381.76 699.137 381.127 697.203 380.688L694.109 380.002C690.541 379.211 688.748 377.471 688.748 374.711V374.693C688.748 371.283 691.719 368.98 696.219 368.98C700.859 368.98 703.566 371.529 703.725 374.746L703.742 374.939H699.664L699.646 374.799C699.453 373.305 698.258 372.215 696.219 372.215C694.285 372.215 693.072 373.111 693.072 374.482V374.5C693.072 375.572 693.793 376.275 695.727 376.715L698.838 377.4C702.688 378.262 704.182 379.773 704.182 382.48V382.498C704.182 386.014 700.93 388.369 696.359 388.369Z" fill="#F8971C"/>
+<path d="M65.9258 743.652C62.7266 743.652 59.6152 741.648 56.7148 741.648C54.7461 741.648 53.2695 742.316 52.2676 743.354V739.504C53.2871 738.537 54.7285 737.746 56.8027 737.746C60.002 737.746 63.1133 739.75 66.0137 739.75C68 739.75 69.459 739.082 70.4609 738.045V741.895C69.459 742.861 68 743.652 65.9258 743.652ZM88.2324 751V729.959H88.127L81.5703 734.459V730.293L88.1973 725.635H92.6797V751H88.2324ZM96.8633 756.186L98.252 746.869H102.488L99.9219 756.186H96.8633ZM106.373 751V747.906L115.338 739.17C118.66 735.918 119.381 734.635 119.381 732.754V732.719C119.363 730.451 117.658 728.834 115.215 728.834C112.402 728.834 110.434 730.715 110.381 733.158V733.281H106.127V733.158C106.127 728.518 110.029 725.195 115.18 725.195C120.26 725.195 123.811 728.271 123.811 732.455V732.49C123.811 735.479 122.422 737.5 117.957 741.789L112.367 747.098V747.291H124.197V751H106.373ZM137.135 751.439C130.912 751.439 127.168 746.395 127.168 738.326V738.291C127.168 730.223 130.912 725.195 137.135 725.195C143.34 725.195 147.102 730.223 147.102 738.291V738.326C147.102 746.395 143.34 751.439 137.135 751.439ZM137.135 747.73C140.545 747.73 142.531 744.18 142.531 738.326V738.291C142.531 732.438 140.545 728.922 137.135 728.922C133.707 728.922 131.738 732.438 131.738 738.291V738.326C131.738 744.18 133.707 747.73 137.135 747.73ZM160.092 751.439C153.869 751.439 150.125 746.395 150.125 738.326V738.291C150.125 730.223 153.869 725.195 160.092 725.195C166.297 725.195 170.059 730.223 170.059 738.291V738.326C170.059 746.395 166.297 751.439 160.092 751.439ZM160.092 747.73C163.502 747.73 165.488 744.18 165.488 738.326V738.291C165.488 732.438 163.502 728.922 160.092 728.922C156.664 728.922 154.695 732.438 154.695 738.291V738.326C154.695 744.18 156.664 747.73 160.092 747.73ZM181.01 751V725.635H190.783C195.916 725.635 199.414 729.027 199.414 734.107V734.143C199.414 739.205 195.916 742.615 190.783 742.615H185.545V751H181.01ZM189.658 729.344H185.545V738.959H189.658C192.91 738.959 194.809 737.201 194.809 734.16V734.125C194.809 731.084 192.91 729.344 189.658 729.344ZM206.428 751.316C202.701 751.316 200.188 749.014 200.188 745.691V745.656C200.188 742.352 202.754 740.365 207.271 740.084L212.141 739.785V738.502C212.141 736.621 210.91 735.479 208.695 735.479C206.621 735.479 205.355 736.445 205.074 737.816L205.039 737.975H200.979L200.996 737.764C201.26 734.459 204.125 731.98 208.854 731.98C213.512 731.98 216.518 734.441 216.518 738.186V751H212.141V748.135H212.035C210.963 750.086 208.889 751.316 206.428 751.316ZM204.547 745.516C204.547 747.045 205.812 747.977 207.729 747.977C210.242 747.977 212.141 746.307 212.141 744.092V742.686L207.887 742.949C205.725 743.09 204.547 744.021 204.547 745.498V745.516ZM226.977 751.369C223.074 751.369 221.229 749.787 221.229 745.955V735.742H218.592V732.367H221.229V727.639H225.676V732.367H229.139V735.742H225.676V745.586C225.676 747.414 226.484 747.994 228.084 747.994C228.506 747.994 228.84 747.941 229.139 747.924V751.211C228.629 751.281 227.855 751.369 226.977 751.369ZM234.465 729.695C233.094 729.695 232.021 728.605 232.021 727.305C232.021 725.969 233.094 724.896 234.465 724.896C235.836 724.896 236.891 725.969 236.891 727.305C236.891 728.605 235.836 729.695 234.465 729.695ZM232.268 751V732.367H236.645V751H232.268ZM248.562 751.369C242.973 751.369 239.598 747.66 239.598 741.736V741.719C239.598 735.848 243.025 731.98 248.352 731.98C253.678 731.98 256.982 735.725 256.982 741.35V742.756H243.939C244.01 746.025 245.803 747.959 248.65 747.959C250.83 747.959 252.254 746.799 252.676 745.551L252.711 745.428H256.807L256.754 745.621C256.174 748.486 253.432 751.369 248.562 751.369ZM248.404 735.408C246.084 735.408 244.344 736.973 243.992 739.838H252.729C252.412 736.885 250.725 735.408 248.404 735.408ZM259.812 751V732.367H264.189V735.285H264.277C265.244 733.281 267.143 731.98 269.973 731.98C274.068 731.98 276.406 734.617 276.406 738.941V751H272.029V739.82C272.029 737.166 270.799 735.672 268.303 735.672C265.789 735.672 264.189 737.5 264.189 740.189V751H259.812ZM286.848 751.369C282.945 751.369 281.1 749.787 281.1 745.955V735.742H278.463V732.367H281.1V727.639H285.547V732.367H289.01V735.742H285.547V745.586C285.547 747.414 286.355 747.994 287.955 747.994C288.377 747.994 288.711 747.941 289.01 747.924V751.211C288.5 751.281 287.727 751.369 286.848 751.369ZM299.293 751.369C294.406 751.369 291.611 749.049 291.225 745.586L291.207 745.428H295.514L295.549 745.586C295.883 747.186 297.096 748.135 299.311 748.135C301.438 748.135 302.721 747.273 302.721 745.902V745.885C302.721 744.76 302.07 744.127 300.137 743.688L297.043 743.002C293.475 742.211 291.682 740.471 291.682 737.711V737.693C291.682 734.283 294.652 731.98 299.152 731.98C303.793 731.98 306.5 734.529 306.658 737.746L306.676 737.939H302.598L302.58 737.799C302.387 736.305 301.191 735.215 299.152 735.215C297.219 735.215 296.006 736.111 296.006 737.482V737.5C296.006 738.572 296.727 739.275 298.66 739.715L301.771 740.4C305.621 741.262 307.115 742.773 307.115 745.48V745.498C307.115 749.014 303.863 751.369 299.293 751.369Z" class="svg-adaptive-text" fill="white"/>
+<g clip-path="url(#clip0_40000161_13989)">
+<path d="M1699.18 848.586L1696.42 861.305H1685.94C1685.94 861.305 1683.27 861.394 1681.44 863.38C1678.48 866.553 1675.43 877.967 1675.6 883.185C1675.81 888.878 1679.01 888.908 1679.87 888.908H1690.41L1687.74 901.805H1671.58C1671.58 901.805 1668.85 901.508 1667.34 900.085C1665.83 898.662 1663.46 896.201 1663.28 889.678C1663.11 883.156 1663.88 878.086 1664.59 874.854C1665.3 871.593 1667.64 863.795 1669.47 860.208C1671.28 856.621 1674 852.5 1677 850.661C1679.99 848.853 1682.18 848.675 1683.36 848.616C1684.55 848.556 1699.18 848.616 1699.18 848.616" fill="white"/>
+<path d="M1704.59 848.5H1716.62L1708.59 886.806C1708.12 889.148 1710.22 888.851 1710.22 888.851H1722.51L1719.58 901.808H1702.08C1700.66 901.808 1694.47 900.592 1695.18 893.328C1695.53 889.77 1704.57 848.5 1704.57 848.5" fill="white"/>
+<path d="M1735.66 901.778H1723.13L1739.36 858.106C1739.36 858.106 1742.94 846.188 1755.29 846.188C1755.29 846.188 1767.91 845.951 1767.26 859.203C1766.58 872.456 1764.65 901.749 1764.65 901.749H1753.19L1753.87 889.267H1740.31L1735.66 901.749V901.778ZM1744.31 878.623H1754.46L1755.47 862.732C1755.47 862.732 1755.97 860.122 1753.19 859.826C1750.44 859.529 1749.61 863.532 1749.31 864.392C1749.02 865.252 1744.28 878.623 1744.28 878.623" fill="white"/>
+<path d="M1778.69 848.5H1790.71L1782.69 886.806C1782.21 889.148 1784.32 888.851 1784.32 888.851H1796.61L1793.67 901.808H1776.17C1774.75 901.808 1768.56 900.592 1769.27 893.328C1769.63 889.77 1778.69 848.5 1778.69 848.5Z" fill="white"/>
+<path d="M1810.82 848.5H1822.87L1811.53 901.719H1799.48L1810.82 848.5Z" fill="white"/>
+<path d="M1847.27 861.16L1838.63 901.719H1826.57L1835.22 861.16H1825.57L1828.26 848.5H1859.27L1856.57 861.16H1847.27Z" fill="white"/>
+<path d="M1638.62 868.154C1639.71 869.458 1641.13 869.488 1641.73 869.488H1656.09C1656.74 869.488 1657.39 868.954 1657.51 868.302L1659.32 859.823C1659.43 859.17 1659.02 858.637 1658.37 858.637H1646.26C1645.75 858.637 1645.34 858.399 1645.07 858.073L1635.48 846.599C1634.68 845.591 1633.52 844.969 1632.04 844.969C1630.32 844.969 1629.29 845.651 1628.22 846.54C1628.31 846.481 1614.75 857.866 1614.75 857.866C1614.15 858.37 1613.44 858.637 1612.67 858.637H1603.67C1603.02 858.637 1602.31 859.2 1602.19 859.852L1600.41 868.302C1600.3 868.954 1600.74 869.458 1601.39 869.458H1617.44C1619.19 869.458 1620.08 868.628 1620.26 868.48L1629.97 860.356C1630.26 860.089 1630.62 859.971 1631.03 859.971C1631.51 859.971 1631.92 860.178 1632.22 860.475L1638.62 868.124V868.154Z" fill="white"/>
+<path d="M1616.7 880.846C1615.61 879.541 1614.18 879.512 1613.59 879.512H1599.23C1598.58 879.512 1597.93 880.045 1597.81 880.698L1596 889.177C1595.88 889.829 1596.3 890.363 1596.95 890.363H1609.06C1609.56 890.363 1609.98 890.6 1610.24 890.926L1619.84 902.4C1620.64 903.408 1621.79 904.031 1623.28 904.031C1624.99 904.031 1626.03 903.349 1627.1 902.459C1627.01 902.519 1640.57 891.134 1640.57 891.134C1641.16 890.63 1641.87 890.363 1642.64 890.363H1651.65C1652.3 890.363 1653.01 889.8 1653.13 889.147L1654.87 880.698C1655.02 880.045 1654.55 879.541 1653.9 879.541H1637.85C1636.1 879.541 1635.21 880.372 1635.03 880.52L1625.32 888.643C1625.02 888.91 1624.67 889.029 1624.25 889.029C1623.78 889.029 1623.36 888.821 1623.07 888.525L1616.67 880.876L1616.7 880.846Z" fill="white"/>
+</g>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M1255.11 786.504H1261.9L1264 780L1266.1 786.504H1272.89L1267.4 790.524L1269.5 797.027L1264 793.007L1258.5 797.027L1260.6 790.524L1255.11 786.504ZM1255.11 899.476H1261.9L1264 892.973L1266.1 899.476H1272.89L1267.4 903.496L1269.5 910L1264 905.98L1258.5 910L1260.6 903.496L1255.11 899.476ZM1199 842.99H1205.8L1207.89 836.486L1209.99 842.99H1216.79L1211.29 847.01L1213.39 853.514L1207.89 849.494L1202.4 853.514L1204.5 847.01L1199 842.99ZM1227.05 794.087H1233.85L1235.94 787.584L1238.04 794.087H1244.84L1239.34 798.107L1241.44 804.611L1235.94 800.591L1230.45 804.611L1232.55 798.107L1227.05 794.087ZM1206.53 814.749H1213.32L1215.42 808.246L1217.52 814.749H1224.31L1218.82 818.769L1220.92 825.273L1215.42 821.253L1209.93 825.273L1212.02 818.769L1206.53 814.749ZM1206.51 871.235H1213.31L1215.41 864.732L1217.51 871.235H1224.3L1218.8 875.256L1220.9 881.759L1215.41 877.739L1209.91 881.759L1212.01 875.256L1206.51 871.235ZM1227.06 891.912H1233.85L1235.95 885.408L1238.05 891.912H1244.84L1239.35 895.932L1241.44 902.436L1235.95 898.415L1230.45 902.436L1232.55 895.932L1227.06 891.912ZM1311.21 842.99H1318.01L1320.11 836.486L1322.2 842.99H1329L1323.5 847.01L1325.6 853.514L1320.11 849.494L1314.61 853.514L1316.71 847.01L1311.21 842.99ZM1283.16 794.087H1289.96L1292.06 787.584L1294.15 794.087H1300.95L1295.45 798.107L1297.55 804.611L1292.06 800.591L1286.56 804.611L1288.66 798.107L1283.16 794.087ZM1303.68 814.749H1310.48L1312.57 808.246L1314.67 814.749H1321.47L1315.97 818.769L1318.07 825.273L1312.57 821.253L1307.08 825.273L1309.18 818.769L1303.68 814.749ZM1303.7 871.235H1310.49L1312.59 864.732L1314.69 871.235H1321.49L1315.99 875.256L1318.09 881.759L1312.59 877.739L1307.1 881.759L1309.2 875.256L1303.7 871.235ZM1283.15 891.912H1289.95L1292.05 885.408L1294.14 891.912H1300.94L1295.44 895.932L1297.54 902.436L1292.05 898.415L1286.55 902.436L1288.65 895.932L1283.15 891.912Z" fill="white"/>
+<path d="M817.322 877.496C821.88 852.382 874.589 832 935.092 832C943.052 832 950.747 832.364 958.111 833.026C948.996 832.926 939.287 833.456 929.181 834.614C868.81 841.695 828.452 865.684 827.164 889.375C826.867 894.835 828.948 899.732 832.977 904C821.451 896.555 815.506 887.39 817.322 877.496Z" fill="white"/>
+<path d="M962.276 868.194C952.863 868.194 946.919 873.256 945.135 882.885C944.244 887.981 944.904 891.786 947.216 894.499C949.429 897.113 953.061 898.47 957.949 898.47H961.912C964.885 898.47 965.611 896.484 964.951 894.863C964.224 893.01 963.233 890.396 963.2 890.363C963.167 890.231 963.035 890.165 962.87 890.165H956.727C956.001 890.165 955.472 889.933 955.307 889.47C955.109 889.006 955.307 888.411 955.803 887.782C955.935 887.65 958.445 884.308 959.006 883.613C959.039 883.547 959.072 883.481 959.105 883.415C959.105 883.415 959.105 883.282 959.105 883.216C958.808 882.488 957.52 879.179 957.487 879.014C957.223 878.385 957.289 877.756 957.619 877.326C957.949 876.863 958.544 876.631 959.303 876.631C959.303 876.631 964.587 876.631 964.653 876.631C964.819 876.631 964.984 876.565 965.05 876.433C965.446 875.903 967.263 873.554 968.517 871.933C969.739 870.312 969.706 868.326 966.734 868.326H962.243L962.276 868.194ZM987.772 868.194C980.11 868.194 975.387 870.907 972.481 876.135C972.382 876.301 972.481 876.532 972.679 876.532H978.458C979.218 876.532 979.713 876.797 979.878 877.227C980.043 877.69 979.878 878.286 979.383 878.915C979.284 879.047 976.213 883.084 976.179 883.084C976.08 883.216 976.047 883.381 976.113 883.514L977.732 887.683C977.996 888.312 977.93 888.94 977.6 889.37C977.269 889.834 976.642 890.065 975.915 890.065H970.433C970.268 890.065 970.136 890.131 970.202 890.33C970.598 891.918 971.292 893.242 972.249 894.433C974.462 897.047 978.029 898.403 983.478 898.403H991.107C992.263 898.403 993.221 897.576 993.419 896.451C993.881 893.738 993.98 892.812 992.791 891.455C991.636 890.098 990.05 890.098 987.441 890.098H985.856C985.162 890.098 984.502 889.767 984.007 889.238C983.544 888.709 983.346 887.981 983.478 887.286L984.931 879.146C985.328 876.863 985.922 876.532 987.705 876.532H991.041C996.193 876.532 996.953 876.466 997.943 871.04C998.076 870.345 997.877 869.617 997.415 869.087C996.953 868.525 996.292 868.227 995.566 868.227H987.805L987.772 868.194ZM1068.78 868.128C1067.66 868.128 1066.7 868.922 1066.51 870.047L1062.81 891.025C1062.34 893.771 1062.05 895.426 1063.27 896.881C1064.06 897.841 1065.12 898.37 1066.67 898.37H1069.68C1070.8 898.37 1071.79 897.543 1071.95 896.451L1074.53 881.826L1075.69 875.44C1076.15 872.694 1076.45 871.006 1075.22 869.584C1074.43 868.624 1073.37 868.095 1071.82 868.095H1068.82L1068.78 868.128ZM921.786 889.271C921.324 888.742 921.125 888.014 921.258 887.319L922.083 882.687C922.314 881.495 922.513 880.304 922.711 879.179C923.107 876.896 923.701 876.565 925.485 876.565H930.009C930.703 876.565 931.396 876.863 931.859 877.426C932.321 877.988 932.519 878.683 932.387 879.378L931.562 884.01C931.363 885.201 931.132 886.392 930.934 887.517C930.538 889.801 929.943 890.131 928.16 890.131H923.635C922.942 890.131 922.248 889.834 921.786 889.271ZM912.043 882.753C911.053 888.212 911.746 892.415 914.091 895.194C916.072 897.51 917.592 898.503 921.522 898.503C923.734 898.503 925.188 898.304 926.509 897.676C927.863 897.047 928.787 895.988 929.58 894.631C929.712 894.4 929.811 894.565 929.778 894.764C929.712 895.128 929.679 895.392 929.58 895.955C929.316 897.477 930.042 898.403 932.189 898.403H936.78C937.903 898.403 938.893 897.576 939.058 896.484L941.271 883.646C942.13 878.418 941.436 874.514 939.058 871.767C936.813 869.12 933.18 867.797 928.292 867.797C919.507 867.797 913.728 873.124 911.977 882.786M1007.59 889.271C1007.12 888.742 1006.93 888.014 1007.06 887.319L1007.88 882.687C1008.08 881.495 1008.31 880.304 1008.51 879.179C1008.91 876.896 1009.5 876.565 1011.29 876.565H1015.81C1016.5 876.565 1017.2 876.863 1017.63 877.426C1018.09 877.988 1018.29 878.683 1018.16 879.378L1017.33 884.01C1017.13 885.201 1016.9 886.392 1016.7 887.517C1016.31 889.801 1015.71 890.131 1013.93 890.131H1009.4C1008.71 890.131 1008.02 889.834 1007.55 889.271M997.844 882.753C996.854 888.212 997.547 892.415 999.892 895.194C1001.87 897.51 1003.39 898.503 1007.29 898.503C1009.5 898.503 1010.96 898.304 1012.31 897.676C1013.66 897.047 1014.59 895.988 1015.38 894.631C1015.51 894.4 1015.61 894.565 1015.58 894.764C1015.51 895.128 1015.48 895.392 1015.38 895.955C1015.12 897.477 1015.84 898.403 1017.99 898.403H1022.58C1023.7 898.403 1024.69 897.576 1024.89 896.484L1027.11 883.646C1028 878.418 1027.27 874.514 1024.93 871.767C1022.68 869.12 1019.05 867.797 1014.16 867.797C1005.37 867.797 999.562 873.124 997.844 882.786M903.985 861.742C898.833 861.742 894.771 864.223 892.063 868.723C892.063 868.723 886.977 877.095 886.911 877.26C886.845 877.392 886.68 877.392 886.646 877.26C886.613 877.128 884.566 868.723 884.566 868.723C883.311 863.595 880.107 861.742 874.526 861.742H870.794C869.671 861.742 868.713 862.536 868.515 863.661L864.057 888.808C864.057 888.808 864.057 888.874 864.057 888.94L863.826 890.198C863.462 892.216 862.868 895.723 862.802 895.955C862.538 897.477 863.264 898.403 865.411 898.403H870.629C871.752 898.403 872.743 897.576 872.941 896.484C872.941 896.484 876.442 876.565 876.508 876.301C876.541 876.036 876.64 875.937 876.739 876.301C877.201 878.187 878.753 884.54 879.348 886.889C880.041 889.701 882.452 891.19 885.491 891.19C888.1 891.19 890.709 889.172 892.327 886.492C893.714 884.176 898.206 876.731 898.272 876.598C898.371 876.433 898.47 876.466 898.437 876.598C898.404 876.764 895.068 895.988 895.068 895.988C894.804 897.51 895.53 898.437 897.677 898.437H902.961C904.117 898.437 905.075 897.609 905.273 896.517L905.504 895.227L910.92 864.62C911.053 863.926 910.854 863.198 910.392 862.668C909.93 862.106 909.269 861.808 908.543 861.808H904.084L903.985 861.742ZM1067.46 860.683C1067.2 862.238 1067.46 863.495 1068.22 864.422C1069.38 865.812 1071.19 865.944 1072.48 865.944C1075.82 865.944 1077.77 864.455 1078.33 861.477C1078.63 859.889 1078.33 858.598 1077.54 857.639C1076.41 856.282 1074.63 856.117 1073.41 856.117C1070.01 856.117 1067.99 857.639 1067.46 860.65M1040.38 889.271C1039.92 888.742 1039.72 888.014 1039.85 887.319L1040.68 882.687C1040.91 881.495 1041.11 880.304 1041.31 879.179C1041.7 876.896 1042.3 876.565 1044.08 876.565H1048.84C1049.53 876.565 1050.22 876.863 1050.65 877.426C1051.12 877.988 1051.31 878.683 1051.18 879.378L1050.36 884.01C1050.16 885.201 1049.93 886.392 1049.73 887.517C1049.33 889.801 1048.74 890.131 1046.95 890.131H1042.2C1041.5 890.131 1040.81 889.834 1040.35 889.271M1035.23 857.937L1030.97 882.753C1030.08 887.915 1030.77 891.885 1033.08 894.631C1035.33 897.278 1038.96 898.635 1043.85 898.635C1052.54 898.635 1058.51 893.176 1060.23 883.646C1061.22 878.12 1060.56 873.918 1058.25 871.172C1056.3 868.856 1053.36 867.698 1049.46 867.698C1046.36 867.698 1044.58 868.756 1043.35 870.907C1043.29 871.04 1043.09 871.04 1043.12 870.907C1043.22 870.378 1044.34 863.297 1044.34 863.297C1044.81 860.683 1045.1 858.929 1043.85 857.473C1042.59 855.984 1040.78 855.984 1037.51 855.984C1036.39 855.984 1035.39 856.812 1035.23 857.903" fill="white"/>
+<mask id="mask0_40000161_13989" style="mask-type:luminance" maskUnits="userSpaceOnUse" x="862" y="855" width="217" height="44">
+<path d="M962.276 868.194C952.863 868.194 946.919 873.256 945.135 882.885C944.244 887.981 944.904 891.786 947.216 894.499C949.429 897.113 953.061 898.47 957.949 898.47H961.912C964.885 898.47 965.611 896.484 964.951 894.863C964.224 893.01 963.233 890.396 963.2 890.363C963.167 890.231 963.035 890.165 962.87 890.165H956.727C956.001 890.165 955.472 889.933 955.307 889.47C955.109 889.006 955.307 888.411 955.803 887.782C955.935 887.65 958.445 884.308 959.006 883.613C959.039 883.547 959.072 883.481 959.105 883.415C959.105 883.415 959.105 883.282 959.105 883.216C958.808 882.488 957.52 879.179 957.487 879.014C957.223 878.385 957.289 877.756 957.619 877.326C957.949 876.863 958.544 876.631 959.303 876.631C959.303 876.631 964.587 876.631 964.653 876.631C964.819 876.631 964.984 876.565 965.05 876.433C965.446 875.903 967.263 873.554 968.517 871.933C969.739 870.312 969.706 868.326 966.734 868.326H962.243L962.276 868.194ZM987.772 868.194C980.11 868.194 975.387 870.907 972.481 876.135C972.382 876.301 972.481 876.532 972.679 876.532H978.458C979.218 876.532 979.713 876.797 979.878 877.227C980.043 877.69 979.878 878.286 979.383 878.915C979.284 879.047 976.213 883.084 976.179 883.084C976.08 883.216 976.047 883.381 976.113 883.514L977.732 887.683C977.996 888.312 977.93 888.94 977.6 889.37C977.269 889.834 976.642 890.065 975.915 890.065H970.433C970.268 890.065 970.136 890.131 970.202 890.33C970.598 891.918 971.292 893.242 972.249 894.433C974.462 897.047 978.029 898.403 983.478 898.403H991.107C992.263 898.403 993.221 897.576 993.419 896.451C993.881 893.738 993.98 892.812 992.791 891.455C991.636 890.098 990.05 890.098 987.441 890.098H985.856C985.162 890.098 984.502 889.767 984.007 889.238C983.544 888.709 983.346 887.981 983.478 887.286L984.931 879.146C985.328 876.863 985.922 876.532 987.705 876.532H991.041C996.193 876.532 996.953 876.466 997.943 871.04C998.076 870.345 997.877 869.617 997.415 869.087C996.953 868.525 996.292 868.227 995.566 868.227H987.805L987.772 868.194ZM1068.78 868.128C1067.66 868.128 1066.7 868.922 1066.51 870.047L1062.81 891.025C1062.34 893.771 1062.05 895.426 1063.27 896.881C1064.06 897.841 1065.12 898.37 1066.67 898.37H1069.68C1070.8 898.37 1071.79 897.543 1071.95 896.451L1074.53 881.826L1075.69 875.44C1076.15 872.694 1076.45 871.006 1075.22 869.584C1074.43 868.624 1073.37 868.095 1071.82 868.095H1068.82L1068.78 868.128ZM921.786 889.271C921.324 888.742 921.125 888.014 921.258 887.319L922.083 882.687C922.314 881.495 922.513 880.304 922.711 879.179C923.107 876.896 923.701 876.565 925.485 876.565H930.009C930.703 876.565 931.396 876.863 931.859 877.426C932.321 877.988 932.519 878.683 932.387 879.378L931.562 884.01C931.363 885.201 931.132 886.392 930.934 887.517C930.538 889.801 929.943 890.131 928.16 890.131H923.635C922.942 890.131 922.248 889.834 921.786 889.271ZM912.043 882.753C911.053 888.212 911.746 892.415 914.091 895.194C916.072 897.51 917.592 898.503 921.522 898.503C923.734 898.503 925.188 898.304 926.509 897.676C927.863 897.047 928.787 895.988 929.58 894.631C929.712 894.4 929.811 894.565 929.778 894.764C929.712 895.128 929.679 895.392 929.58 895.955C929.316 897.477 930.042 898.403 932.189 898.403H936.78C937.903 898.403 938.893 897.576 939.058 896.484L941.271 883.646C942.13 878.418 941.436 874.514 939.058 871.767C936.813 869.12 933.18 867.797 928.292 867.797C919.507 867.797 913.728 873.124 911.977 882.786M1007.59 889.271C1007.12 888.742 1006.93 888.014 1007.06 887.319L1007.88 882.687C1008.08 881.495 1008.31 880.304 1008.51 879.179C1008.91 876.896 1009.5 876.565 1011.29 876.565H1015.81C1016.5 876.565 1017.2 876.863 1017.63 877.426C1018.09 877.988 1018.29 878.683 1018.16 879.378L1017.33 884.01C1017.13 885.201 1016.9 886.392 1016.7 887.517C1016.31 889.801 1015.71 890.131 1013.93 890.131H1009.4C1008.71 890.131 1008.02 889.834 1007.55 889.271M997.844 882.753C996.854 888.212 997.547 892.415 999.892 895.194C1001.87 897.51 1003.39 898.503 1007.29 898.503C1009.5 898.503 1010.96 898.304 1012.31 897.676C1013.66 897.047 1014.59 895.988 1015.38 894.631C1015.51 894.4 1015.61 894.565 1015.58 894.764C1015.51 895.128 1015.48 895.392 1015.38 895.955C1015.12 897.477 1015.84 898.403 1017.99 898.403H1022.58C1023.7 898.403 1024.69 897.576 1024.89 896.484L1027.11 883.646C1028 878.418 1027.27 874.514 1024.93 871.767C1022.68 869.12 1019.05 867.797 1014.16 867.797C1005.37 867.797 999.562 873.124 997.844 882.786M903.985 861.742C898.833 861.742 894.771 864.223 892.063 868.723C892.063 868.723 886.977 877.095 886.911 877.26C886.845 877.392 886.68 877.392 886.646 877.26C886.613 877.128 884.566 868.723 884.566 868.723C883.311 863.595 880.107 861.742 874.526 861.742H870.794C869.671 861.742 868.713 862.536 868.515 863.661L864.057 888.808C864.057 888.808 864.057 888.874 864.057 888.94L863.826 890.198C863.462 892.216 862.868 895.723 862.802 895.955C862.538 897.477 863.264 898.403 865.411 898.403H870.629C871.752 898.403 872.743 897.576 872.941 896.484C872.941 896.484 876.442 876.565 876.508 876.301C876.541 876.036 876.64 875.937 876.739 876.301C877.201 878.187 878.753 884.54 879.348 886.889C880.041 889.701 882.452 891.19 885.491 891.19C888.1 891.19 890.709 889.172 892.327 886.492C893.714 884.176 898.206 876.731 898.272 876.598C898.371 876.433 898.47 876.466 898.437 876.598C898.404 876.764 895.068 895.988 895.068 895.988C894.804 897.51 895.53 898.437 897.677 898.437H902.961C904.117 898.437 905.075 897.609 905.273 896.517L905.504 895.227L910.92 864.62C911.053 863.926 910.854 863.198 910.392 862.668C909.93 862.106 909.269 861.808 908.543 861.808H904.084L903.985 861.742ZM1067.46 860.683C1067.2 862.238 1067.46 863.495 1068.22 864.422C1069.38 865.812 1071.19 865.944 1072.48 865.944C1075.82 865.944 1077.77 864.455 1078.33 861.477C1078.63 859.889 1078.33 858.598 1077.54 857.639C1076.41 856.282 1074.63 856.117 1073.41 856.117C1070.01 856.117 1067.99 857.639 1067.46 860.65M1040.38 889.271C1039.92 888.742 1039.72 888.014 1039.85 887.319L1040.68 882.687C1040.91 881.495 1041.11 880.304 1041.31 879.179C1041.7 876.896 1042.3 876.565 1044.08 876.565H1048.84C1049.53 876.565 1050.22 876.863 1050.65 877.426C1051.12 877.988 1051.31 878.683 1051.18 879.378L1050.36 884.01C1050.16 885.201 1049.93 886.392 1049.73 887.517C1049.33 889.801 1048.74 890.131 1046.95 890.131H1042.2C1041.5 890.131 1040.81 889.834 1040.35 889.271M1035.23 857.937L1030.97 882.753C1030.08 887.915 1030.77 891.885 1033.08 894.631C1035.33 897.278 1038.96 898.635 1043.85 898.635C1052.54 898.635 1058.51 893.176 1060.23 883.646C1061.22 878.12 1060.56 873.918 1058.25 871.172C1056.3 868.856 1053.36 867.698 1049.46 867.698C1046.36 867.698 1044.58 868.756 1043.35 870.907C1043.29 871.04 1043.09 871.04 1043.12 870.907C1043.22 870.378 1044.34 863.297 1044.34 863.297C1044.81 860.683 1045.1 858.929 1043.85 857.473C1042.59 855.984 1040.78 855.984 1037.51 855.984C1036.39 855.984 1035.39 856.812 1035.23 857.903" fill="white"/>
+</mask>
+<g mask="url(#mask0_40000161_13989)">
+<path d="M1078.59 856.02H862.502V898.67H1078.59V856.02Z" fill="white"/>
+</g>
+<path d="M516.062 867.746L506.77 883.344L497.275 867.746H490.971V894.79H498.06V880.837L504.972 892.105H508.365L515.327 880.458L515.403 894.79H522.417L522.341 867.746H516.062Z" fill="white"/>
+<path d="M526.646 867.746V894.79H548.345V888.864H534.217V883.927H546.243V878.204H534.217V873.646H547.864V867.746H526.646Z" fill="white"/>
+<path d="M555.123 892.027C552.895 889.85 551.781 886.735 551.781 882.709V867.719H559.428V882.481C559.428 886.811 561.149 888.964 564.567 888.964C567.985 888.964 569.656 886.811 569.656 882.481V867.719H577.201V882.709C577.201 886.735 576.087 889.824 573.859 892.027C571.631 894.205 568.517 895.319 564.491 895.319C560.466 895.319 557.351 894.23 555.123 892.027Z" fill="white"/>
+<path d="M606.904 867.746V894.79H599.257V884.23H588.826V894.79H581.18V867.746H588.826V877.9H599.257V867.746H606.904Z" fill="white"/>
+<path d="M632.55 888.864V894.79H610.826V867.746H632.043V873.646H618.396V878.204H630.423V883.927H618.396V888.864H632.55Z" fill="white"/>
+<path d="M636.199 867.719H648.985C651.948 867.719 654.581 868.276 656.859 869.39C659.163 870.504 660.936 872.074 662.202 874.1C663.468 876.126 664.101 878.506 664.101 881.24C664.101 883.975 663.468 886.355 662.202 888.381C660.936 890.407 659.163 891.977 656.859 893.091C654.555 894.205 651.948 894.762 648.985 894.762H636.199V867.719ZM648.681 888.685C651.011 888.685 652.859 888.027 654.252 886.71C655.644 885.393 656.353 883.57 656.353 881.266C656.353 878.962 655.644 877.138 654.252 875.822C652.859 874.505 650.985 873.847 648.681 873.847H643.846V888.685H648.681Z" fill="white"/>
+<path d="M688.936 888.864V894.79H667.213V867.746H688.43V873.646H674.783V878.204H686.81V883.927H674.783V888.864H688.936Z" fill="white"/>
+<path d="M699.824 873.798H691.52V867.746H715.75V873.798H707.47V894.79H699.824V873.798Z" fill="white"/>
+<mask id="mask1_40000161_13989" style="mask-type:luminance" maskUnits="userSpaceOnUse" x="424" y="862" width="59" height="42">
+<path d="M453.015 874.205C452.762 874.61 444.534 886.942 436.077 886.942C430.482 886.942 425.595 883.169 424.203 877.75C424.203 877.699 424.152 877.674 424.101 877.674C424.051 877.674 424 877.725 424 877.775C425.722 893.905 440.204 905.553 456.307 903.831C471.22 902.236 482.537 889.626 482.512 874.635C482.512 874.509 482.765 862 470.156 862C461.573 862 453.041 874.205 453.041 874.205" fill="white"/>
+</mask>
+<g mask="url(#mask1_40000161_13989)">
+<path d="M453.398 832.602L402.213 883.793L453.398 934.984L504.583 883.793L453.398 832.602Z" fill="white"/>
+</g>
+<path d="M450.891 872.377C450.891 872.377 450.891 872.301 450.866 872.276C450.157 871.288 443.549 862.477 436.763 862.477C431.092 862.578 426.56 867.237 426.636 872.934C426.737 878.48 431.218 882.987 436.763 883.063C443.574 883.063 450.208 873.466 450.891 872.479C450.891 872.453 450.891 872.428 450.891 872.403" fill="white"/>
+<path d="M58.6533 871.042V878.547H52.0094C50.2408 878.547 48.8105 877.116 48.8105 875.332V861.214C48.8105 859.43 50.2408 858 52.0094 858H66.1429C67.9116 858 69.3572 859.43 69.3572 861.214V867.843H61.8521C60.0835 867.843 58.6533 869.273 58.6533 871.057M82.7064 871.042V878.547H89.3348C91.1034 878.547 92.5337 877.116 92.5337 875.332V861.214C92.5337 859.446 91.1034 858 89.3348 858H75.1859C73.4173 858 71.987 859.43 71.987 861.214V867.843H79.4921C81.2607 867.843 82.7064 869.273 82.7064 871.057" fill="white"/>
+<path d="M82.7064 888.681V881.176H89.3348C91.1034 881.176 92.5337 882.606 92.5337 884.39V898.524C92.5337 900.292 91.1034 901.722 89.3348 901.722H75.1859C73.4173 901.722 71.987 900.292 71.987 898.524V891.895H79.4921C81.2607 891.895 82.7064 890.465 82.7064 888.696M58.6533 888.681V881.176H52.0094C50.2408 881.176 48.8105 882.606 48.8105 884.39V898.524C48.8105 900.292 50.2408 901.722 52.0094 901.722H66.1583C67.9269 901.722 69.3572 900.292 69.3572 898.524V891.895H61.8521C60.0835 891.895 58.6533 890.465 58.6533 888.696" fill="white"/>
+<path d="M168.861 891.033L168.892 891.018L168.861 890.91V891.033Z" fill="white"/>
+<path d="M121.355 884.313C120.617 889.25 117.31 892.249 112.297 892.249C105.437 892.249 102.377 885.912 102.377 879.853C102.377 873.794 105.437 867.473 112.297 867.473C117.233 867.473 120.54 870.318 121.355 875.408L116.787 876.024C116.326 873.517 115.219 871.271 112.312 871.271C108.175 871.271 107.344 876.777 107.344 879.853C107.344 882.929 108.175 888.435 112.312 888.435C115.188 888.435 116.326 886.189 116.787 883.713L121.355 884.298" fill="white"/>
+<path d="M128.691 867.84H124.123V891.878H128.691V867.84Z" fill="white"/>
+<path d="M136.057 884.315C135.904 886.422 137.103 888.882 139.456 888.882C140.917 888.882 141.855 887.929 142.332 886.375L146.623 886.868C145.639 890.297 142.332 892.235 139.056 892.235C134.027 892.235 131.459 887.79 131.459 883.207C131.459 878.624 133.997 874.18 139.056 874.18C143.409 874.18 146.746 876.256 146.623 884.284H136.057M142.148 881.439C142.148 879.486 141.379 877.578 139.179 877.578C137.103 877.578 136.273 879.578 136.211 881.439H142.148Z" fill="white"/>
+<path d="M168.567 884.315C168.413 886.422 169.628 888.882 171.966 888.882C173.427 888.882 174.365 887.929 174.842 886.375L179.133 886.868C178.148 890.297 174.842 892.235 171.566 892.235C166.537 892.235 163.969 887.79 163.969 883.207C163.969 878.624 166.506 874.18 171.566 874.18C175.918 874.18 179.256 876.256 179.133 884.284H168.567M174.657 881.439C174.657 879.486 173.888 877.578 171.689 877.578C169.613 877.578 168.782 879.578 168.721 881.439H174.657Z" fill="white"/>
+<path d="M157.956 891.884H153.142L147.76 874.582H152.558L155.588 887.362H155.649L158.602 874.582H163.185L157.956 891.884Z" fill="white"/>
+<path d="M186.792 867.84H182.225V891.878H186.792V867.84Z" fill="white"/>
+<path d="M199.881 890.294C198.174 891.494 197.128 892.263 194.944 892.263C191.946 892.263 189.516 890.217 189.516 887.141C189.516 882.266 195.944 881.267 199.62 880.867C199.927 878.452 199.128 877.591 197.421 877.591C195.975 877.591 194.914 878.237 194.668 879.759L190.285 879.083C191.3 875.407 193.776 874.238 197.39 874.238C202.05 874.238 204.187 876.468 204.187 879.713V888.295C204.187 889.525 204.249 890.771 204.803 891.909H200.404C200.02 891.125 199.881 890.31 199.881 890.31M199.604 883.973C197.713 884.312 193.976 884.496 193.976 887.034C193.976 888.049 194.468 888.879 195.544 888.879C197.436 888.879 198.728 887.772 199.589 886.619V883.958L199.604 883.973Z" fill="white"/>
+<path d="M212.446 876.376C213.892 875.176 215.691 874.207 217.598 874.207C219.505 874.207 222.135 875.345 222.135 879.605V891.878H217.552V881.466C217.552 880.067 217.644 877.883 215.676 877.883C214.338 877.883 213.292 878.836 212.431 879.774V891.878H207.863V874.576H212.431V876.36" fill="white"/>
+<path d="M269.316 884.313C268.578 889.25 265.271 892.249 260.257 892.249C253.398 892.249 250.338 885.912 250.338 879.853C250.338 873.794 253.398 867.473 260.257 867.473C265.194 867.473 268.501 870.318 269.316 875.408L264.748 876.024C264.287 873.517 263.164 871.271 260.273 871.271C256.136 871.271 255.305 876.777 255.305 879.853C255.305 882.929 256.136 888.435 260.273 888.435C263.149 888.435 264.287 886.189 264.748 883.713L269.316 884.298" fill="white"/>
+<path d="M276.669 867.84H272.102V891.878H276.669V867.84Z" fill="white"/>
+<path d="M285.068 872.058H280.5V867.859H285.068V872.058ZM285.068 891.882H280.5V874.58H285.068V891.882Z" fill="white"/>
+<path d="M293.388 876.376C294.834 875.176 296.633 874.207 298.54 874.207C300.447 874.207 303.077 875.345 303.077 879.605V891.878H298.509V881.466C298.509 880.067 298.602 877.883 296.633 877.883C295.31 877.883 294.249 878.836 293.388 879.774V891.878H288.82V874.576H293.388V876.36" fill="white"/>
+<path d="M311.425 872.058H306.857V867.859H311.425V872.058ZM311.425 891.882H306.857V874.58H311.425V891.882Z" fill="white"/>
+<path d="M329.066 886.299C328.328 889.913 325.698 892.266 321.838 892.266C316.809 892.266 314.24 887.822 314.24 883.239C314.24 878.656 316.778 874.227 321.838 874.227C325.698 874.227 328.328 876.58 329.066 880.194L324.913 880.747C324.606 879.348 324.144 877.595 321.838 877.595C319.362 877.595 318.931 881.086 318.931 883.254C318.931 885.423 319.362 888.914 321.838 888.914C324.16 888.914 324.483 887.33 324.898 885.776L329.066 886.315" fill="white"/>
+<path d="M240.496 888.802V867.84H235.928V876.268C234.636 875.13 233.529 874.191 231.668 874.191C229.161 874.191 225.332 876.391 225.332 882.788C225.332 890.078 228.546 892.247 232.037 892.247C233.96 892.247 234.99 891.585 236.374 890.34C236.374 890.34 236.513 891.17 236.882 891.862H241.111C240.634 890.878 240.527 889.832 240.496 888.786M235.913 886.387C235.206 887.464 234.314 888.371 232.945 888.371C230.192 888.371 229.792 885.034 229.792 882.958C229.792 881.035 230.315 877.821 232.852 877.821C234.175 877.821 235.113 878.744 235.913 879.713V886.387Z" fill="white"/>
+<path d="M1536 138L1152 138L1536 948L1536 138Z" fill="#B22234"/>
+<path d="M1438 188C1455.94 188 1472.2 195.277 1483.96 207.037L1484.26 207.361C1495.84 219.101 1503 235.219 1503 252.997C1503 270.775 1495.72 287.201 1483.96 298.961L1483.63 299.26C1471.89 310.846 1455.76 318 1438 318C1420.24 318 1403.82 310.715 1392.06 298.947C1380.28 287.201 1373 270.946 1373 252.997C1373 235.049 1380.28 218.796 1392.04 207.037C1403.8 195.277 1420.05 188 1438 188Z" fill="white"/>
+<path d="M1438 193.527C1448.85 193.527 1459.02 196.435 1467.78 201.508H1408.22C1416.98 196.435 1427.15 193.527 1438 193.527ZM1480.83 211.742C1483.34 214.348 1485.61 217.189 1487.62 220.22H1388.38C1390.38 217.173 1392.66 214.323 1395.17 211.742H1480.83ZM1493.03 230.422C1494.16 233.162 1495.08 235.995 1495.79 238.919H1380.21C1380.93 236 1381.87 233.175 1382.97 230.422H1493.03ZM1497.34 249.131C1497.42 250.417 1497.47 251.706 1497.47 252.998C1497.47 254.556 1497.41 256.103 1497.29 257.629H1378.71C1378.59 256.092 1378.53 254.534 1378.53 252.998C1378.53 251.698 1378.58 250.409 1378.66 249.131H1497.34ZM1495.6 267.835C1494.86 270.74 1493.89 273.582 1492.71 276.338H1383.29C1382.12 273.585 1381.13 270.735 1380.4 267.835H1495.6ZM1487.11 286.54C1485.02 289.601 1482.65 292.465 1480.03 295.078H1395.97C1393.36 292.465 1390.98 289.601 1388.89 286.54H1487.11ZM1466.43 305.249C1457.95 309.858 1448.25 312.474 1438 312.474C1427.75 312.474 1418.02 309.855 1409.57 305.249H1466.43Z" fill="#B22234"/>
+<path d="M1441.34 193.624V258.044H1378.75C1378.6 256.376 1378.53 254.702 1378.53 252.998C1378.53 220.154 1405.15 193.527 1438 193.527C1439.12 193.527 1440.24 193.563 1441.34 193.624Z" fill="#3C3B6E"/>
+<path d="M1381.61 234.053L1381.88 234.894L1381.44 234.57L1381.61 234.053ZM1433.63 247.77L1435.83 254.547L1430.07 250.356H1437.19L1431.42 254.547L1433.63 247.77ZM1433.63 234.672L1435.83 241.438L1430.07 237.255H1437.19L1431.42 241.438L1433.63 234.672ZM1433.63 221.566L1435.83 228.34L1430.07 224.146H1437.19L1431.42 228.34L1433.63 221.566ZM1433.63 208.468L1435.83 215.234L1430.07 211.048H1437.19L1431.42 215.234L1433.63 208.468ZM1433.63 195.367L1435.83 202.136L1430.07 197.948H1437.19L1431.42 202.136L1433.63 195.367ZM1425.91 241.221L1428.12 247.992L1422.36 243.801H1429.47L1423.74 247.992L1425.91 241.221ZM1425.91 228.12L1428.12 234.894L1422.36 230.701H1429.47L1423.74 234.894L1425.91 228.12ZM1425.91 215.022L1428.12 221.788L1422.36 217.603H1429.47L1423.74 221.788L1425.91 215.022ZM1425.91 201.913L1428.12 208.688L1422.36 204.497H1429.47L1423.74 208.688L1425.91 201.913ZM1418.23 247.77L1420.43 254.547L1414.67 250.356H1421.79L1416.03 254.547L1418.23 247.77ZM1418.23 234.672L1420.43 241.438L1414.67 237.255H1421.79L1416.03 241.438L1418.23 234.672ZM1418.23 221.566L1420.43 228.34L1414.67 224.146H1421.79L1416.03 228.34L1418.23 221.566ZM1418.23 208.468L1420.43 215.234L1414.67 211.048H1421.79L1416.03 215.234L1418.23 208.468ZM1418.68 196.739L1420.43 202.136L1414.96 198.157L1415.47 197.948H1421.79L1416.03 202.136L1417.67 197.096L1418.68 196.739ZM1410.51 241.221L1412.72 247.992L1406.95 243.801H1414.07L1408.31 247.992L1410.51 241.221ZM1410.51 228.12L1412.72 234.894L1406.95 230.701H1414.07L1408.31 234.894L1410.51 228.12ZM1410.51 215.022L1412.72 221.788L1406.95 217.603H1414.07L1408.31 221.788L1410.51 215.022ZM1410.51 201.913L1412.72 208.688L1406.95 204.497H1414.07L1408.31 208.688L1410.51 201.913ZM1402.83 247.77L1405 254.547L1399.27 250.356H1406.39L1400.62 254.547L1402.83 247.77ZM1402.83 234.672L1405 241.438L1399.27 237.255H1406.39L1400.62 241.438L1402.83 234.672ZM1402.83 221.566L1405 228.34L1399.27 224.146H1406.39L1400.62 228.34L1402.83 221.566ZM1402.83 208.468L1405 215.234L1399.27 211.048H1406.39L1400.62 215.234L1402.83 208.468ZM1395.11 241.221L1397.32 247.992L1391.55 243.801H1398.67L1392.91 247.992L1395.11 241.221ZM1395.11 228.12L1397.32 234.894L1391.55 230.701H1398.67L1392.91 234.894L1395.11 228.12ZM1395.11 215.022L1397.32 221.788L1391.55 217.603H1398.67L1392.91 221.788L1395.11 215.022ZM1387.4 247.77L1389.6 254.547L1383.83 250.356H1390.99L1385.19 254.547L1387.4 247.77ZM1387.4 234.672L1389.6 241.438L1383.83 237.255H1390.99L1385.19 241.438L1387.4 234.672ZM1387.44 221.684L1389.6 228.34L1385.38 225.27L1385.98 224.146H1390.99L1385.19 228.34L1387.28 221.931L1387.44 221.684ZM1379.71 241.221L1381.88 247.992L1378.96 245.857L1378.83 247.03L1383.27 243.801H1379.23C1379.37 242.971 1379.51 242.147 1379.68 241.331L1379.71 241.221ZM1382.86 230.701H1383.27L1382.68 231.132L1382.86 230.701Z" fill="white"/>
+<defs>
+<clipPath id="clip0_40000161_13989">
+<rect width="263.269" height="59" fill="white" transform="translate(1596 845)"/>
+</clipPath>
+</defs>
+</svg>
+
+        </div>
+        <hr class="cs-divider">
+        <h2 class="cs-h2">Proven impact across the platform</h2>
+        <p class="cs-p">Customer success wins showing how research and experience drive measurable outcomes.</p>
+
+        <div class="metrics-grid">
+          <div class="metric">
+            <p class="metric-value">67%</p>
+            <p class="metric-label">Cost reduction per patient</p>
+          </div>
+          <div class="metric">
+            <p class="metric-value">+92%</p>
+            <p class="metric-label">Onboarding success rate</p>
+          </div>
+          <div class="metric">
+            <p class="metric-value">+80%</p>
+            <p class="metric-label">Enhanced PT capacity vs. in-clinic care</p>
+          </div>
+          <div class="metric">
+            <p class="metric-value">+50%</p>
+            <p class="metric-label">Patient adherence success</p>
+          </div>
+          <div class="metric">
+            <p class="metric-value">6K+</p>
+            <p class="metric-label">Patients trusted worldwide</p>
+          </div>
+          <div class="metric">
+            <p class="metric-value">5</p>
+            <p class="metric-label">New competitors entered the market since 2018 GA - validating the direction</p>
+          </div>
+        </div>
+      </section>
+
+    </div>
+
+    <div class="cs-nav-footer">
+      <a class="cs-nav-link" href="../economix/index.html" style="--thumb: url('/images/economix_thumb.png')">
+        <span class="cs-nav-direction"><span class="nx b" aria-hidden="true">‹</span>Previous case study</span>
+        <span class="cs-nav-name">Economix</span>
+        <span class="cs-nav-desc">Crypto Rating &amp; Forecasting</span>
+      </a>
+      <a class="cs-nav-link next" href="../totango/index.html" style="--thumb: url('/images/totango_thumb.png')">
+        <span class="cs-nav-direction">Next case study <span class="nx" aria-hidden="true">›</span></span>
+        <span class="cs-nav-name">Totango</span>
+        <span class="cs-nav-desc">Customer Success SaaS</span>
+      </a>
+    </div>
+
+    <footer>
+      <span style="display:flex;align-items:center;gap:10px;">
+        <img src="/images/lp_logo.svg" alt="Leon Penkovich" class="footer-logo" style="height:20px;width:auto;opacity:0.4;">
+        © 2026 Leon Penkovich · All rights reserved
+      </span>
+      <span>UX Architect, Product Designer &amp; Product Manager</span>
+    </footer>
+  </div>
+
+  <div class="lightbox-overlay" id="lightbox">
+    <button class="lightbox-close" id="lightbox-close">×</button>
+    <img class="lightbox-img" id="lightbox-img" src="" alt="">
+  </div>
+
+  <div class="pan-overlay" id="pan-overlay">
+    <button class="pan-overlay-close" id="pan-overlay-close">×</button>
+    <div class="pan-overlay-frame" id="pan-overlay-frame">
+      <img class="pan-img" id="pan-overlay-img" src="" alt="" draggable="false">
+      <div class="pan-controls">
+        <button class="pan-btn" id="pan-overlay-zoom-in">+</button>
+        <button class="pan-btn" id="pan-overlay-zoom-out">−</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="/site/base/js/theme.js"></script>
+  <link rel="stylesheet" href="../neuro-chat.css">
+  <script src="../neuro-chat.js"></script>
+  <script src="../chat.js"></script>
+  <script>
+    const overlay = document.getElementById('lightbox');
+    const lbImg   = document.getElementById('lightbox-img');
+
+    document.querySelectorAll('.cs-img').forEach(img => {
+      img.addEventListener('click', () => {
+        lbImg.src = img.src;
+        lbImg.alt = img.alt;
+        overlay.classList.add('open');
+        document.body.style.overflow = 'hidden';
+      });
+    });
+
+    function close() {
+      overlay.classList.remove('open');
+      document.body.style.overflow = '';
+    }
+
+    document.getElementById('lightbox-close').addEventListener('click', close);
+    overlay.addEventListener('click', e => { if (e.target === overlay) close(); });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
+
+    function initPanInstance(wrap, img, hint, zoomInId, zoomOutId, initialScale) {
+      if (!wrap || !img) return;
+      const listeners = [];
+      const on = (el, ev, fn, opts) => { el.addEventListener(ev, fn, opts); listeners.push([el, ev, fn]); };
+
+      let dragging = false, startX, startY, tx = 0, ty = 0, scale = initialScale || 1;
+      const MIN_SCALE = 0.3, MAX_SCALE = 3;
+      const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+
+      const getBounds = () => ({
+        minX: Math.min(0, wrap.offsetWidth  - img.naturalWidth  * scale), maxX: 0,
+        minY: Math.min(0, wrap.offsetHeight - img.naturalHeight * scale), maxY: 0
+      });
+
+      const apply    = () => { img.style.transform = `translate(${tx}px,${ty}px) scale(${scale})`; };
+      const constrain = () => { const b = getBounds(); tx = clamp(tx,b.minX,b.maxX); ty = clamp(ty,b.minY,b.maxY); };
+      const hideHint = () => { if (hint) hint.classList.add('hidden'); };
+
+      function centerInitial() {
+        if (!wrap.offsetWidth || !img.naturalWidth) { setTimeout(centerInitial, 50); return; }
+        tx = (wrap.offsetWidth  - img.naturalWidth  * scale) / 2;
+        ty = (wrap.offsetHeight - img.naturalHeight * scale) / 2;
+        apply();
+      }
+      on(img, 'load', centerInitial);
+      centerInitial();
+
+      on(wrap, 'mousedown', e => {
+        dragging = true; startX = e.clientX - tx; startY = e.clientY - ty;
+        wrap.classList.add('is-dragging'); hideHint(); e.preventDefault();
+      });
+      on(document, 'mousemove', e => {
+        if (!dragging) return;
+        const b = getBounds();
+        tx = clamp(e.clientX - startX, b.minX, b.maxX);
+        ty = clamp(e.clientY - startY, b.minY, b.maxY);
+        apply();
+      });
+      on(document, 'mouseup', () => { dragging = false; wrap.classList.remove('is-dragging'); });
+
+      on(wrap, 'wheel', e => {
+        e.preventDefault();
+        const r = wrap.getBoundingClientRect();
+        const mx = e.clientX - r.left, my = e.clientY - r.top;
+        const ns = clamp(scale * (e.deltaY > 0 ? 0.9 : 1.1), MIN_SCALE, MAX_SCALE);
+        const ratio = ns / scale;
+        tx = mx - (mx - tx) * ratio; ty = my - (my - ty) * ratio; scale = ns;
+        constrain(); apply(); hideHint();
+      }, { passive: false });
+
+      on(wrap, 'touchstart', e => {
+        if (e.target.closest('.pan-btn')) return;
+        if (e.touches.length === 1) {
+          const t = e.touches[0]; dragging = true;
+          startX = t.clientX - tx; startY = t.clientY - ty; hideHint();
+        }
+        e.preventDefault();
+      }, { passive: false });
+      on(document, 'touchmove', e => {
+        if (!dragging || e.touches.length !== 1) return;
+        const t = e.touches[0], b = getBounds();
+        tx = clamp(t.clientX - startX, b.minX, b.maxX);
+        ty = clamp(t.clientY - startY, b.minY, b.maxY);
+        apply();
+      });
+      on(document, 'touchend', () => { dragging = false; });
+
+      function zoomBtn(delta) {
+        const cx = wrap.offsetWidth / 2, cy = wrap.offsetHeight / 2;
+        const ns = clamp(scale * delta, MIN_SCALE, MAX_SCALE), ratio = ns / scale;
+        tx = cx - (cx - tx) * ratio; ty = cy - (cy - ty) * ratio; scale = ns;
+        constrain(); apply();
+      }
+      const ziEl = document.getElementById(zoomInId), zoEl = document.getElementById(zoomOutId);
+      if (ziEl) on(ziEl, 'click', () => zoomBtn(1.25));
+      if (zoEl) on(zoEl, 'click', () => zoomBtn(0.8));
+
+      return { destroy: () => listeners.forEach(([el, ev, fn]) => el.removeEventListener(ev, fn)) };
+    }
+
+    function initPan(wrapId, imgId, hintId, zoomInId, zoomOutId, initialScale) {
+      const wrap = document.getElementById(wrapId);
+      const img  = document.getElementById(imgId);
+      const hint = document.getElementById(hintId);
+      initPanInstance(wrap, img, hint, zoomInId, zoomOutId, initialScale);
+    }
+
+    initPan('userflow-pan', 'userflow-img', 'userflow-hint', 'userflow-zoom-in',  'userflow-zoom-out');
+    initPan('da-pan',       'da-img',       'da-hint',       'da-zoom-in',        'da-zoom-out', 0.5);
+
+    (function () {
+      const panOverlay = document.getElementById('pan-overlay');
+      const panOverlayFrame = document.getElementById('pan-overlay-frame');
+      const panOverlayImg = document.getElementById('pan-overlay-img');
+      let overlayPan = null;
+
+      function openPanOverlay(src) {
+        panOverlayImg.src = src;
+        panOverlay.classList.add('open');
+        document.body.style.overflow = 'hidden';
+
+        panOverlayImg.style.transform = '';
+        panOverlayFrame.id = 'pan-overlay-frame';
+
+        if (overlayPan) overlayPan.destroy();
+        overlayPan = initPanInstance(panOverlayFrame, panOverlayImg, null, 'pan-overlay-zoom-in', 'pan-overlay-zoom-out', 0.5);
+      }
+
+      function closePanOverlay() {
+        panOverlay.classList.remove('open');
+        document.body.style.overflow = '';
+      }
+
+      document.getElementById('pan-overlay-close').addEventListener('click', closePanOverlay);
+      panOverlay.addEventListener('click', e => { if (e.target === panOverlay) closePanOverlay(); });
+      document.addEventListener('keydown', e => { if (e.key === 'Escape' && panOverlay.classList.contains('open')) closePanOverlay(); });
+
+      document.querySelectorAll('.pan-btn--expand').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const panImg = btn.closest('.pan-wrap').querySelector('.pan-img');
+          openPanOverlay(panImg.src);
+        });
+      });
+    })();
+  </script>
+<script src="../neuro-bar.js"></script>
+<link rel="stylesheet" href="../deck.css">
+<script src="../deck.js"></script>
+<link rel="stylesheet" href="../layouts.css">
+<script src="../layouts.js" data-lay="c"></script>
+</body>
+</html>
