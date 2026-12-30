@@ -4,8 +4,8 @@
 <script>if(/\/new$/.test(location.pathname))location.replace(location.pathname+'/'+location.search+location.hash)</script>
 <script>
   /* work view: index.html?only=about shows just that section, without the intro */
-  /* the person at the desk plays once a day; after that the home page opens on the brain (?intro forces it) */
-  (function(){try{var now=Date.now(),last=+localStorage.getItem('nn_intro_t')||0,seen=sessionStorage.getItem('nn_intro')==='1'||now-last<864e5;window.__SKIPINTRO=seen&&!/[?&]intro\b/.test(location.search);sessionStorage.setItem('nn_intro','1');if(!seen||!window.__SKIPINTRO)localStorage.setItem('nn_intro_t',now)}catch(e){window.__SKIPINTRO=false}})();
+  /* the person at the desk plays once per visit; back on the home page in the same visit it opens on the brain (?intro forces it) */
+  (function(){try{var seen=sessionStorage.getItem('nn_intro')==='1',r=document.referrer,inside=false,nav=(performance.getEntriesByType('navigation')[0]||{}).type;if(r){var u=new URL(r);inside=u.protocol===location.protocol&&u.host===location.host}var ti=+sessionStorage.getItem('nn_in')||0;sessionStorage.removeItem('nn_in');if(Date.now()-ti<15e3)inside=true;window.__SKIPINTRO=seen&&(inside||nav==='back_forward'||nav==='reload')&&!/[?&]intro\b/.test(location.search);sessionStorage.setItem('nn_intro','1')}catch(e){window.__SKIPINTRO=false}})();
   (function(){var de=document.documentElement,m=/[?&]only=([\w-]+)/.exec(location.search);var pg=/[?&]page=(work|contact)/.exec(location.search);if(pg){m=[0,pg[1]];de.classList.add(pg[1]==='work'?'pgw':'pgc')}
     if(m){de.classList.add('only','ready');de.setAttribute('data-only',m[1]);document.write('<style>html.only #nx, html.only #scn, html.only .site > .sec:not(#'+m[1]+'){display:none!important} html.only{scroll-snap-type:none!important}</style>');return}
     de.classList.add('lock');if('scrollRestoration' in history)history.scrollRestoration='manual';window.scrollTo(0,0)})();
@@ -380,7 +380,7 @@
   <canvas id="c3"></canvas>
   <div id="desk" class="v2"><img class="l2" src="desk2/desk.png" style="left:-565px;top:-221px" alt=""><canvas id="dScr" width="1200" height="560" style="position:absolute;left:0;top:0;transform-origin:0 0" data-q="[[177.5, 92.5], [995.0, 92.5], [920.0, 272.5], [254.0, 272.5]]"></canvas><img class="fill f2" src="desk2/fig-f.png" style="left:102px;top:362px" alt=""><img class="l2" src="desk2/fig.png" style="left:102px;top:362px" alt=""><div class="dl" id="dHandL" style="left:0;top:0;width:1312px;height:1199px;transform-origin:395px 646px"><img class="fill f2" src="desk2/handL-f.png" style="left:323px;top:433px" alt=""><img class="l2" src="desk2/handL.png" style="left:323px;top:433px" alt=""></div><div class="dl" id="dArmR" style="left:0;top:0;width:1312px;height:1199px;transform-origin:909px 646px"><img class="fill f2" src="desk2/mouse-f.png" style="left:842px;top:472px" alt=""><img class="l2" src="desk2/mouse.png" style="left:842px;top:472px" alt=""><img class="fill f2" src="desk2/handR-f.png" style="left:805px;top:433px" alt=""><img class="l2" src="desk2/handR.png" style="left:805px;top:433px" alt=""></div><div class="dl" id="dHead" style="left:0;top:0;width:0;height:0"></div></div>
   <div class="bar">
-    <svg viewBox="93.6 43.4 103.7 81.2"><path d="M169.2,43.4c-18.2-.9-31.6,12-31.6,30v18.1h-14.2c-9.9,0-17.9-8-17.9-17.9v-12.2c0-3.3-2.7-6-6-6h0c-3.3,0-6,2.7-6,6v12.2c0,16.5,13.4,29.9,29.9,29.9h14.2v14.8c0,3.3,2.5,6.2,5.8,6.2s6.2-2.6,6.2-6v-15.1h17.9c16.5,0,29.9-13.4,29.9-29.9h0c0-16-12.3-29.4-28.1-30.2ZM185.3,73.6c0,8.6-4.7,17.9-17.9,17.9h-17.9v-18.1c0-10.8,7.6-18.3,18.4-18,9.5.2,17.3,8.7,17.3,18.2h0Z"/></svg>
+    <a class="lgh" href="index.html" aria-label="Home"><svg viewBox="93.6 43.4 103.7 81.2"><path d="M169.2,43.4c-18.2-.9-31.6,12-31.6,30v18.1h-14.2c-9.9,0-17.9-8-17.9-17.9v-12.2c0-3.3-2.7-6-6-6h0c-3.3,0-6,2.7-6,6v12.2c0,16.5,13.4,29.9,29.9,29.9h14.2v14.8c0,3.3,2.5,6.2,5.8,6.2s6.2-2.6,6.2-6v-15.1h17.9c16.5,0,29.9-13.4,29.9-29.9h0c0-16-12.3-29.4-28.1-30.2ZM185.3,73.6c0,8.6-4.7,17.9-17.9,17.9h-17.9v-18.1c0-10.8,7.6-18.3,18.4-18,9.5.2,17.3,8.7,17.3,18.2h0Z"/></svg></a>
     <span>Operator: <b>Leon Penkovich</b></span><span>Role: Problem solver</span><nav class="hl" id="hl" aria-label="Site"><a href="index.html?page=work">Work</a><a href="site/about/index.html">About</a><a href="index.html?page=contact">Contact</a></nav><span class="rec" id="status">Operating</span><button class="hb" id="hb" aria-label="Menu" aria-expanded="false"><i></i><i></i></button></div>
   <div class="title" id="ttl"><h1><span class="ln pre-l"><span class="li">Hi, I'm Leon</span></span><br><em style="font-style:normal;color:#3cffaa"><span class="ln pre-l"><span class="li">I <span id="rot">Research</span></span></span></em></h1><p>UX Architect, Product Designer &amp; Product Manager</p><div class="help" id="help">3 active problems detected
 Click a marker to treat it</div></div>
@@ -1156,24 +1156,23 @@ function cyc(R,n,on,dwell){var S=document.getElementById('beyond'),cur=0,tm=0,RM
 <style>/* the header keeps one size everywhere, like the inner pages */ #nx .bar { zoom:1 !important; height:48px; font-size:12px } #nx .bar svg { height:20px } @media (max-width:820px) { #nx .bar { font-size:11px } }</style>
 <style>#nx .bar { box-sizing:border-box }</style>
 <style>
-  #work .fr > img.mth { display:none }
+  /* all sizes: no Live demo label; each file plays only while it is the one in focus, otherwise it shows its still picture */
+  #work .shot .tag { display:none }
+  #work .fr > img.mth { display:block; z-index:3; transition:opacity .6s }
+  #work .card.on .fr > img.mth { opacity:0 }
+  /* all sizes: no status field on the files, and the Ministry of Education file says COMING SOON over its picture */
+  #work .fields > span:last-child { display:none }
+  #work .shot.gray .fr > img { filter:grayscale(1) brightness(.45) }
+  #work .shot.gray .fr::before { content:'COMING SOON'; position:absolute; inset:0; z-index:9; display:grid; place-items:center; font-family:'League Gothic',Impact,sans-serif; font-size:56px; letter-spacing:2px; color:#f4f1ea }
+  @media (min-width:821px) { #work .shot.gray .fr::before { font-size:96px } }
   /* phone, home: problems line under the brain, bigger hero text, stacked case files, one row of About buttons */
   @media (max-width:820px) {
     #nx > .help { position:absolute; left:16px; right:16px; bottom:136px; z-index:19; margin:0; zoom:1; justify-content:center; text-align:left; font-size:14px }
     #nx .title h1 { font-size:83px } #nx .title p { font-size:14px }
     html:not(.pgw) #work .card { position:sticky; top:var(--st,64px); margin:0 0 64px }
     html:not(.pgw) #work .card.under { filter:brightness(.45) saturate(.6) }
-    #work .shot .tag { display:none }
-    #work .fields > span:last-child { display:none }
     #work .fr { aspect-ratio:4/3 }
     #work .fr > img { object-fit:cover; object-position:50% 0; filter:grayscale(.05) }
-    #work .fr > img.mth { display:block; z-index:3; transition:opacity .6s }
-    #work .card.on .fr > img.mth { opacity:0 }
-    #work .card:not(.on) .fr > img:not(.mth) { scale:1; translate:none; animation:none }
-    #work .card.on .shot:not(.gray) .fr > img:not(.mth) { animation:wkPan 14s ease-in-out infinite alternate }
-    #work .card.on .shot:not(.gray) .fr::before { content:''; position:absolute; left:0; right:0; top:0; height:2px; z-index:9; background:#3cffaa; box-shadow:0 0 16px 3px rgba(60,255,170,.6); animation:wkScan 3.2s cubic-bezier(.45,0,.2,1) infinite }
-    #work .shot.gray .fr > img { filter:grayscale(1) brightness(.45) }
-    #work .shot.gray .fr::before { content:'COMING SOON'; position:absolute; inset:0; z-index:9; display:grid; place-items:center; font-family:'League Gothic',Impact,sans-serif; font-size:56px; letter-spacing:2px; color:#f4f1ea }
     #about .mt-act { flex-wrap:nowrap; gap:8px }
     #about .mt-act a { flex:1 1 auto; justify-content:center; padding:0 8px; font-size:11px; letter-spacing:.5px; white-space:nowrap }
   }
@@ -1199,3 +1198,71 @@ function cyc(R,n,on,dwell){var S=document.getElementById('beyond'),cur=0,tm=0,RM
     #nx #replay { left:50%; right:auto; bottom:32px; translate:-50% 0 }
   }
 </style>
+<script>
+  /* Totango and Economix walkthroughs over their real screens, like the Wizecare one: they play only while their file is the one in focus */
+  (function(){
+    var IMG='/images/',CURSVG='<svg class="cur" viewBox="0 0 24 24"><path d="M4 2l15 9.5-6.6 1.3 3.9 7.4-2.8 1.5-3.9-7.5L4 19z" fill="#fff" stroke="#06090b" stroke-width="1.4" stroke-linejoin="round"/></svg>';
+    var DEMOS={
+      1:{scr:[['totango_old_myportfolio.jpg',1080],['totango_components.jpg',1080]],
+         hl:[[345,498,912,40],[95,90,145,145],[1338,326,30,30]],toast:'✓ Task completed · Starbucks',
+         seq:[{s:0,cam:[300,214,1320],cur:[960,600],t:1000,n:0,c:'My Portfolio, where the CSM starts the day'},
+              {cam:[330,380,940],cur:[560,516],t:1300},
+              {hl:0,click:1,t:1100,n:1,c:'Notifications, what needs action now'},
+              {cam:[1300,620,300],cur:[1584,685],t:1300,hl:-1,n:2,c:'Account health, in one widget'},
+              {click:1,t:1200},
+              {s:1,cam:[0,0,1920],wipe:1,t:1100,n:3,c:'One widget system, for every role'},
+              {cam:[0,0,700],cur:[213,222],t:1300},
+              {hl:1,click:1,t:1100},
+              {cam:[1310,120,610],cur:[1353,342],t:1300,hl:-1,n:4,c:'Tasks this week, done in one click'},
+              {hl:2,click:1,t:600},
+              {toast:1,t:2200},
+              {toast:0,hl:-1,t:400}]},
+      2:{scr:[['economix_dashboard.png',1200],['economix_rating-filter.png',1140],['economix_asset.png',1430]],
+         hl:[[1125,180,260,340],[0,495,218,40],[1622,514,64,34],[1560,480,320,110]],toast:'✓ Rating sent · Ethereum',
+         seq:[{s:0,cam:[0,0,1920],cur:[960,600],t:1000,n:0,c:'Dashboard, the market at a glance'},
+              {cam:[555,100,1030],cur:[1000,300],t:1300,n:1,c:'My assets, with the crowd forecast'},
+              {cur:[1250,290],t:900},
+              {hl:0,click:1,t:1000},
+              {cam:[0,440,700],cur:[82,514],t:1300,hl:-1},
+              {hl:1,click:1,t:900},
+              {s:1,cam:[220,60,1700],wipe:1,t:1100,hl:-1,n:2,c:'Rating, the community scores every project'},
+              {cam:[860,440,1060],cur:[1654,531],t:1300},
+              {hl:2,click:1,t:900},
+              {s:2,cam:[220,0,1700],wipe:1,hl:-1,t:1100,n:3,c:'Asset page, price, score and crowd rates'},
+              {cam:[260,370,1260],cur:[1396,528],t:1300},
+              {cam:[1500,360,420],cur:[1630,526],t:1300,hl:3,n:4,c:'Rated 5.8 / AAA, the crowd agrees'},
+              {toast:1,t:2200},
+              {toast:0,hl:-1,t:400}]}};
+    Object.keys(DEMOS).forEach(function(i){
+      var cfg=DEMOS[i],card=document.querySelector('#work .card[data-i="'+i+'"]');if(!card)return;var fr=card.querySelector('.fr');if(!fr)return;
+      var still=fr.querySelector('img');if(still)still.classList.add('mth');
+      var d=document.createElement('div');d.className='demo';
+      d.innerHTML='<div class="cam">'+cfg.scr.map(function(x){return '<img class="scr" src="'+IMG+x[0]+'" alt="" loading="lazy" style="height:'+x[1]+'px">'}).join('')+
+        cfg.hl.map(function(h){return '<div class="hl" style="left:'+h[0]+'px;top:'+h[1]+'px;width:'+h[2]+'px;height:'+h[3]+'px"></div>'}).join('')+CURSVG+'<i class="rip"></i></div>'+
+        '<i class="wipe"></i><div class="toast">'+cfg.toast+'</div><div class="cap"><b class="cn">01</b><span class="cc"></span></div>';
+      fr.insertBefore(d,fr.firstChild);
+      var CAM=d.querySelector('.cam'),SCR=d.querySelectorAll('.scr'),HL=d.querySelectorAll('.hl'),CUR=d.querySelector('.cur'),RIP=d.querySelector('.rip'),WIPE=d.querySelector('.wipe'),TO=d.querySelector('.toast'),CN=d.querySelector('.cn'),CC=d.querySelector('.cc');
+      var SEQ=cfg.seq,k=0,timer=null,camNow=SEQ[0].cam,last=SEQ[0].cur,run=false;
+      function cam(c){camNow=c;var s=fr.clientWidth/c[2];CAM.style.transform='translate('+(-c[0]*s)+'px,'+(-c[1]*s)+'px) scale('+s+')';CUR.style.width=CUR.style.height=(15/Math.max(.35,s))+'px'}
+      function curTo(p){last=p;CUR.style.transform='translate('+p[0]+'px,'+p[1]+'px)'}
+      function step(){var a=SEQ[k];
+        if(a.s!=null)SCR.forEach(function(x,j){x.classList.toggle('on',j===a.s)});
+        if(a.wipe){WIPE.classList.remove('go');void WIPE.offsetWidth;WIPE.classList.add('go')}
+        if(a.cam)cam(a.cam);if(a.cur)curTo(a.cur);
+        if(a.hl!=null)HL.forEach(function(h,j){h.classList.toggle('on',j===a.hl)});
+        if(a.click){var p=last;setTimeout(function(){RIP.style.left=p[0]+'px';RIP.style.top=p[1]+'px';RIP.classList.remove('go');void RIP.offsetWidth;RIP.classList.add('go')},a.cur?950:0)}
+        if(a.toast!=null)TO.classList.toggle('on',!!a.toast);
+        if(a.n!=null){CN.textContent='0'+(a.n+1);CC.textContent=a.c}
+        k=(k+1)%SEQ.length;timer=setTimeout(step,a.t)}
+      function set(on){if(on===run)return;run=on;clearTimeout(timer);if(on){k=0;HL.forEach(function(h){h.classList.remove('on')});TO.classList.remove('on');step()}}
+      cam(SEQ[0].cam);curTo(SEQ[0].cur);SCR[0].classList.add('on');CC.textContent=SEQ[0].c;
+      addEventListener('resize',function(){cam(camNow)});
+      new MutationObserver(function(){set(card.classList.contains('on'))}).observe(card,{attributes:true,attributeFilter:['class']});set(card.classList.contains('on'));
+    });
+  })();
+</script>
+<style>#nx .bar .lgh { display:flex; align-items:center; flex:none }</style>
+<script>
+  /* a click on a link inside the site marks the next page as part of the same visit (file:// pages send no referrer) */
+  document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a)return;var h=a.getAttribute('href')||'';if(h.charAt(0)==='#'||/^(mailto:|tel:)/.test(h))return;if(a.origin===location.origin||location.protocol==='file:'&&a.protocol==='file:')try{sessionStorage.setItem('nn_in',Date.now())}catch(x){}},true);
+</script>

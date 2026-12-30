@@ -1,6 +1,8 @@
 /* the site header, the same on every inner page as on the home page */
 (function(){
   var me=document.currentScript.src, root=me.replace(/site\/neuro-bar\.js.*$/,''), home=root+'index.html';
+  /* a click on any link inside the site marks the next page as part of the same visit (file:// pages send no referrer) */
+  document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(a&&a.href.indexOf(root)===0)try{sessionStorage.setItem('nn_in',Date.now())}catch(x){}},true);
   var here=location.pathname, act=/\/about\//.test(here)?'about':'work';
   var L=[['work','Work',home+'?page=work'],['about','About',root+'site/about/index.html'],['contact','Contact',home+'?page=contact']];
   var bar=document.createElement('div');bar.className='nbar';
