@@ -1,0 +1,59 @@
+{
+  "redirects": [
+    {
+      "source": "/about",
+      "destination": "/site/about/",
+      "permanent": true
+    },
+    {
+      "source": "/about/:path*",
+      "destination": "/site/about/",
+      "permanent": true
+    },
+    {
+      "source": "/totango",
+      "destination": "/site/totango/",
+      "permanent": true
+    },
+    {
+      "source": "/totango/:path*",
+      "destination": "/site/totango/",
+      "permanent": true
+    },
+    {
+      "source": "/wizecare",
+      "destination": "/site/wizecare/",
+      "permanent": true
+    },
+    {
+      "source": "/wizecare/:path*",
+      "destination": "/site/wizecare/",
+      "permanent": true
+    },
+    {
+      "source": "/economix",
+      "destination": "/site/economix/",
+      "permanent": true
+    },
+    {
+      "source": "/economix/:path*",
+      "destination": "/site/economix/",
+      "permanent": true
+    },
+    {
+      "source": "/new/site/:path*",
+      "destination": "/site/:path*",
+      "permanent": true
+    },
+    {
+      "source": "/new",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/new/:path*",
+      "destination": "/",
+      "permanent": true
+    }
+  ]
+}
