@@ -386,3 +386,17 @@
 .cta a.c2:hover, .mt-act a:not(:first-child):hover, .cvd:not(.pri) .cvt:hover, .cvd.open:not(.pri) .cvt, #fin .a2:hover, .nab-act a:not(.pri):hover, .chat-opt:hover, #chat-widget .chat-options button:hover, #about .mt-act a:not(:first-child):focus-visible { color:#3cffaa !important }
 /* all 40px buttons share one box model, so they line up at the same height */
 .mt-act a, .nab-act a, .cvd .cvt, .cta a, #fin a { box-sizing:border-box !important; height:40px !important }
+
+/* chat button: on hover it stretches left and shows "Got questions? Ask" (desktop, mouse only) */
+#chat-widget .chat-btn .cb-ic { width:44px; height:44px; flex:none; display:flex; align-items:center; justify-content:center }
+#chat-widget .chat-btn .cb-ic svg { overflow:visible }
+#chat-widget .chat-btn .cb-lbl { display:none }
+@media (hover:hover) and (pointer:fine) {
+  #chat-widget .chat-btn { margin-left:auto; justify-content:flex-end; overflow:hidden; transition:width .35s cubic-bezier(.2,.8,.2,1), transform .2s }
+  #chat-widget .chat-btn:hover { transform:none }
+  #chat-widget .chat-btn .cb-lbl { display:block; font-family:ui-monospace,Menlo,monospace; position:absolute; right:44px; font-size:11px; letter-spacing:1px; text-transform:uppercase; white-space:nowrap; opacity:0; transform:translateX(8px); transition:opacity .2s, transform .3s; pointer-events:none }
+  #chat-widget .chat-btn .cb-lbl b { font-family:inherit; font-size:inherit; font-weight:700 !important; color:inherit !important; letter-spacing:inherit; text-transform:inherit }
+  #chat-widget .chat-btn:not(.active):hover { width:204px }
+  #chat-widget .chat-btn:not(.active):hover::after { animation:none; opacity:0 }
+  #chat-widget .chat-btn:not(.active):hover .cb-lbl { opacity:1; transform:none; transition-delay:.12s }
+}

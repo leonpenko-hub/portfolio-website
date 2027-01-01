@@ -180,10 +180,13 @@
     var w = document.createElement('div');
     w.id = 'chat-widget';
     w.innerHTML =
-      '<button id="chat-btn" class="chat-btn" aria-label="Chat">' +
-        '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' +
-          '<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>' +
-        '</svg>' +
+      '<button id="chat-btn" class="chat-btn" aria-label="Got questions? Ask">' +
+        '<span class="cb-lbl">Got questions? <b>Ask</b></span>' +
+        '<span class="cb-ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' +
+          '<path class="cb-path" d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>' +
+          '<polyline class="cb-line" points=""/>' +
+          '<circle class="cb-dot" cx="12" cy="18.6" r="1.1" fill="currentColor" stroke="none" opacity="0"/>' +
+        '</svg></span>' +
       '</button>' +
       '<div id="chat-panel" class="chat-panel">' +
         '<div class="chat-header">' +
@@ -204,8 +207,52 @@
     ['keydown','keyup','keypress'].forEach(function (ev) { w.addEventListener(ev, function (e) { if (e.target.matches && e.target.matches('input, textarea')) e.stopPropagation(); }); });
 
     document.getElementById('chat-btn').addEventListener('click', toggle);
+    iconMorph(document.getElementById('chat-btn'));
     document.getElementById('chat-close').addEventListener('click', closeChat);
     step('start');
+  }
+
+  // ── Button icon: on hover the bubble's line flows into a question mark, an envelope, then back ──
+  function iconMorph(btn) {
+    if (!window.matchMedia || !matchMedia('(hover:hover) and (pointer:fine)').matches) return;
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var path = btn.querySelector('.cb-path'), line = btn.querySelector('.cb-line'), dot = btn.querySelector('.cb-dot');
+    var N = 140, SH = {
+      chat: path.getAttribute('d'),
+      ques: 'M8.6 8.6a3.4 3.4 0 1 1 4.6 3.2c-.8.35-1.2 1.1-1.2 1.9v1.6',
+      mail: 'M3 6.5a1.5 1.5 0 0 1 1.5-1.5h15a1.5 1.5 0 0 1 1.5 1.5v11a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 17.5v-11l9 6.5 9-6.5'
+    }, P = {};
+    for (var k in SH) {
+      path.setAttribute('d', SH[k]);
+      var L = path.getTotalLength(), a = [];
+      for (var i = 0; i < N; i++) { var q = path.getPointAtLength(L * i / (N - 1)); a.push([q.x, q.y]); }
+      P[k] = a;
+    }
+    path.setAttribute('d', SH.chat); path.style.display = 'none';
+    var ORDER = ['chat', 'ques', 'mail', 'chat'], DUR = 650, HOLD = 700, on = false, seg = 0, t0 = 0, raf = 0, cur = P.chat, back = null;
+    function ease(t) { return t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }
+    function mix(A, B, t) { return A.map(function (p, i) { return [p[0] + (B[i][0] - p[0]) * t, p[1] + (B[i][1] - p[1]) * t]; }); }
+    function draw(a, d) { cur = a; line.setAttribute('points', a.map(function (p) { return p[0].toFixed(2) + ',' + p[1].toFixed(2); }).join(' ')); dot.setAttribute('opacity', d ? 1 : 0); }
+    draw(P.chat, false);
+    function tick(now) {
+      var e = now - t0;
+      if (back) { /* leaving: flow straight back to the bubble from wherever the line is */
+        var u = Math.min(1, e / 450); draw(mix(back, P.chat, ease(u)), false);
+        if (u >= 1) { back = null; raf = 0; return; }
+      } else {
+        var B = P[ORDER[seg + 1]];
+        if (e < DUR) draw(mix(P[ORDER[seg]], B, ease(Math.max(0, e) / DUR)), false);
+        else {
+          draw(B, ORDER[seg + 1] === 'ques');
+          if (e > DUR + (ORDER[seg + 1] === 'chat' ? HOLD * .6 : HOLD)) { seg = (seg + 1) % (ORDER.length - 1); t0 = now; }
+        }
+      }
+      raf = requestAnimationFrame(tick);
+    }
+    function stop() { if (!on) return; on = false; back = cur; t0 = performance.now(); if (!raf) raf = requestAnimationFrame(tick); }
+    btn.addEventListener('mouseenter', function () { if (open) return; on = true; back = null; seg = 0; t0 = performance.now() + 250; if (!raf) raf = requestAnimationFrame(tick); });
+    btn.addEventListener('mouseleave', stop);
+    btn.addEventListener('click', stop);
   }
 
   // ── Open / Close ───────────────────────────────
@@ -286,9 +333,9 @@
     }
     if (opt.ask) { ask(opt.ask); return; }
     if (opt.action === 'cv') {
-      window.open('https://tinyurl.com/penkoleon', '_blank');
+      var pa = document.createElement('a'); pa.href = ROOT + 'cv/LeonPenkovich_Portfolio.pdf'; pa.download = ''; document.body.appendChild(pa); pa.click(); pa.remove();
       typing(function () {
-        botMsg("CV opened in a new tab. Anything else?");
+        botMsg("Portfolio PDF downloading. Anything else?");
         showOptions([{ label: "Get in touch", next: "contact" }]);
       });
     } else if (opt.action === 'calendar') {

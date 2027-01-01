@@ -1,6 +1,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<title>Leon Penkovich — UX Architect, Product Designer &amp; Product Manager</title>
 <script>
   /* work view: index.html?only=about shows just that section, without the intro */
   /* the person at the desk plays once per visit; back on the home page in the same visit it opens on the brain (?intro forces it) */
@@ -659,10 +662,10 @@ Click a marker to treat it</div></div>
     ry+=(tY-ry)*.06; rx+=(tX-rx)*.06;
     // intro: person at the desk (see-through) → camera dives into the head → brain fills the page from above → turns over into profile
     if(!inDone){if(IN0==null)IN0=now;var T=window.__SKIPINTRO?99999:now-IN0;
-      var ds=H*.92/1199,hx=(W-1312*ds)/2+(650+70)*ds,hy=(H-1199*ds)/2+10+781*ds,z0=ds*.66;
+      var HD=-6,ds=H*.92/1199,hx=W*.5,hy=(H-1199*ds)/2+10+(781-HD)*ds,z0=ds*.66*1.02*H/Math.min(W,H);
       var kA=Math.min(1,Math.max(0,(T-2400)/2300)),A=ease(kA),kB=Math.min(1,Math.max(0,(T-4700)/3400)),e0=ease(kB);
-      GLC.style.opacity=CVC.style.opacity=A.toFixed(3);if(kB<=0){zoom=z0*Math.pow(2.9/z0,A);rx=1.5;ry=-Math.PI/2;cx3=lerp(hx,W*.5,A);cy3=lerp(hy,H*.5,A);
-        var sc=zoom/z0*ds;DK.style.transform='translate('+(cx3-650*sc)+'px,'+(cy3-781*sc)+'px) scale('+sc+')';DK.style.opacity=.9*(1-Math.max(0,(A-.35)/.65));deskRig(now)}
+      GLC.style.opacity=CVC.style.opacity=Math.max(A,.9*Math.min(1,Math.max(0,(T-500)/1100))).toFixed(3);if(kB<=0){zoom=z0*Math.pow(2.9/z0,A);rx=1.5;ry=-Math.PI/2;cx3=lerp(hx,W*.5,A);cy3=lerp(hy,H*.5,A);
+        var sc=zoom/z0*ds;DK.style.transform='translate('+(cx3-650*sc)+'px,'+(cy3-(781-HD)*sc)+'px) scale('+sc+')';DK.style.opacity=.9*(1-Math.max(0,(A-.35)/.65));deskRig(now)}
       else {DK.style.display='none';zoom=lerp(2.9,zT,e0);rx=lerp(1.5,tX,e0);ry=lerp(-Math.PI/2,tY,e0);cx3=W*lerp(.5,XC,e0);cy3=H*lerp(.5,YC,e0)}
       if(!popped&&kB>.55){popped=true;setTimeout(popIn,0)}
       if(kB>=1){inDone=true;GLC.style.opacity=CVC.style.opacity='';var de=document.documentElement;window.scrollTo(0,0);de.classList.remove('lock');de.classList.add('ready')}}
@@ -823,7 +826,7 @@ Click a marker to treat it</div></div>
     <h2 class="dh" data-rv>Got a complex problem? <em>Let's talk.</em></h2>
     <div class="ct">
       <p data-rv>Open to new roles, collaborations, and conversations. The fastest way to reach me is email - I usually respond the same day.</p>
-      <div class="rows" data-rv><a href="mailto:leon.penko@gmail.com"><span>Email</span><span>leon.penko@gmail.com</span></a><a href="https://linkedin.com/in/leonpenko/"><span>LinkedIn</span><span>leonpenko <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></span></a><a href="tel:+972544208357"><span>Phone</span><span>+972 54 420 8357</span></a><a href="https://tinyurl.com/penkoleon" target="_blank" rel="noopener"><span>PDF Portfolio</span><span>View <svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6"/></svg></span></a><a href="https://calendly.com/leon-penko"><span>Schedule a Meeting</span><span>Book a call <svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"><rect x="3.5" y="5" width="17" height="15.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg></span></a></div>
+      <div class="rows" data-rv><a href="mailto:leon.penko@gmail.com"><span>Email</span><span>leon.penko@gmail.com</span></a><a href="https://linkedin.com/in/leonpenko/"><span>LinkedIn</span><span>leonpenko <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></span></a><a href="tel:+972544208357"><span>Phone</span><span>+972 54 420 8357</span></a><a href="cv/LeonPenkovich_Portfolio.pdf" download><span>PDF Portfolio</span><span>Download · 8 MB <svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"><path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/></svg></span></a><a href="https://calendly.com/leon-penko"><span>Schedule a Meeting</span><span>Book a call <svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"><rect x="3.5" y="5" width="17" height="15.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg></span></a></div>
     </div>
   <footer class="ft"><img src="/images/lp_logo.svg" alt="Leon Penkovich"><span>© 2026 Leon Penkovich · All rights reserved</span><span>UX Architect, Product Designer &amp; Product Manager</span></footer>
   </section>
@@ -1372,6 +1375,7 @@ function cyc(R,n,on,dwell){var S=document.getElementById('beyond'),cur=0,tm=0,RM
   #about .mt-pos{white-space:nowrap;font-size:calc((100vw - 32px) / 34);letter-spacing:.5px}
 }
 </style>
+<style>/* footer: the copyright sits right next to the logo */ .ft > img + span{margin-right:auto}</style>
 <style>#layers #dive .ico{width:12px;height:12px;margin-left:6px;vertical-align:-2px}
 </style>
 <style>#layers #seec{display:none;padding:8px 12px;font-size:10px;letter-spacing:1px;text-decoration:none;color:rgba(244,241,234,.55);animation:bob 2.4s ease-in-out infinite} #layers #seec:hover{color:#3cffaa}
